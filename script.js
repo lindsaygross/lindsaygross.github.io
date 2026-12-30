@@ -329,19 +329,40 @@ if (roll && reelWrap) {
 
   // The six projects always stay on the readable part of the strip. The film eases along as the section passes
   // through the window, sways a little on its own, and can be dragged, all within those limits.
-  const LO = 0.7, HI = 4.6;
-  let seen = false, held = false, last = 0, drift = 0, sway = 0, down = null, moved = 0;
+  const LO = 0.3, HI = 6.4, RUN = 3.2;
+  let seen = false, held = false, last = 0, drift = 0, shown = null, sway = 0, down = null, moved = 0;
   const at = (d) => {
     const box = reel.getBoundingClientRect();
     const through = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
-    return Math.max(LO, Math.min(HI, 0.5 + through * 2.9 + d + (still ? 0 : 0.3 * Math.sin(sway))));
+    return Math.max(LO, Math.min(HI, 0.5 + through * RUN + d + (still ? 0 : 0.25 * Math.sin(sway))));
   };
-  const place = () => {
-    drift = Math.max(LO - 3.4, Math.min(HI - 0.5, drift));
-    const off = at(drift);
-    frames.forEach((f, i) => put(f, (((i + off) % N) + N) % N));
+  // The film glides to where it should be rather than jumping there, so scrolling and dragging feel smooth.
+  const place = (snap) => {
+    drift = Math.max(LO - 0.5 - RUN, Math.min(HI - 0.5, drift));
+    const to = at(drift);
+    shown = snap || shown === null || still ? to : shown + (to - shown) * 0.16;
+    frames.forEach((f, i) => put(f, (((i + shown) % N) + N) % N));
   };
-  const fit = () => reel.style.setProperty('--k', Math.max(0.58, Math.min(1.9, reel.clientHeight / 600, reel.clientWidth * 0.8 / 560)).toFixed(3));
+  // Size and centre the whole film inside its box, whatever the window, so the roll is never cut off.
+  const fit = () => {
+    let k = 1; floor.style.left = ''; floor.style.top = '';
+    for (let pass = 0; pass < 4; pass++) {
+      reel.style.setProperty('--k', k.toFixed(3)); place(true);
+      const box = reel.getBoundingClientRect();
+      let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+      frames.forEach((f) => {
+        if (parseFloat(f.style.opacity || 1) < 0.35) return;
+        const q = f.getBoundingClientRect();
+        l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom);
+      });
+      if (r <= l || b <= t) return;
+      const cs = getComputedStyle(floor);
+      floor.style.left = (parseFloat(cs.left) + (box.left + box.right - l - r) / 2).toFixed(1) + 'px';
+      floor.style.top = (parseFloat(cs.top) + (box.top + box.bottom - t - b) / 2).toFixed(1) + 'px';
+      k = Math.max(0.3, Math.min(2.4, k * Math.min(box.width * 0.98 / (r - l), box.height * 0.97 / (b - t))));
+    }
+    reel.style.setProperty('--k', k.toFixed(3)); place(true);
+  };
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
@@ -355,7 +376,7 @@ if (roll && reelWrap) {
   // usual, and it does again once the film reaches either end. A sideways swipe moves the film from anywhere.
   reel.addEventListener('wheel', (e) => {
     const side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    const d = (side ? e.deltaX : e.target.closest('.frame') ? e.deltaY : 0) * (e.deltaMode ? 30 : 1) / 320;
+    const d = (side ? e.deltaX : e.target.closest('.frame') ? e.deltaY : 0) * (e.deltaMode ? 30 : 1) / 150;
     if (!d || Math.abs(at(drift + d) - at(drift)) < 0.002) return;
     e.preventDefault(); clearTimeout(wait); quiet = performance.now() + 700; drift += d;
     if (!seen) place();
@@ -364,12 +385,12 @@ if (roll && reelWrap) {
   addEventListener('pointermove', (e) => {
     if (!down) return;
     const by = (e.clientX - down.x) - (e.clientY - down.y);   // drag right or up to wind the film on
-    moved = Math.abs(by); drift = down.drift + by / 110;
+    moved = Math.abs(by); drift = down.drift + by / 80;
     if (!seen) place();
   });
   const lift = () => { down = null; };
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
-  addEventListener('resize', () => { fit(); place(); });
+  addEventListener('resize', fit);
 
   const shut = document.createElement('button'); shut.type = 'button'; shut.className = 'reel-x'; shut.textContent = '×';
   shut.setAttribute('aria-label', 'Close project'); shut.addEventListener('click', close);
@@ -377,7 +398,7 @@ if (roll && reelWrap) {
   reelWrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   reelWrap.classList.add('live');
-  fit(); place();
+  fit();
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
     if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
