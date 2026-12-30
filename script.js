@@ -329,18 +329,19 @@ if (roll && reelWrap) {
 
   // The six projects always stay on the readable part of the strip. The film eases along as the section passes
   // through the window, sways a little on its own, and can be dragged, all within those limits.
-  const LO = 0.3, HI = 6.4, RUN = 3.2;
-  let seen = false, held = false, last = 0, drift = 0, shown = null, sway = 0, down = null, moved = 0;
+  const LO = 0.2, HI = 6.8, RUN = 4.4;
+  let seen = false, held = false, last = 0, drift = 0, shown = null, speed = 0, sway = 0, down = null, moved = 0;
   const at = (d) => {
     const box = reel.getBoundingClientRect();
     const through = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
     return Math.max(LO, Math.min(HI, 0.5 + through * RUN + d + (still ? 0 : 0.25 * Math.sin(sway))));
   };
-  // The film glides to where it should be rather than jumping there, so scrolling and dragging feel smooth.
+  // The film springs to where it should be rather than jumping there, so scrolling and dragging feel lively.
   const place = (snap) => {
     drift = Math.max(LO - 0.5 - RUN, Math.min(HI - 0.5, drift));
     const to = at(drift);
-    shown = snap || shown === null || still ? to : shown + (to - shown) * 0.16;
+    if (snap || shown === null || still) { shown = to; speed = 0; }
+    else { speed = (speed + (to - shown) * 0.075) * 0.8; shown += speed; }   // a soft spring: it overshoots a touch and settles
     frames.forEach((f, i) => put(f, (((i + shown) % N) + N) % N));
   };
   // Size and centre the whole film inside its box, whatever the window, so the roll is never cut off.
@@ -376,7 +377,7 @@ if (roll && reelWrap) {
   // usual, and it does again once the film reaches either end. A sideways swipe moves the film from anywhere.
   reel.addEventListener('wheel', (e) => {
     const side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    const d = (side ? e.deltaX : e.target.closest('.frame') ? e.deltaY : 0) * (e.deltaMode ? 30 : 1) / 150;
+    const d = (side ? e.deltaX : e.target.closest('.frame') ? e.deltaY : 0) * (e.deltaMode ? 30 : 1) / 95;
     if (!d || Math.abs(at(drift + d) - at(drift)) < 0.002) return;
     e.preventDefault(); clearTimeout(wait); quiet = performance.now() + 700; drift += d;
     if (!seen) place();
@@ -385,7 +386,7 @@ if (roll && reelWrap) {
   addEventListener('pointermove', (e) => {
     if (!down) return;
     const by = (e.clientX - down.x) - (e.clientY - down.y);   // drag right or up to wind the film on
-    moved = Math.abs(by); drift = down.drift + by / 80;
+    moved = Math.abs(by); drift = down.drift + by / 60;
     if (!seen) place();
   });
   const lift = () => { down = null; };
