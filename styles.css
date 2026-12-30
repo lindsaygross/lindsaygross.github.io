@@ -111,7 +111,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .under { display: grid; gap: 36px clamp(40px, 6vw, 120px); padding: clamp(24px, 3vw, 40px) var(--pad) clamp(36px, 4vw, 56px); }
 @media (min-width: 900px) { .under { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: start; } }
 .lead { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.28; letter-spacing: -0.01em; max-width: 25em; }
-.lead + .lead { margin-top: 0.7em; color: var(--soft); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; letter-spacing: 0; max-width: 31em; }
+.lead + .lead { margin-top: 0.7em; }
 
 .facts { display: grid; }
 .facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
