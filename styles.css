@@ -248,6 +248,10 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .entry .role { font-size: clamp(22px, 2.3vw, 34px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin-top: 8px; max-width: 16em; }
 .entry-body { display: grid; gap: 8px; max-width: var(--measure); align-content: start; }
 .entry .org { font-weight: 500; }
+.entry .org:has(.logos) { display: flex; align-items: center; gap: 12px; }
+.logos { display: inline-flex; gap: 8px; flex: none; }
+.logo { width: 44px; height: 44px; object-fit: cover; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 3px 3px 0 var(--ink); transition: transform 0.25s var(--bounce), box-shadow 0.25s; }
+.logo:hover, .logo:active { transform: translate(-2px, -5px) rotate(-5deg) scale(1.18); box-shadow: 6px 8px 0 var(--ink); }
 .entry .org strong { font-weight: 600; }
 .entry-body > p:not(.org) { color: var(--soft); }
 @media (min-width: 900px) { .entry-body { padding-top: 26px; } }
@@ -392,23 +396,20 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .frame b { font: 800 21px/1 var(--sans); letter-spacing: -0.025em; }
 .frame.far span, .frame.far b { visibility: hidden; }
 .frame.far { pointer-events: none; cursor: default; }
-.frame.blank { background: #fff; cursor: default; }
+.frame.blank { cursor: default; }
 @property --pop { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --lift { syntax: '<length>'; inherits: false; initial-value: 0px; }
 .frame { transition: --pop 0.22s var(--bounce), --lift 0.22s ease-out; }
 @media (hover: hover) { .frame:not(.blank):hover { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); } }
 .frame:not(.blank):active { --pop: 1.6; --lift: 46px; }
 .frame.on { box-shadow: 0 0 0 5px var(--ink); }
-.reel-wrap.live .roll { position: absolute; inset: 0; z-index: 4; display: grid; width: auto; margin: 0; padding: 0; overflow: visible; pointer-events: none; }
-.reel-wrap.live.peek .roll { pointer-events: auto; }
-.reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: 0; padding: clamp(20px, 3.4vw, 54px); gap: clamp(10px, 1.4vw, 20px); border-radius: clamp(22px, 3vw, 40px); overflow: auto; opacity: 0; visibility: hidden; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(0.14); transition: opacity 0.2s, transform 0.3s ease-in, visibility 0s 0.3s; box-shadow: var(--drop); }
-.reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.5s cubic-bezier(0.2, 1.1, 0.3, 1); }
-.reel-wrap.live .pcard .cap { font-size: clamp(10px, 1vw, 13px); }
-.reel-wrap.live .pcard h3 { font-size: clamp(38px, 8.4vw, 132px); line-height: 0.94; letter-spacing: -0.045em; }
-.reel-wrap.live .pcard .dek { font-size: clamp(16px, 2vw, 28px); line-height: 1.32; max-width: 32em; }
-.reel-wrap.live .pcard .meta { font-size: clamp(12px, 1.1vw, 15px); }
-.reel-wrap.live .pcard .links { font-size: clamp(14px, 1.5vw, 20px); gap: 6px 22px; }
-.reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 44px; height: 44px; margin: clamp(12px, 2vw, 26px); border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 24px/1 var(--sans); cursor: pointer; box-shadow: 3px 4px 0 var(--ink); }
+.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(10px, 4vw, 56px); z-index: 4; display: grid; width: min(100%, clamp(300px, 40vw, 540px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
+.reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: clamp(300px, 30vw, 420px); padding: clamp(18px, 2.2vw, 32px); gap: clamp(8px, 1vw, 14px); border-radius: clamp(20px, 2.4vw, 32px); opacity: 0; visibility: hidden; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(0.14); transition: opacity 0.2s, transform 0.3s ease-in, visibility 0s 0.3s; box-shadow: var(--drop); }
+.reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; pointer-events: auto; transform: rotate(-1deg); transition: opacity 0.2s, transform 0.5s cubic-bezier(0.2, 1.1, 0.3, 1); }
+.reel-wrap.live .pcard h3 { font-size: clamp(30px, 4vw, 60px); line-height: 0.96; letter-spacing: -0.04em; }
+.reel-wrap.live .pcard .dek { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.38; }
+.reel-wrap.live .pcard .links { font-size: clamp(14px, 1.2vw, 16px); gap: 6px 18px; }
+.reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 40px; height: 40px; margin: -12px -10px 0 0; border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 22px/1 var(--sans); cursor: pointer; pointer-events: auto; box-shadow: 3px 4px 0 var(--ink); }
 .reel-wrap.live.peek .reel-x { display: block; }
 @media (prefers-reduced-motion: reduce) { .reel-wrap.live .pcard, .reel-wrap.live.peek .pcard.on { transition: opacity 0.2s; transform: none; } }
 .wall { background: none; color: var(--fg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: clamp(34px, 6.2vw, 100px); line-height: 1; letter-spacing: -0.04em; padding: 0.16em 0 0.2em; margin: clamp(72px, 10vw, 150px) 0; }

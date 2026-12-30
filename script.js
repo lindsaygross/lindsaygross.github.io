@@ -265,7 +265,7 @@ const ribbon = document.querySelector('.ribbon');
 if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
 
 // The projects: a film roll. A long strip of small frames snakes towards you and curls into a roll at the far end;
-// it eases along as the page scrolls and can be dragged. Pointing at a frame, or tapping it, zooms its card up over the whole film; moving off the card or closing it puts it back.
+// it eases along as the page scrolls and can be dragged. Pointing at a frame, or tapping it, zooms its card up beside the film; moving off the film or closing the card puts it back.
 const roll = document.querySelector('.roll'), reelWrap = document.querySelector('.reel-wrap');
 if (roll && reelWrap) {
   const reel = reelWrap.querySelector('.reel'), floor = reelWrap.querySelector('.reel-floor');
@@ -287,13 +287,13 @@ if (roll && reelWrap) {
   };
   const close = () => { clearTimeout(wait); reelWrap.classList.remove('peek'); frames.forEach((f) => f.classList.remove('on')); };
 
-  const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 150, TURN = 0.42, STAND = 1.0;
-  // Only the first six frames are projects. The rest of the film is blank, which is what the roll is wound from.
+  const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 300, TURN = 0.12, STAND = 0.9;
+  // Only the first six frames are projects. The rest of the film is blank frames in the same colours, which is what the roll is wound from.
   const frames = Array.from({ length: N }, (_, i) => {
     const card = cards[i], f = document.createElement('div');
     f.className = card ? 'frame' : 'frame blank';
+    f.style.setProperty('--c', cards[i % cards.length].style.getPropertyValue('--c'));
     if (card) {
-      f.style.setProperty('--c', card.style.getPropertyValue('--c'));
       const no = document.createElement('span'), name = document.createElement('b');
       no.textContent = String(i + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
       f.append(no, name);
@@ -374,7 +374,7 @@ if (roll && reelWrap) {
   const shut = document.createElement('button'); shut.type = 'button'; shut.className = 'reel-x'; shut.textContent = '×';
   shut.setAttribute('aria-label', 'Close project'); shut.addEventListener('click', close);
   roll.append(shut);
-  roll.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
+  reelWrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   reelWrap.classList.add('live');
   fit(); place();
