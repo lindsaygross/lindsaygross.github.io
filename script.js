@@ -312,12 +312,12 @@ if (roll && reelWrap) {
   };
 
   const pace = still ? 0 : 0.0035;
-  let seen = false, held = false, last = 0, drift = 0, rest = 0, down = null, moved = 0;
+  let seen = false, held = false, last = 0, drift = 0, rest = 0, down = null, moved = 0, wound = 0;
   const place = () => {
     const off = drift + window.scrollY * pace;
     frames.forEach((f, i) => put(f, (((i + off) % N) + N) % N));
   };
-  const fit = () => reel.style.setProperty('--k', Math.max(0.66, Math.min(1.3, reel.clientHeight / 760, reel.clientWidth * 0.6 / 560)).toFixed(3));
+  const fit = () => reel.style.setProperty('--k', Math.max(0.74, Math.min(1.55, reel.clientHeight / 650, reel.clientWidth * 0.7 / 560)).toFixed(3));
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
@@ -326,7 +326,16 @@ if (roll && reelWrap) {
     requestAnimationFrame(turn);
   };
   reel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
-  reel.addEventListener('pointerleave', () => { held = false; });
+  reel.addEventListener('pointerleave', () => { held = false; wound = 0; });
+  // Scrolling over the film winds it up into the roll. After two full sets of projects the page takes the scroll back,
+  // so nobody gets stuck here.
+  reel.addEventListener('wheel', (e) => {
+    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1) / 90;
+    if (still || Math.abs(wound + d) > cards.length * 2) return;
+    e.preventDefault();
+    wound += d; drift += d; rest = performance.now() + 3000;
+    if (!seen) place();
+  }, { passive: false });
   reel.addEventListener('pointerdown', (e) => { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
   addEventListener('pointermove', (e) => {
     if (!down) return;

@@ -334,7 +334,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .hero h1 .l { color: var(--lc, inherit); transform: translateY(var(--dy, 0)) rotate(var(--r, 0deg)); }
 @media (hover: hover) { .hero h1 .l:hover { color: var(--lc, inherit); transform: translateY(calc(var(--dy, 0em) - 0.16em)) rotate(calc(var(--r, 0deg) * -2)) scale(1.1); } }
 
-.stage { display: grid; grid-template-rows: auto 1fr; margin: 0 var(--pad); padding: clamp(16px, 2.4vw, 34px); min-height: clamp(240px, 36vw, 520px); border-radius: clamp(22px, 3vw, 40px); background: var(--stage); color: #fff; overflow: hidden; }
+.stage { display: grid; grid-template-rows: 1fr; margin: 0 var(--pad); padding: clamp(16px, 2.4vw, 34px); min-height: clamp(240px, 36vw, 520px); border-radius: clamp(22px, 3vw, 40px); background: var(--stage); color: #fff; overflow: hidden; }
 .stage .cap { display: flex; flex-wrap: wrap; gap: 0 0.6em; color: #fff; }
 .stage .cap span + span::before { content: "\00b7\00a0"; }
 .typer { place-self: center; display: inline-flex; align-items: center; gap: 0.28em; max-width: 100%; padding: 0.38em 0.8em; border-radius: 999px; background: #fff; color: var(--ink); font: 800 clamp(17px, 4.7vw, 84px)/1.15 var(--sans); letter-spacing: -0.03em; white-space: nowrap; box-shadow: 0 20px 50px rgb(0 0 60 / 0.3); }
@@ -384,7 +384,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .reel { display: none; }
 .reel-wrap.live { display: grid; gap: clamp(8px, 3vw, 48px); align-items: center; }
 @media (min-width: 1200px) { .reel-wrap.live { grid-template-columns: minmax(0, 1fr) 330px; } }
-.reel-wrap.live .reel { display: block; position: relative; height: clamp(520px, 82vw, 900px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.reel-wrap.live .reel { display: block; position: relative; height: clamp(560px, 92vw, 1000px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
 @media (min-width: 1200px) { .reel-wrap.live .reel { margin-right: 0; } }
 .reel-floor { position: absolute; left: 58%; top: 66%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k, 1)) rotateX(58deg) rotateZ(-24deg); }
 @media (max-width: 599px) { .reel-floor { left: 80%; } }
