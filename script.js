@@ -203,16 +203,20 @@ if (typer && !still) {
   setTimeout(tick, 2400);
 }
 
-// The ribbon of essays turns slowly by itself and faster as the page scrolls; cards wrap round the back.
-const ribbon = document.querySelector('.ribbon');
-if (ribbon && !still) {
-  const cards = [...ribbon.querySelectorAll('.rcard')];
+// Strips of cards (the projects, the essays) turn slowly by themselves and faster as the page scrolls;
+// cards wrap round the back. Hovering holds a strip still so a card can be read and clicked.
+const spin = (strip, cards, pace) => {
   const n = cards.length, base = cards.map((_, k) => k - n / 2 + 0.5);
-  let seen = false, last = 0, drift = 0;
+  let seen = false, held = false, last = 0, drift = 0, want = null;
   const turn = (t) => {
     if (!seen) return;
-    drift += Math.min(64, t - (last || t)) * 0.00016; last = t;
-    const off = drift + window.scrollY * 0.0032;
+    const dt = Math.min(64, t - (last || t)); last = t;
+    if (want !== null) {
+      let need = (-base[want] - window.scrollY * pace - drift) % n;
+      if (need < -n / 2) need += n; if (need >= n / 2) need -= n;
+      drift += need * 0.1;
+    } else if (!held) drift += dt * 0.00016;
+    const off = drift + window.scrollY * pace;
     cards.forEach((card, k) => {
       let a = (base[k] + off) % n; if (a < -n / 2) a += n; if (a >= n / 2) a -= n;
       card.style.setProperty('--a', a.toFixed(3));
@@ -220,37 +224,68 @@ if (ribbon && !still) {
     });
     requestAnimationFrame(turn);
   };
+  strip.addEventListener('pointerenter', () => { held = true; });
+  strip.addEventListener('pointerleave', () => { held = false; });
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
     if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
     seen = now;
-  }).observe(ribbon);
+  }).observe(strip);
+  return (k) => { want = k; setTimeout(() => { want = null; }, 2600); };
+};
+
+const ribbon = document.querySelector('.ribbon');
+if (ribbon && !still) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
+
+// The projects: on a wide screen the row of cards becomes a turning roll. The pills up top bring a card to the front.
+const roll = document.querySelector('.roll');
+if (roll && !still && matchMedia('(min-width: 900px)').matches) {
+  const own = [...roll.children];
+  own.forEach((card) => {
+    const copy = card.cloneNode(true);
+    copy.removeAttribute('id'); copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
+    roll.append(copy);
+  });
+  roll.classList.add('spin');
+  const bring = spin(roll, [...roll.children], 0.0016);
+  document.querySelectorAll('.pills a[href^="#p-"]').forEach((pill) => pill.addEventListener('click', (e) => {
+    const k = own.findIndex((card) => '#' + card.id === pill.getAttribute('href'));
+    if (k < 0) return;
+    e.preventDefault(); bring(k);
+    roll.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
 }
 
-// The pink panel bulges under the pointer: letters near it swell and push outwards, like a lens.
-const warp = document.querySelector('.warp-rows');
-if (warp && !still && matchMedia('(hover: hover)').matches) {
-  warp.querySelectorAll('span').forEach((row) => {
-    const text = row.textContent; row.textContent = '';
-    for (const ch of text) {
-      if (ch === ' ') row.append(' ');
-      else { const b = document.createElement('b'); b.textContent = ch; row.append(b); }
-    }
+// The wall of the name bulges under the pointer: letters near it swell and push outwards, like a lens.
+const wall = document.querySelector('.wall');
+if (wall && !still && matchMedia('(hover: hover)').matches) {
+  const rows = [...wall.querySelectorAll('p')].map((p) => {
+    const text = p.textContent; p.textContent = '';
+    const letters = [...text].map((ch) => { const b = document.createElement('b'); b.textContent = ch; p.append(b); return b; });
+    return { p, letters, at: [] };
   });
-  const letters = [...warp.querySelectorAll('b')];
-  const panel = warp.closest('.warp');
-  let px = 0, py = 0, queued = false;
+  const measure = () => rows.forEach((r) => { r.at = r.letters.map((b) => [b.offsetLeft + b.offsetWidth / 2, b.offsetTop + b.offsetHeight / 2]); });
+  measure(); addEventListener('resize', measure); document.fonts?.ready.then(measure);
+  let px = 0, py = 0, over = false;
+  const clear = (b) => { if (b.style.length) b.removeAttribute('style'); };
   const bulge = () => {
-    queued = false;
-    const box = warp.getBoundingClientRect(), reach = Math.max(120, box.width * 0.17);
-    letters.forEach((b) => {
-      const dx = b.offsetLeft + b.offsetWidth / 2 - (px - box.left), dy = b.offsetTop + b.offsetHeight / 2 - (py - box.top);
-      const d = Math.hypot(dx, dy), f = d < reach ? Math.pow(1 - d / reach, 2) : 0;
-      b.style.setProperty('--s', (1 + f * 0.75).toFixed(3));
-      b.style.setProperty('--px', (d ? dx / d * f * reach * 0.1 : 0).toFixed(1) + 'px');
-      b.style.setProperty('--py', (d ? dy / d * f * reach * 0.16 : 0).toFixed(1) + 'px');
+    if (!over) { rows.forEach((r) => r.letters.forEach(clear)); return; }
+    const reach = Math.max(160, wall.clientWidth * 0.2);
+    rows.forEach((r) => {
+      const box = r.p.getBoundingClientRect();   // the rows slide, so read where each one is now
+      r.letters.forEach((b, k) => {
+        const dx = box.left + r.at[k][0] - px, dy = box.top + r.at[k][1] - py;
+        if (Math.abs(dx) > reach || Math.abs(dy) > reach) return clear(b);
+        const d = Math.hypot(dx, dy), f = d < reach ? Math.pow(1 - d / reach, 2) : 0;
+        if (!f) return clear(b);
+        b.style.setProperty('--s', (1 + f * 0.7).toFixed(3));
+        b.style.setProperty('--px', (d ? dx / d * f * reach * 0.12 : 0).toFixed(1) + 'px');
+        b.style.setProperty('--py', (d ? dy / d * f * reach * 0.14 : 0).toFixed(1) + 'px');
+      });
     });
+    requestAnimationFrame(bulge);
   };
-  panel.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(bulge); } });
-  panel.addEventListener('pointerleave', () => letters.forEach((b) => { b.style.removeProperty('--s'); b.style.removeProperty('--px'); b.style.removeProperty('--py'); }));
+  wall.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!over) { over = true; requestAnimationFrame(bulge); } });
+  wall.addEventListener('pointerleave', () => { over = false; requestAnimationFrame(bulge); });
 }

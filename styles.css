@@ -170,19 +170,13 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 /* ---------- Type wall: the name, repeated edge to edge, rows sliding against each other ---------- */
 
 .wall { overflow: hidden; background: var(--bone); color: var(--ink); margin: clamp(56px, 8vw, 120px) 0; padding: 0.04em 0; font-size: clamp(48px, 11vw, 180px); line-height: 0.8; letter-spacing: -0.06em; user-select: none; }
-.wall p { width: max-content; white-space: nowrap; transform: translateX(calc(var(--i) * -0.37em)); }
+.wall b { display: inline-block; font-weight: inherit; transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--s, 1)); transition: transform 0.14s ease-out; }
+.wall p { position: relative; width: max-content; white-space: nowrap; transform: translateX(calc(var(--i) * -0.37em)); }
 @keyframes wall-a { to { transform: translateX(calc(var(--i) * -0.37em - 12.5%)); } }
 @keyframes wall-b { from { transform: translateX(calc(var(--i) * -0.37em - 12.5%)); } }
 
 /* ---------- One line, said eight times, rippling through the widths of the typeface ---------- */
 
-.warp { margin: 0 var(--pad) clamp(56px, 8vw, 120px); padding: clamp(36px, 6vw, 96px) clamp(12px, 2vw, 32px); border-radius: var(--r); background: var(--pink); color: #d3122f; text-align: center; overflow: hidden; }
-.warp blockquote { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
-.warp-rows { display: grid; font-size: clamp(14px, 3.6vw, 58px); line-height: 1.04; text-transform: uppercase; letter-spacing: 0; font-weight: 700; }
-.warp-rows { position: relative; }
-.warp-rows b { display: inline-block; font-weight: inherit; transform: translate(var(--px, 0px), var(--py, 0px)) scale(var(--s, 1)); transition: transform 0.18s ease-out; will-change: transform; }
-.warp-rows span { white-space: nowrap; font-stretch: calc(62% + var(--i) * 9%); }
-@keyframes warp { from { font-stretch: 62%; } to { font-stretch: 125%; } }
 
 /* ---------- Work: one loud panel per project, stacking like a deck as you scroll ---------- */
 
@@ -358,7 +352,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 :root[data-theme="light"] .tags li { background: #fff; border: 2px solid var(--ink); }
 :root[data-theme="light"] .portrait { border: var(--sticker); box-shadow: 8px 10px 0 var(--ink); }
 :root[data-theme="light"] .sticker { border: var(--sticker); }
-:root[data-theme="light"] .panel, :root[data-theme="light"] .warp { border: var(--sticker); }
+:root[data-theme="light"] .panel { border: var(--sticker); }
 :root[data-theme="light"] .to-top { border: var(--sticker); background: var(--yellow); color: var(--ink); }
 .wall { background: var(--fg); color: var(--bg); }
 
@@ -372,6 +366,28 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .rcard .cap { color: rgb(12 12 14 / 0.7); font-size: 10px; }
 .rcard b { font: 800 20px/1.06 var(--sans); letter-spacing: -0.02em; }
 @media (hover: hover) { .rcard:hover { filter: brightness(1.06); box-shadow: var(--drop); } }
+
+/* ---------- The roll: projects as a strip of cards. A sideways scroller by default; the script bends it into a turning ribbon on wide screens. ---------- */
+
+.roll { display: flex; gap: 18px; margin: 0 calc(var(--pad) * -1); padding: 8px var(--pad) 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.roll::-webkit-scrollbar { display: none; }
+.pcard { flex: none; width: min(78vw, 310px); min-height: 400px; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 20px; border: var(--sticker); border-radius: 22px; background: var(--c); color: var(--ink); }
+.pcard[style*="--bone"] { background: #fff; }
+.pcard .cap { display: flex; justify-content: space-between; gap: 12px; color: rgb(12 12 14 / 0.7); font-size: 10px; }
+.pcard h3 { margin-top: auto; padding-top: 28px; font: 800 clamp(26px, 2.4vw, 32px)/1.02 var(--sans); letter-spacing: -0.03em; }
+.pcard h3 a { color: inherit; text-decoration: none; }
+.pcard .dek { font-size: 14.5px; line-height: 1.42; color: var(--ink); }
+.pcard .dek mark { background: var(--ink); color: var(--c); padding: 0 0.25em; }
+.pcard .meta { font-size: 12px; line-height: 1.4; color: rgb(12 12 14 / 0.66); }
+.pcard .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; font-weight: 600; }
+.pcard .links a { color: var(--ink); }
+.roll.spin { display: block; position: relative; height: 560px; padding: 0; overflow: hidden; perspective: 1500px; }
+.roll.spin .pcard { --abs: max(var(--a), calc(var(--a) * -1)); position: absolute; left: 50%; top: 34px; width: 300px; height: 420px; min-height: 0; margin-left: -150px; box-shadow: 0 20px 34px rgb(0 0 0 / 0.2); will-change: transform;
+  transform: translateX(calc(var(--a) * 292px)) translateY(calc(var(--a) * var(--a) * 5px)) translateZ(calc(var(--abs) * -42px)) rotateY(calc(var(--a) * 10deg)); }
+.wall { font-size: clamp(40px, 8.4vw, 136px); margin: clamp(72px, 10vw, 150px) 0; }
+.sec { padding-bottom: clamp(88px, 12vw, 180px); }
+.sec-head { padding-bottom: clamp(34px, 5vw, 76px); }
+.pills { padding-bottom: clamp(36px, 5vw, 72px); }
 
 /* ---------- Motion ---------- */
 
@@ -392,7 +408,6 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   @keyframes caret { 50% { border-right-color: transparent; } }
   .wall p:nth-child(odd) { animation: wall-a 26s linear infinite; }
   .wall p:nth-child(even) { animation: wall-b 26s linear infinite; }
-  .warp-rows span { animation: warp 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.42s); }
   /* The deck is dealt onto the table */
   .card { animation: deal 0.9s var(--bounce) both; animation-delay: calc(var(--i) * 80ms + 500ms); }
   @keyframes deal { from { opacity: 0; transform: translateY(70%) rotate(calc(var(--t) * -4)); } }
