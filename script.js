@@ -204,10 +204,20 @@ if (typer && !still) {
 }
 
 // Strips of cards (the projects, the essays) turn slowly by themselves and faster as the page scrolls;
-// cards wrap round the back. Hovering holds a strip still so a card can be read and clicked.
+// cards wrap round the back. Hovering holds a strip still, and it can be dragged or swiped sideways.
 const spin = (strip, cards, pace) => {
   const n = cards.length, base = cards.map((_, k) => k - n / 2 + 0.5);
-  let seen = false, held = false, last = 0, drift = 0, want = null;
+  if (still) pace = 0;
+  let seen = false, held = false, last = 0, drift = 0, want = null, rest = 0;
+  let down = null, moved = 0;
+  const place = () => {
+    const off = drift + window.scrollY * pace;
+    cards.forEach((card, k) => {
+      let a = (base[k] + off) % n; if (a < -n / 2) a += n; if (a >= n / 2) a -= n;
+      card.style.setProperty('--a', a.toFixed(3));
+      card.style.zIndex = 100 - Math.round(Math.abs(a) * 4);
+    });
+  };
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
@@ -215,45 +225,125 @@ const spin = (strip, cards, pace) => {
       let need = (-base[want] - window.scrollY * pace - drift) % n;
       if (need < -n / 2) need += n; if (need >= n / 2) need -= n;
       drift += need * 0.1;
-    } else if (!held) drift += dt * 0.00016;
-    const off = drift + window.scrollY * pace;
-    cards.forEach((card, k) => {
-      let a = (base[k] + off) % n; if (a < -n / 2) a += n; if (a >= n / 2) a -= n;
-      card.style.setProperty('--a', a.toFixed(3));
-      card.style.zIndex = 100 - Math.round(Math.abs(a) * 4);
-    });
+    } else if (!still && !held && !down && t > rest) drift += dt * 0.00016;
+    place();
     requestAnimationFrame(turn);
   };
-  strip.addEventListener('pointerenter', () => { held = true; });
+  strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
   strip.addEventListener('pointerleave', () => { held = false; });
+  strip.addEventListener('pointerdown', (e) => { down = { x: e.clientX, drift }; moved = 0; want = null; });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const step = (cards[0].offsetWidth || 200) * 0.9;
+    moved = Math.abs(e.clientX - down.x);
+    drift = down.drift + (e.clientX - down.x) / step;
+    if (!seen) place();
+  });
+  const lift = () => { if (down) { down = null; rest = performance.now() + 4000; } };
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  strip.addEventListener('click', (e) => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
+  strip.addEventListener('dragstart', (e) => e.preventDefault());
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
     if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
     seen = now;
   }).observe(strip);
+  place();
   return (k) => { want = k; setTimeout(() => { want = null; }, 2600); };
 };
 
 const ribbon = document.querySelector('.ribbon');
-if (ribbon && !still) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
+if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
 
-// The projects: on a wide screen the row of cards becomes a turning roll. The pills up top bring a card to the front.
-const roll = document.querySelector('.roll');
-if (roll && !still && matchMedia('(min-width: 900px)').matches) {
-  const own = [...roll.children];
-  own.forEach((card) => {
-    const copy = card.cloneNode(true);
-    copy.removeAttribute('id'); copy.setAttribute('aria-hidden', 'true');
-    copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
-    roll.append(copy);
+// The projects: a film roll. A long strip of small frames snakes towards you and curls into a roll at the far end;
+// it feeds through as the page scrolls and can be dragged. Picking a frame shows that project's card beside it.
+const roll = document.querySelector('.roll'), reelWrap = document.querySelector('.reel-wrap');
+if (roll && reelWrap) {
+  const reel = reelWrap.querySelector('.reel'), floor = reelWrap.querySelector('.reel-floor');
+  const cards = [...roll.children];
+  let active = 0;
+  const show = (k) => {
+    active = (k + cards.length) % cards.length;
+    cards.forEach((card, c) => card.classList.toggle('on', c === active));
+    frames.forEach((f, c) => f.classList.toggle('on', c % cards.length === active));
+  };
+
+  const N = 40, STRIP = 11, STEP = 64, SWAY = 130, R0 = 125, WIND = 14 / (2 * Math.PI);
+  const frames = Array.from({ length: N }, (_, i) => {
+    const card = cards[i % cards.length], f = document.createElement('div');
+    f.className = 'frame'; f.style.setProperty('--c', card.style.getPropertyValue('--c'));
+    const no = document.createElement('span'), name = document.createElement('b');
+    no.textContent = String(i % cards.length + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
+    f.append(no, name);
+    f.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
+    f.addEventListener('click', () => { if (moved < 8) show(i); });
+    floor.append(f);
+    return f;
   });
-  roll.classList.add('spin');
-  const bring = spin(roll, [...roll.children], 0.0016);
+
+  // Where a frame sits, u frames along from the near end: flat and swaying first, then wound up into the roll.
+  const yEnd = -STRIP * STEP;
+  const put = (f, u) => {
+    let x, y, z = 0, rz = 0, rx = 0;
+    if (u <= STRIP) {
+      const t = u / STRIP, w = 1.5 * Math.PI;
+      x = SWAY * Math.sin(w * t); y = -u * STEP;
+      rz = Math.atan2(SWAY * w / STRIP * Math.cos(w * t), STEP);
+    } else {
+      const s = (u - STRIP) * STEP, th = (R0 - Math.sqrt(Math.max(0, R0 * R0 - 2 * WIND * s))) / WIND, r = R0 - WIND * th;
+      x = -SWAY + th * 2.2; y = yEnd - r * Math.sin(th); z = R0 - r * Math.cos(th); rx = -th;
+    }
+    f.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(3)}rad) rotateX(${rx.toFixed(3)}rad)`;
+    f.style.opacity = Math.max(0, Math.min(1, u * 1.2, (N - 1 - u) * 0.8)).toFixed(2);
+    f.classList.toggle('far', u > STRIP + 1);
+  };
+
+  const pace = still ? 0 : 0.0035;
+  let seen = false, held = false, last = 0, drift = 0, rest = 0, down = null, moved = 0;
+  const place = () => {
+    const off = drift + window.scrollY * pace;
+    frames.forEach((f, i) => put(f, (((i + off) % N) + N) % N));
+  };
+  const fit = () => reel.style.setProperty('--k', Math.min(1, reel.clientHeight / 640, reel.clientWidth / 600).toFixed(3));
+  const turn = (t) => {
+    if (!seen) return;
+    const dt = Math.min(64, t - (last || t)); last = t;
+    if (!still && !held && !down && t > rest) drift += dt * 0.0005;
+    place();
+    requestAnimationFrame(turn);
+  };
+  reel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
+  reel.addEventListener('pointerleave', () => { held = false; });
+  reel.addEventListener('pointerdown', (e) => { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const by = (e.clientX - down.x) - (e.clientY - down.y);   // drag right or up to wind the film on
+    moved = Math.abs(by); drift = down.drift + by / 60;
+    if (!seen) place();
+  });
+  const lift = () => { if (down) { down = null; rest = performance.now() + 3000; } };
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  addEventListener('resize', () => { fit(); place(); });
+
+  const nav = document.createElement('div'); nav.className = 'reel-nav';
+  [['←', -1, 'Previous project'], ['→', 1, 'Next project']].forEach(([label, by, name]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-label', name);
+    b.addEventListener('click', () => show(active + by)); nav.append(b);
+  });
+  roll.append(nav);
+  reelWrap.classList.add('live');
+  fit(); show(0); place();
+  new IntersectionObserver((es) => {
+    const now = es[0].isIntersecting;
+    if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
+    seen = now;
+  }).observe(reel);
+
   document.querySelectorAll('.pills a[href^="#p-"]').forEach((pill) => pill.addEventListener('click', (e) => {
-    const k = own.findIndex((card) => '#' + card.id === pill.getAttribute('href'));
+    const k = cards.findIndex((card) => '#' + card.id === pill.getAttribute('href'));
     if (k < 0) return;
-    e.preventDefault(); bring(k);
-    roll.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    e.preventDefault(); show(k);
+    reelWrap.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }));
 }
 
