@@ -27,8 +27,11 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // Headline: split into words and letters so each letter can land on its own and hop under the mouse.
 // Screen readers get the sentence from aria-label; the letters are hidden from them.
 const headline = document.querySelector('.hero h1');
-if (headline && !still) {
+if (headline) {
   let i = 0;
+  // Every letter gets its own colour, and sits a little off the line, like cut-out stickers.
+  const inks = ['var(--orange)', '#2f6bff', '#ff5fb7', '#17b565', '#8a5cff', 'var(--fg)', '#e0a800'];
+  const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const split = (node, into) => {
     node.childNodes.forEach((child) => {
       if (child.nodeType === 3) {
@@ -43,6 +46,9 @@ if (headline && !still) {
             letter.textContent = ch;
             letter.style.setProperty('--i', i++);
             letter.style.setProperty('--tilt', (i % 2 ? 9 : -9) + 'deg');
+            letter.style.setProperty('--lc', inks[(i * 3) % inks.length]);
+            letter.style.setProperty('--dy', ((rnd(i + 50) - 0.5) * 0.11).toFixed(3) + 'em');
+            letter.style.setProperty('--r', ((rnd(i + 90) - 0.5) * 10).toFixed(1) + 'deg');
             word.append(letter);
           });
           into.append(word);
@@ -179,4 +185,44 @@ if (!still && 'IntersectionObserver' in window) {
     if (!el.classList.contains('wordmark')) el.classList.add('armed');
     io.observe(el);
   });
+}
+
+// The pill in the blue block types out a few true things, one after another.
+const typer = document.querySelector('[data-typer]');
+if (typer && !still) {
+  const lines = typer.dataset.typer.split('|');
+  let line = 0, len = lines[0].length, dir = -1;
+  const tick = () => {
+    const text = lines[line];
+    let wait = dir < 0 ? 38 : 72;
+    if (dir < 0 && len === 0) { line = (line + 1) % lines.length; dir = 1; wait = 320; }
+    else if (dir > 0 && len === text.length) { dir = -1; wait = 1900; }
+    else { len += dir; typer.textContent = lines[line].slice(0, len); }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 2400);
+}
+
+// The ribbon of essays turns slowly by itself and faster as the page scrolls; cards wrap round the back.
+const ribbon = document.querySelector('.ribbon');
+if (ribbon && !still) {
+  const cards = [...ribbon.querySelectorAll('.rcard')];
+  const n = cards.length, base = cards.map((_, k) => k - n / 2 + 0.5);
+  let seen = false, last = 0, drift = 0;
+  const turn = (t) => {
+    if (!seen) return;
+    drift += Math.min(64, t - (last || t)) * 0.00016; last = t;
+    const off = drift + window.scrollY * 0.0032;
+    cards.forEach((card, k) => {
+      let a = (base[k] + off) % n; if (a < -n / 2) a += n; if (a >= n / 2) a -= n;
+      card.style.setProperty('--a', a.toFixed(3));
+      card.style.zIndex = 100 - Math.round(Math.abs(a) * 4);
+    });
+    requestAnimationFrame(turn);
+  };
+  new IntersectionObserver((es) => {
+    const now = es[0].isIntersecting;
+    if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
+    seen = now;
+  }).observe(ribbon);
 }

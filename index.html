@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -45,9 +45,22 @@
 
     <main id="main">
       <section class="hero" aria-label="Introduction">
-        <p class="bill cap"><span>San Francisco</span><span>Goes to too many shows</span></p>
-        <h1 class="wide">I used to audit social platforms. Now I <em>build things.</em></h1>
+        <h1>I used to audit social platforms. Now I <em>build things.</em></h1>
       </section>
+
+      <div class="stage">
+        <p class="cap"><span>San Francisco</span><span>Goes to too many shows</span></p>
+        <p class="typer" aria-label="Lindsay builds things"><i aria-hidden="true"></i><span aria-hidden="true">lindsay <b data-typer="builds things|audits algorithms|ships NLP pipelines|writes The Stress Test|goes to too many shows">builds things</b></span></p>
+      </div>
+
+      <nav class="pills" aria-label="Projects">
+        <a href="#p-impunity" style="--c:var(--yellow);--t:-5deg">Impunity Index</a>
+        <a href="#p-safet" style="--c:var(--blue);--t:-3deg">SAFE-T</a>
+        <a href="#p-lucid" style="--c:var(--pink);--t:5deg">LUCID</a>
+        <a href="#p-uav" style="--c:var(--lilac);--t:-4deg">UAV Human Detection</a>
+        <a href="#p-aiaudit" style="--c:var(--bone);--t:3deg">AI Audit</a>
+        <a href="#p-alba" style="--c:var(--green);--t:-5deg">Alba</a>
+      </nav>
 
       <div class="under">
         <div>
@@ -66,15 +79,6 @@
           </div>
         </div>
       </div>
-
-      <nav class="deck" aria-label="Projects">
-        <a class="card" href="#p-impunity" style="--c:var(--yellow);--t:-5deg;--y:8px;--i:0"><span class="cap">01 · NLP research</span><b class="wide">Impunity Index</b><span class="card-foot">47 people</span></a>
-        <a class="card" href="#p-safet" style="--c:var(--blue);--t:-3deg;--y:8px;--i:1"><span class="cap">02 · Equity audit</span><b class="wide">SAFE-T</b><span class="card-foot">2nd place</span></a>
-        <a class="card" href="#p-lucid" style="--c:var(--pink);--t:5deg;--y:-4px;--i:2"><span class="cap">03 · Content analysis</span><b class="wide">LUCID</b><span class="card-foot">Live</span></a>
-        <a class="card" href="#p-uav" style="--c:var(--lilac);--t:-4deg;--y:6px;--i:3"><span class="cap">04 · Computer vision</span><b class="wide">UAV Human Detection</b><span class="card-foot">Live demo</span></a>
-        <a class="card" href="#p-aiaudit" style="--c:var(--bone);--t:3deg;--y:-8px;--i:4"><span class="cap">05 · Compliance</span><b class="wide">AI Audit</b><span class="card-foot">Code</span></a>
-        <a class="card" href="#p-alba" style="--c:var(--green);--t:-5deg;--y:4px;--i:5"><span class="cap">06 · Extension</span><b class="wide">Alba</b><span class="card-foot">Chrome store</span></a>
-      </nav>
 
       <div class="ticker" aria-hidden="true"><div class="ticker-track wide"><span>Goes to too many shows</span><i>✺</i><span>AI engineer</span><i>✺</i><span>Former trust and safety</span><i>✺</i><span>Writes The Stress Test</span><i>✺</i><span>Duke, twice</span><i>✺</i><span>Goes to too many shows</span><i>✺</i><span>AI engineer</span><i>✺</i><span>Former trust and safety</span><i>✺</i><span>Writes The Stress Test</span><i>✺</i><span>Duke, twice</span><i>✺</i></div></div>
 
@@ -259,6 +263,28 @@
 
       <section id="writing" class="sec" aria-labelledby="writing-h">
         <header class="sec-head"><h2 class="wide" id="writing-h">Writing</h2><span class="cap">04 / 06</span></header>
+        <div class="ribbon" aria-hidden="true">
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--yellow);--a:-9.5"><span class="cap">Substack</span><b>Your AI Companion Is a Business Product</b></a>
+          <a class="rcard" href="https://www.law.kuleuven.be/ai-summer-school/blogpost/Blogposts/neural-privacy-and-democratic-self-rule-governance-challenges-of-invasive-brain-computer-interfaces" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--blue);--a:-8.5"><span class="cap">KU Leuven AI &amp; Democracy</span><b>Neural Privacy and Democratic Self-Rule</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/bias-isnt-a-bug-its-a-starting-condition?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--pink);--a:-7.5"><span class="cap">Substack</span><b>Explainability Isn't About the Output</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/babies-brains-and-robot-sociopaths?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--lilac);--a:-6.5"><span class="cap">Substack</span><b>Babies, Brains, and Robot Sociopaths</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/deepfakes-seeing-is-no-longer-believing?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--bone);--a:-5.5"><span class="cap">Substack</span><b>Deepfakes: Seeing Is No Longer Believing</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-black-box-of-hiring?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--green);--a:-4.5"><span class="cap">Substack</span><b>The Black Box of Hiring</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-body-their-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--orange);--a:-3.5"><span class="cap">Substack</span><b>Your Body, Their Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/when-your-face-becomes-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--yellow);--a:-2.5"><span class="cap">Substack</span><b>When Your Face Becomes Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-antitrust-paradox-in-the-age?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--blue);--a:-1.5"><span class="cap">Substack</span><b>The Antitrust Paradox in the Age of Big Tech</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-algorithm-that-helped-me-choose?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--pink);--a:-0.5"><span class="cap">Substack</span><b>The Algorithm That Helped Me Choose to Pursue a Master of Engineering</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--lilac);--a:0.5"><span class="cap">Substack</span><b>Your AI Companion Is a Business Product</b></a>
+          <a class="rcard" href="https://www.law.kuleuven.be/ai-summer-school/blogpost/Blogposts/neural-privacy-and-democratic-self-rule-governance-challenges-of-invasive-brain-computer-interfaces" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--bone);--a:1.5"><span class="cap">KU Leuven AI &amp; Democracy</span><b>Neural Privacy and Democratic Self-Rule</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/bias-isnt-a-bug-its-a-starting-condition?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--green);--a:2.5"><span class="cap">Substack</span><b>Explainability Isn't About the Output</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/babies-brains-and-robot-sociopaths?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--orange);--a:3.5"><span class="cap">Substack</span><b>Babies, Brains, and Robot Sociopaths</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/deepfakes-seeing-is-no-longer-believing?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--yellow);--a:4.5"><span class="cap">Substack</span><b>Deepfakes: Seeing Is No Longer Believing</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-black-box-of-hiring?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--blue);--a:5.5"><span class="cap">Substack</span><b>The Black Box of Hiring</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-body-their-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--pink);--a:6.5"><span class="cap">Substack</span><b>Your Body, Their Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/when-your-face-becomes-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--lilac);--a:7.5"><span class="cap">Substack</span><b>When Your Face Becomes Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-antitrust-paradox-in-the-age?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--bone);--a:8.5"><span class="cap">Substack</span><b>The Antitrust Paradox in the Age of Big Tech</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-algorithm-that-helped-me-choose?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--green);--a:9.5"><span class="cap">Substack</span><b>The Algorithm That Helped Me Choose to Pursue a Master of Engineering</b></a>
+        </div>
         <div class="pieces">
           <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
             <div><h3>Your AI Companion Is a Business Product</h3><p>Why AI companions feel supportive, reassuring and human, and why that's exactly the point.</p></div>

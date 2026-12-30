@@ -20,8 +20,8 @@ Personal website for Lindsay Gross highlighting AI engineering, product work, an
 ```
 ├── index.html       # Main page: hero, work, experience, writing, about, contact
 ├── about.html       # The longer About story
-├── styles.css       # "Lineup" design: Archivo type, dark by default, one colour per project
-├── script.js        # Theme toggle, stage lights, card tilt, stacking panels, scroll reveals
+├── styles.css       # "Sticker book" design: Archivo type, light by default, one colour per project
+├── script.js        # Theme toggle, coloured headline letters, typing pill, essay ribbon, stacking panels
 ├── assets/          # Portrait, resume, link-preview images
 └── README.md
 ```
@@ -37,4 +37,4 @@ Personal website for Lindsay Gross highlighting AI engineering, product work, an
 
 - Colors and fonts are CSS variables at the top of `styles.css`; each project panel picks one of the palette colours with `--c`.
 - The motion (drifting lights, tilting cards, stacking panels, the ticker) lives in `styles.css` and `script.js` and switches itself off for visitors who prefer reduced motion.
-- Add a project by copying an `<article class="panel">` block (and a matching `<a class="card">` in the deck), a job by copying a `<div class="entry">`, and an essay by copying an `<a class="piece">`.
+- Add a project by copying an `<article class="panel">` block (and a matching pill in `<nav class="pills">`), a job by copying a `<div class="entry">`, and an essay by copying an `<a class="piece">`.

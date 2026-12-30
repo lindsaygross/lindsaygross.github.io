@@ -1,5 +1,5 @@
 /*
-  lindsaygross.me — "Lineup".
+  lindsaygross.me — "Sticker book" (see the block near the end), built on "Lineup".
   A night poster with the lights on: near-black page, stage lights drifting behind it,
   wide Archivo display type, and each project printed on its own loud colour, like
   acts on a festival bill. Small print is tracked caps. Nothing is hidden without the script.
@@ -278,7 +278,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .about { display: grid; gap: 40px clamp(32px, 5vw, 88px); }
 @media (min-width: 900px) { .about { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } }
 .photo { position: relative; width: 100%; max-width: 440px; }
-.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); transform: rotate(-2.5deg); transition: transform 0.6s var(--bounce); }
+.portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); transform: rotate(-2.5deg); transition: transform 0.6s var(--bounce); }
 @media (hover: hover) { .photo:hover .portrait { transform: rotate(1deg) scale(1.02); } }
 /* A round sticker on the corner of the photo, turning slowly */
 .sticker { position: absolute; right: -8%; bottom: -7%; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); color: var(--ink); display: grid; place-items: center; overflow: hidden; }
@@ -324,6 +324,53 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
 @media (hover: hover) { .to-top:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-4px); } }
 
+/* ---------- Sticker book: paper page, a headline in every colour, pills with hard shadows ---------- */
+
+:root { --sticker: 2.5px solid var(--ink); --drop: 5px 6px 0 var(--ink); --stage: #1f5bff; }
+:root[data-theme="light"] .lights { display: none; }
+
+.hero { min-height: 0; }
+.hero h1 { border: 0; padding: clamp(24px, 4.6vw, 66px) var(--pad) clamp(26px, 4vw, 58px); font-family: var(--sans); font-weight: 800; font-stretch: 100%; letter-spacing: -0.04em; line-height: 1.03; font-size: clamp(42px, 10.4vw, 156px); text-wrap: wrap; }
+.hero.short h1 { font-size: clamp(40px, 8.6vw, 128px); }
+.hero h1.split em { color: inherit; }
+.hero h1.split { letter-spacing: -0.015em; }
+.hero h1.split .w { margin-right: 0.16em; }
+.hero h1 .l { color: var(--lc, inherit); transform: translateY(var(--dy, 0)) rotate(var(--r, 0deg)); }
+@media (hover: hover) { .hero h1 .l:hover { color: var(--lc, inherit); transform: translateY(calc(var(--dy, 0em) - 0.16em)) rotate(calc(var(--r, 0deg) * -2)) scale(1.1); } }
+
+.stage { display: grid; grid-template-rows: auto 1fr; margin: 0 var(--pad); padding: clamp(16px, 2.4vw, 34px); min-height: clamp(240px, 36vw, 520px); border-radius: clamp(22px, 3vw, 40px); background: var(--stage); color: #fff; overflow: hidden; }
+.stage .cap { display: flex; flex-wrap: wrap; gap: 0 0.6em; color: #fff; }
+.stage .cap span + span::before { content: "\00b7\00a0"; }
+.typer { place-self: center; display: inline-flex; align-items: center; gap: 0.28em; max-width: 100%; padding: 0.38em 0.8em; border-radius: 999px; background: #fff; color: var(--ink); font: 800 clamp(17px, 4.7vw, 84px)/1.15 var(--sans); letter-spacing: -0.03em; white-space: nowrap; box-shadow: 0 20px 50px rgb(0 0 60 / 0.3); }
+.typer i { flex: none; width: 0.72em; height: 0.72em; border-radius: 50%; background: var(--green); box-shadow: inset -0.07em -0.08em 0 rgb(0 0 0 / 0.14); }
+.typer b { font-weight: 800; padding-right: 0.05em; border-right: 0.07em solid var(--stage); }
+
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 1.8vw, 26px) clamp(10px, 1.5vw, 22px); padding: clamp(36px, 5.5vw, 80px) var(--pad) clamp(12px, 2vw, 28px); }
+.pills a { padding: 0.5em 0.95em; border: var(--sticker); border-radius: 999px; background: var(--c); color: var(--ink); box-shadow: var(--drop); font: 800 clamp(19px, 3.2vw, 46px)/1.1 var(--sans); letter-spacing: -0.03em; text-decoration: none; transform: rotate(var(--t)); transition: transform 0.35s var(--bounce), box-shadow 0.2s; }
+.pills a::before { content: "\273A"; margin-right: 0.3em; }
+.pills a[style*="--bone"] { background: #fff; }
+@media (hover: hover) { .pills a:hover { transform: rotate(0deg) translate(-3px, -4px) scale(1.04); box-shadow: 9px 11px 0 var(--ink); } }
+
+:root[data-theme="light"] .bar { border: var(--sticker); }
+:root[data-theme="light"] .bar.ghost { background: #fff; color: var(--ink); box-shadow: 4px 5px 0 var(--ink); }
+:root[data-theme="light"] .tags li { background: #fff; border: 2px solid var(--ink); }
+:root[data-theme="light"] .portrait { border: var(--sticker); box-shadow: 8px 10px 0 var(--ink); }
+:root[data-theme="light"] .sticker { border: var(--sticker); }
+:root[data-theme="light"] .panel, :root[data-theme="light"] .warp { border: var(--sticker); }
+:root[data-theme="light"] .to-top { border: var(--sticker); background: var(--yellow); color: var(--ink); }
+.wall { background: var(--fg); color: var(--bg); }
+
+/* ---------- The ribbon: the essays as a curved strip of cards that turns as the page scrolls ---------- */
+
+.ribbon { display: none; position: relative; height: 372px; margin: 0 calc(var(--pad) * -1) clamp(20px, 3vw, 44px); perspective: 1400px; overflow: hidden; }
+@media (min-width: 900px) { .ribbon { display: block; } }
+.rcard { --abs: max(var(--a), calc(var(--a) * -1)); position: absolute; left: 50%; top: 30px; width: 200px; height: 270px; margin-left: -100px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border: var(--sticker); border-radius: 18px; background: var(--c); color: var(--ink); text-decoration: none; box-shadow: 0 18px 30px rgb(0 0 0 / 0.22); will-change: transform;
+  transform: translateX(calc(var(--a) * 172px)) translateY(calc(var(--a) * var(--a) * 4.5px)) translateZ(calc(var(--abs) * -30px)) rotateY(calc(var(--a) * 11deg)); }
+.rcard[style*="--bone"] { background: #fff; }
+.rcard .cap { color: rgb(12 12 14 / 0.7); font-size: 10px; }
+.rcard b { font: 800 20px/1.06 var(--sans); letter-spacing: -0.02em; }
+@media (hover: hover) { .rcard:hover { filter: brightness(1.06); box-shadow: var(--drop); } }
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -337,8 +384,10 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 
   /* Headline: each letter drops in and lands with a small bounce. Only once the script has split it. */
   .hero h1.split .l { animation: land 0.7s var(--bounce) both; animation-delay: calc(var(--i) * 24ms + 120ms); }
-  @keyframes land { from { opacity: 0; transform: translateY(0.55em) rotate(var(--tilt, 8deg)) scale(0.7); } }
+  @keyframes land { from { opacity: 0; transform: translateY(0.7em) rotate(var(--tilt, 8deg)) scale(0.6); } }
 
+  .typer b { animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { border-right-color: transparent; } }
   .wall p:nth-child(odd) { animation: wall-a 26s linear infinite; }
   .wall p:nth-child(even) { animation: wall-b 26s linear infinite; }
   .warp-rows span { animation: warp 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.42s); }
