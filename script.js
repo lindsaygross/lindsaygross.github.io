@@ -226,3 +226,31 @@ if (ribbon && !still) {
     seen = now;
   }).observe(ribbon);
 }
+
+// The pink panel bulges under the pointer: letters near it swell and push outwards, like a lens.
+const warp = document.querySelector('.warp-rows');
+if (warp && !still && matchMedia('(hover: hover)').matches) {
+  warp.querySelectorAll('span').forEach((row) => {
+    const text = row.textContent; row.textContent = '';
+    for (const ch of text) {
+      if (ch === ' ') row.append(' ');
+      else { const b = document.createElement('b'); b.textContent = ch; row.append(b); }
+    }
+  });
+  const letters = [...warp.querySelectorAll('b')];
+  const panel = warp.closest('.warp');
+  let px = 0, py = 0, queued = false;
+  const bulge = () => {
+    queued = false;
+    const box = warp.getBoundingClientRect(), reach = Math.max(120, box.width * 0.17);
+    letters.forEach((b) => {
+      const dx = b.offsetLeft + b.offsetWidth / 2 - (px - box.left), dy = b.offsetTop + b.offsetHeight / 2 - (py - box.top);
+      const d = Math.hypot(dx, dy), f = d < reach ? Math.pow(1 - d / reach, 2) : 0;
+      b.style.setProperty('--s', (1 + f * 0.75).toFixed(3));
+      b.style.setProperty('--px', (d ? dx / d * f * reach * 0.1 : 0).toFixed(1) + 'px');
+      b.style.setProperty('--py', (d ? dy / d * f * reach * 0.16 : 0).toFixed(1) + 'px');
+    });
+  };
+  panel.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!queued) { queued = true; requestAnimationFrame(bulge); } });
+  panel.addEventListener('pointerleave', () => letters.forEach((b) => { b.style.removeProperty('--s'); b.style.removeProperty('--px'); b.style.removeProperty('--py'); }));
+}
