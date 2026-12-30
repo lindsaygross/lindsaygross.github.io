@@ -265,7 +265,7 @@ const ribbon = document.querySelector('.ribbon');
 if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
 
 // The projects: a film roll. A long strip of small frames snakes towards you and curls into a roll at the far end;
-// it feeds through as the page scrolls and can be dragged. A frame grows under the pointer; clicking it shows that project's card.
+// it feeds through as the page scrolls and can be dragged or scrolled. Pointing at a frame brings its card up; clicking keeps it open.
 const roll = document.querySelector('.roll'), reelWrap = document.querySelector('.reel-wrap');
 if (roll && reelWrap) {
   const reel = reelWrap.querySelector('.reel'), floor = reelWrap.querySelector('.reel-floor');
@@ -276,6 +276,10 @@ if (roll && reelWrap) {
     cards.forEach((card, c) => card.classList.toggle('on', c === active));
     frames.forEach((f, c) => f.classList.toggle('on', c % cards.length === active));
   };
+  // The project's card comes up over the film: while a frame is pointed at, or until closed once a frame is clicked.
+  const open = (k, pin) => { show(k); reelWrap.classList.add('peek'); reelWrap.classList.toggle('pin', pin); };
+  const close = () => { reelWrap.classList.remove('peek', 'pin'); frames.forEach((f) => f.classList.remove('on')); };
+  const pinned = () => reelWrap.classList.contains('pin');
 
   const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 150, TURN = 0.42, STAND = 1.0;
   const frames = Array.from({ length: N }, (_, i) => {
@@ -284,7 +288,8 @@ if (roll && reelWrap) {
     const no = document.createElement('span'), name = document.createElement('b');
     no.textContent = String(i % cards.length + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
     f.append(no, name);
-    f.addEventListener('click', () => { if (moved < 8) show(i); });
+    f.addEventListener('click', () => { if (moved < 8) open(i, true); });
+    f.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !down && !pinned()) open(i, false); });
     floor.append(f);
     return f;
   });
@@ -326,17 +331,17 @@ if (roll && reelWrap) {
     requestAnimationFrame(turn);
   };
   reel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
-  reel.addEventListener('pointerleave', () => { held = false; wound = 0; });
-  // Scrolling over the film winds it up into the roll. After two full sets of projects the page takes the scroll back,
+  reel.addEventListener('pointerleave', () => { held = false; wound = 0; if (!pinned()) close(); });
+  // Scrolling over the film winds it up into the roll. After one full set of projects the page takes the scroll back,
   // so nobody gets stuck here.
   reel.addEventListener('wheel', (e) => {
-    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1) / 90;
-    if (still || Math.abs(wound + d) > cards.length * 2) return;
+    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1) / 280;
+    if (still || Math.abs(wound + d) > cards.length) return;
     e.preventDefault();
     wound += d; drift += d; rest = performance.now() + 3000;
     if (!seen) place();
   }, { passive: false });
-  reel.addEventListener('pointerdown', (e) => { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
+  reel.addEventListener('pointerdown', (e) => { if (pinned() && !e.target.closest('.frame')) close(); down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
   addEventListener('pointermove', (e) => {
     if (!down) return;
     const by = (e.clientX - down.x) - (e.clientY - down.y);   // drag right or up to wind the film on
@@ -347,14 +352,12 @@ if (roll && reelWrap) {
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   addEventListener('resize', () => { fit(); place(); });
 
-  const nav = document.createElement('div'); nav.className = 'reel-nav';
-  [['←', -1, 'Previous project'], ['→', 1, 'Next project']].forEach(([label, by, name]) => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-label', name);
-    b.addEventListener('click', () => show(active + by)); nav.append(b);
-  });
-  roll.append(nav);
+  const shut = document.createElement('button'); shut.type = 'button'; shut.className = 'reel-x'; shut.textContent = '×';
+  shut.setAttribute('aria-label', 'Close project'); shut.addEventListener('click', close);
+  roll.append(shut);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   reelWrap.classList.add('live');
-  fit(); show(0); place();
+  fit(); place();
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
     if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
@@ -364,7 +367,7 @@ if (roll && reelWrap) {
   document.querySelectorAll('.pills a[href^="#p-"]').forEach((pill) => pill.addEventListener('click', (e) => {
     const k = cards.findIndex((card) => '#' + card.id === pill.getAttribute('href'));
     if (k < 0) return;
-    e.preventDefault(); show(k);
+    e.preventDefault(); open(k, true);
     reelWrap.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }));
 }

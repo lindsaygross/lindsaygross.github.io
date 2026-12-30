@@ -382,10 +382,8 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .pcard .links a { color: var(--ink); }
 /* The film roll: a long strip of small frames that snakes towards you and curls into a roll at the far end. */
 .reel { display: none; }
-.reel-wrap.live { display: grid; gap: clamp(8px, 3vw, 48px); align-items: center; }
-@media (min-width: 1200px) { .reel-wrap.live { grid-template-columns: minmax(0, 1fr) 330px; } }
+.reel-wrap.live { position: relative; }
 .reel-wrap.live .reel { display: block; position: relative; height: clamp(560px, 92vw, 1000px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
-@media (min-width: 1200px) { .reel-wrap.live .reel { margin-right: 0; } }
 .reel-floor { position: absolute; left: 58%; top: 66%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k, 1)) rotateX(58deg) rotateZ(-24deg); }
 @media (max-width: 599px) { .reel-floor { left: 80%; } }
 .frame { position: absolute; left: -102px; top: -40px; width: 204px; height: 80px; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); border-radius: 7px; background: var(--c); color: var(--ink); cursor: pointer; will-change: transform; outline: 3px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 5px #fff; }
@@ -399,12 +397,12 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 @media (hover: hover) { .frame:hover { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); } }
 .frame:active { --pop: 1.6; --lift: 46px; }
 .frame.on { box-shadow: 0 0 0 5px var(--ink); }
-.reel-wrap.live .roll { display: grid; margin: 0; padding: 0; overflow: visible; justify-items: center; }
-.reel-wrap.live .pcard { grid-area: 1 / 1; width: min(100%, 330px); min-height: 380px; opacity: 0; visibility: hidden; transform: rotate(2deg) scale(0.96); transition: opacity 0.25s, transform 0.35s var(--bounce), visibility 0s 0.25s; box-shadow: var(--drop); }
-.reel-wrap.live .pcard.on { opacity: 1; visibility: visible; transform: rotate(-1.2deg); transition: opacity 0.25s, transform 0.35s var(--bounce); }
-.reel-nav { grid-area: 2 / 1; display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
-.reel-nav button { width: 44px; height: 44px; border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 18px/1 var(--sans); cursor: pointer; box-shadow: 3px 4px 0 var(--ink); }
-.reel-nav button:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(12px, 5vw, 70px); z-index: 4; display: grid; width: min(100%, clamp(300px, 34vw, 440px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
+.reel-wrap.live.pin .roll { pointer-events: auto; }
+.reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: clamp(340px, 36vw, 460px); opacity: 0; visibility: hidden; transform: rotate(2deg) scale(0.96); transition: opacity 0.25s, transform 0.35s var(--bounce), visibility 0s 0.25s; box-shadow: var(--drop); }
+.reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; transform: rotate(-1.2deg); transition: opacity 0.25s, transform 0.35s var(--bounce); }
+.reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 40px; height: 40px; margin: -14px -12px 0 0; border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 22px/1 var(--sans); cursor: pointer; box-shadow: 3px 4px 0 var(--ink); }
+.reel-wrap.live.pin .reel-x { display: block; }
 .wall { background: none; color: var(--fg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: clamp(34px, 6.2vw, 100px); line-height: 1; letter-spacing: -0.04em; padding: 0.16em 0 0.2em; margin: clamp(72px, 10vw, 150px) 0; }
 .sec { padding-bottom: clamp(88px, 12vw, 180px); }
 .sec-head { padding-bottom: clamp(34px, 5vw, 76px); }
