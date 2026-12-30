@@ -256,7 +256,7 @@ const ribbon = document.querySelector('.ribbon');
 if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
 
 // The projects: a film roll. A long strip of small frames snakes towards you and curls into a roll at the far end;
-// it feeds through as the page scrolls and can be dragged. Picking a frame shows that project's card beside it.
+// it feeds through as the page scrolls and can be dragged. A frame grows under the pointer; clicking it shows that project's card.
 const roll = document.querySelector('.roll'), reelWrap = document.querySelector('.reel-wrap');
 if (roll && reelWrap) {
   const reel = reelWrap.querySelector('.reel'), floor = reelWrap.querySelector('.reel-floor');
@@ -268,14 +268,13 @@ if (roll && reelWrap) {
     frames.forEach((f, c) => f.classList.toggle('on', c % cards.length === active));
   };
 
-  const N = 40, STRIP = 11, STEP = 64, SWAY = 130, R0 = 125, WIND = 14 / (2 * Math.PI);
+  const N = 34, STRIP = 9, STEP = 82, SWAY = 140, R0 = 135, WIND = 15 / (2 * Math.PI);
   const frames = Array.from({ length: N }, (_, i) => {
     const card = cards[i % cards.length], f = document.createElement('div');
     f.className = 'frame'; f.style.setProperty('--c', card.style.getPropertyValue('--c'));
     const no = document.createElement('span'), name = document.createElement('b');
     no.textContent = String(i % cards.length + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
     f.append(no, name);
-    f.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
     f.addEventListener('click', () => { if (moved < 8) show(i); });
     floor.append(f);
     return f;
@@ -293,7 +292,7 @@ if (roll && reelWrap) {
       const s = (u - STRIP) * STEP, th = (R0 - Math.sqrt(Math.max(0, R0 * R0 - 2 * WIND * s))) / WIND, r = R0 - WIND * th;
       x = -SWAY + th * 2.2; y = yEnd - r * Math.sin(th); z = R0 - r * Math.cos(th); rx = -th;
     }
-    f.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(3)}rad) rotateX(${rx.toFixed(3)}rad)`;
+    f.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(3)}rad) rotateX(${rx.toFixed(3)}rad) translateZ(var(--lift, 0px)) scale(var(--pop, 1))`;
     f.style.opacity = Math.max(0, Math.min(1, u * 1.2, (N - 1 - u) * 0.8)).toFixed(2);
     f.classList.toggle('far', u > STRIP + 1);
   };
@@ -304,7 +303,7 @@ if (roll && reelWrap) {
     const off = drift + window.scrollY * pace;
     frames.forEach((f, i) => put(f, (((i + off) % N) + N) % N));
   };
-  const fit = () => reel.style.setProperty('--k', Math.min(1, reel.clientHeight / 640, reel.clientWidth / 600).toFixed(3));
+  const fit = () => reel.style.setProperty('--k', Math.max(0.62, Math.min(1.15, reel.clientHeight / 700, reel.clientWidth * 0.62 / 620)).toFixed(3));
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
