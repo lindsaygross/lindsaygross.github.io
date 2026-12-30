@@ -278,14 +278,14 @@ if (roll && reelWrap) {
   };
   // The project's card comes up over the film: while a frame is pointed at, or until closed once a frame is clicked.
   // It grows out of the frame it belongs to: the card's zoom starts from wherever that frame is on screen.
-  let wait = 0, quiet = 0;
   const open = (k, from) => {
     const box = roll.getBoundingClientRect(), r = from ? from.getBoundingClientRect() : box;
     roll.style.setProperty('--ox', (r.left + r.width / 2 - box.left).toFixed(0) + 'px');
     roll.style.setProperty('--oy', (r.top + r.height / 2 - box.top).toFixed(0) + 'px');
     show(k); reelWrap.classList.add('peek');
   };
-  const close = () => { clearTimeout(wait); reelWrap.classList.remove('peek'); frames.forEach((f) => f.classList.remove('on')); };
+  const small = matchMedia('(max-width: 599px)');   // on a phone the card sits under the film and one is always showing
+  const close = () => { if (small.matches) return; reelWrap.classList.remove('peek'); frames.forEach((f) => f.classList.remove('on')); };
 
   const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 300, TURN = 0.12, STAND = 0.9;
   // Only the first six frames are projects. The rest of the film is blank frames in the same colours, which is what the roll is wound from.
@@ -297,9 +297,7 @@ if (roll && reelWrap) {
       const no = document.createElement('span'), name = document.createElement('b');
       no.textContent = String(i + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
       f.append(no, name);
-      f.addEventListener('click', () => { if (moved < 8) { clearTimeout(wait); open(i, f); } });
-      f.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || down || performance.now() < quiet) return; clearTimeout(wait); wait = setTimeout(() => open(i, f), 160); });
-      f.addEventListener('pointerleave', () => clearTimeout(wait));
+      f.addEventListener('click', () => { if (moved < 8) open(i, f); });
     }
     floor.append(f);
     return f;
@@ -331,17 +329,20 @@ if (roll && reelWrap) {
   // through the window, sways a little on its own, and can be dragged, all within those limits.
   const LO = 0.2, HI = 6.8, RUN = 4.4;
   let seen = false, held = false, last = 0, drift = 0, shown = null, speed = 0, sway = 0, down = null, moved = 0;
-  const at = (d) => {
+  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '';
+  const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const base = () => {
     const box = reel.getBoundingClientRect();
-    const through = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
-    return Math.max(LO, Math.min(HI, 0.5 + through * RUN + d + (still ? 0 : 0.25 * Math.sin(sway))));
+    return 0.5 + lim((innerHeight - box.top) / (innerHeight + box.height), 0, 1) * RUN;
   };
-  // The film springs to where it should be rather than jumping there, so scrolling and dragging feel lively.
+  // The film glides to where it should be rather than jumping there. What the hand adds (drift) is kept inside
+  // the range the film can actually show, so it never has slack to take up before it moves again.
   const place = (snap) => {
-    drift = Math.max(LO - 0.5 - RUN, Math.min(HI - 0.5, drift));
-    const to = at(drift);
+    const b = base();
+    drift = lim(drift, LO - b, HI - b);
+    const to = lim(b + drift + (still ? 0 : 0.25 * Math.sin(sway)), LO, HI);
     if (snap || shown === null || still) { shown = to; speed = 0; }
-    else { speed = (speed + (to - shown) * 0.075) * 0.8; shown += speed; }   // a soft spring: it overshoots a touch and settles
+    else { speed = (speed + (to - shown) * 0.12) * 0.66; shown += speed; }
     frames.forEach((f, i) => put(f, (((i + shown) % N) + N) % N));
   };
   // Size and centre the whole film inside its box, whatever the window, so the roll is never cut off.
@@ -363,33 +364,57 @@ if (roll && reelWrap) {
       k = Math.max(0.3, Math.min(2.4, k * Math.min(box.width * 0.98 / (r - l), box.height * 0.97 / (b - t))));
     }
     reel.style.setProperty('--k', k.toFixed(3)); place(true);
+    // Which way, and how far, the flat strip moves on screen per frame of travel: dragging follows the hand with it.
+    const u = (i) => (((i + shown) % N) + N) % N;
+    const mid = (u0) => frames.map((f, i) => [Math.abs(u(i) - u0), i]).sort((p, q) => p[0] - q[0])[0][1];
+    const c = (i) => { const q = frames[i].getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; };
+    const i1 = mid(5), i2 = mid(7), du = u(i2) - u(i1), p1 = c(i1), p2 = c(i2);
+    if (du) { ax = (p2[0] - p1[0]) / du; ay = (p2[1] - p1[1]) / du; a2 = ax * ax + ay * ay || 1; }
   };
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
     if (!held && !down) sway += dt * 0.00045;
     place();
+    // Which project the pointer is really on right now, checked every frame because the film moves under it.
+    // It only counts once the pointer itself has moved, so scrolling the page past the film sets nothing off.
+    let h = null;
+    if (inside && armed && !down) {
+      const el = document.elementFromPoint(px, py), f = el && el.closest ? el.closest('.frame') : null;
+      if (f && !f.classList.contains('blank') && !f.classList.contains('far')) h = f;
+    }
+    if (h !== hot) { if (hot) hot.classList.remove('hot'); if (h) h.classList.add('hot'); hot = h; since = t; }
+    if (hot && Math.abs(speed) < 0.004 && t - since > 240) {
+      const k = frames.indexOf(hot);
+      if (!(reelWrap.classList.contains('peek') && active === k)) open(k, hot);
+    }
     requestAnimationFrame(turn);
   };
   reel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
-  reel.addEventListener('pointerleave', () => { held = false; });
-  // With the pointer on the film itself, scrolling moves the film. On the background around it the page scrolls as
-  // usual, and it does again once the film reaches either end. A sideways swipe moves the film from anywhere.
+  reel.addEventListener('pointerleave', () => { held = false; inside = false; });
+  reel.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; inside = true; armed = true; } });
+  addEventListener('scroll', () => { armed = false; }, { passive: true });
+  // One scroll gesture belongs to whatever it started on: the film, if the pointer was put on it, or the page.
+  // It stays that way until the gesture ends, so the page never grabs it halfway or gets trapped. At either end
+  // of the film the page takes over. A sideways swipe always moves the film.
   reel.addEventListener('wheel', (e) => {
-    const side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    const d = (side ? e.deltaX : e.target.closest('.frame') ? e.deltaY : 0) * (e.deltaMode ? 30 : 1) / 95;
-    if (!d || Math.abs(at(drift + d) - at(drift)) < 0.002) return;
-    e.preventDefault(); clearTimeout(wait); quiet = performance.now() + 700; drift += d;
+    const now = performance.now(), side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    if (now - gest > 220) mode = side || (armed && e.target.closest('.frame')) ? 'film' : 'page';
+    gest = now;
+    if (mode !== 'film') return;
+    const b = base(), next = lim(drift + (side ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1) / 95, LO - b, HI - b);
+    if (Math.abs(next - drift) < 0.002) { mode = 'page'; return; }
+    e.preventDefault(); drift = next;
     if (!seen) place();
   }, { passive: false });
   reel.addEventListener('pointerdown', (e) => { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
   addEventListener('pointermove', (e) => {
     if (!down) return;
-    const by = (e.clientX - down.x) - (e.clientY - down.y);   // drag right or up to wind the film on
-    moved = Math.abs(by); drift = down.drift + by / 60;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    moved = Math.hypot(dx, dy); drift = down.drift + (dx * ax + dy * ay) / a2;   // the film stays under the hand
     if (!seen) place();
   });
-  const lift = () => { down = null; };
+  const lift = (e) => { if (down && e.type === 'pointercancel') drift = down.drift; down = null; };
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   addEventListener('resize', fit);
 
@@ -400,9 +425,12 @@ if (roll && reelWrap) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   reelWrap.classList.add('live');
   fit();
+  if (small.matches) open(0, null);
+  small.addEventListener('change', () => { if (small.matches) open(active, null); else close(); fit(); });
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
     if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
+    if (!now) drift = 0;
     seen = now;
   }).observe(reel);
 
