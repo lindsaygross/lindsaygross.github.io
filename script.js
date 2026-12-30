@@ -243,6 +243,15 @@ const spin = (strip, cards, pace) => {
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   strip.addEventListener('click', (e) => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
   strip.addEventListener('dragstart', (e) => e.preventDefault());
+  // A sideways swipe on a trackpad, or shift plus the wheel, turns the strip. Up and down still scrolls the page.
+  strip.addEventListener('wheel', (e) => {
+    const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+    if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+    e.preventDefault();
+    want = null; rest = performance.now() + 4000;
+    drift -= dx * (e.deltaMode ? 30 : 1) / ((cards[0].offsetWidth || 200) * 0.9);
+    if (!seen) place();
+  }, { passive: false });
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
     if (now && !seen) { seen = true; last = 0; requestAnimationFrame(turn); }
