@@ -384,9 +384,9 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .reel { display: none; }
 .reel-wrap.live { display: grid; gap: clamp(8px, 3vw, 48px); align-items: center; }
 @media (min-width: 1200px) { .reel-wrap.live { grid-template-columns: minmax(0, 1fr) 330px; } }
-.reel-wrap.live .reel { display: block; position: relative; height: clamp(460px, 70vw, 780px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.reel-wrap.live .reel { display: block; position: relative; height: clamp(520px, 82vw, 900px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
 @media (min-width: 1200px) { .reel-wrap.live .reel { margin-right: 0; } }
-.reel-floor { position: absolute; left: 62%; top: 92%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k, 1)) rotateX(58deg) rotateZ(-34deg); }
+.reel-floor { position: absolute; left: 58%; top: 66%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k, 1)) rotateX(58deg) rotateZ(-24deg); }
 @media (max-width: 599px) { .reel-floor { left: 80%; } }
 .frame { position: absolute; left: -102px; top: -40px; width: 204px; height: 80px; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); border-radius: 7px; background: var(--c); color: var(--ink); cursor: pointer; will-change: transform; outline: 3px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 5px #fff; }
 .frame[style*="--bone"] { background: #f4f2ec; }

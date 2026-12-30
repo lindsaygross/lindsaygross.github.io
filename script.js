@@ -268,7 +268,7 @@ if (roll && reelWrap) {
     frames.forEach((f, c) => f.classList.toggle('on', c % cards.length === active));
   };
 
-  const N = 34, STRIP = 9, STEP = 82, SWAY = 140, R0 = 135, WIND = 15 / (2 * Math.PI);
+  const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 150, TURN = 0.42, STAND = 1.0;
   const frames = Array.from({ length: N }, (_, i) => {
     const card = cards[i % cards.length], f = document.createElement('div');
     f.className = 'frame'; f.style.setProperty('--c', card.style.getPropertyValue('--c'));
@@ -280,14 +280,19 @@ if (roll && reelWrap) {
     return f;
   });
 
-  // Where a frame sits, u frames along from the near end: flat and swaying first, then wound up into the roll.
-  const yEnd = -STRIP * STEP;
+  // Where a frame sits, u frames along from the near end. Nearest the viewer the strip tips over an edge and hangs
+  // upright, so those frames face you and read straight; then it lies flat and sways; then it winds up into the roll.
+  const yEnd = -(STRIP - NEAR) * STEP;
   const put = (f, u) => {
     let x, y, z = 0, rz = 0, rx = 0;
-    if (u <= STRIP) {
-      const t = u / STRIP, w = 1.5 * Math.PI;
-      x = SWAY * Math.sin(w * t); y = -u * STEP;
-      rz = Math.atan2(SWAY * w / STRIP * Math.cos(w * t), STEP);
+    if (u < NEAR) {
+      const s = (NEAR - u) * STEP, bend = DROP * STAND, ph = Math.min(s / DROP, STAND), e = Math.max(0, s - bend);
+      x = SWAY; y = DROP * Math.sin(ph) + e * Math.cos(STAND); z = -DROP * (1 - Math.cos(ph)) - e * Math.sin(STAND);
+      rx = -ph; rz = TURN * ph / STAND;
+    } else if (u <= STRIP) {
+      const t = (u - NEAR) / (STRIP - NEAR);
+      x = SWAY * Math.cos(Math.PI * t); y = -(u - NEAR) * STEP;
+      rz = Math.atan2(-SWAY * Math.PI / (STRIP - NEAR) * Math.sin(Math.PI * t), STEP);
     } else {
       const s = (u - STRIP) * STEP, th = (R0 - Math.sqrt(Math.max(0, R0 * R0 - 2 * WIND * s))) / WIND, r = R0 - WIND * th;
       x = -SWAY + th * 2.2; y = yEnd - r * Math.sin(th); z = R0 - r * Math.cos(th); rx = -th;
@@ -303,7 +308,7 @@ if (roll && reelWrap) {
     const off = drift + window.scrollY * pace;
     frames.forEach((f, i) => put(f, (((i + off) % N) + N) % N));
   };
-  const fit = () => reel.style.setProperty('--k', Math.max(0.62, Math.min(1.15, reel.clientHeight / 700, reel.clientWidth * 0.62 / 620)).toFixed(3));
+  const fit = () => reel.style.setProperty('--k', Math.max(0.66, Math.min(1.3, reel.clientHeight / 760, reel.clientWidth * 0.6 / 560)).toFixed(3));
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
