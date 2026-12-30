@@ -295,7 +295,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 
 /* ---------- Contact ---------- */
 
-.contact .mail { display: inline-block; font-size: clamp(22px, 5.2vw, 84px); letter-spacing: -0.045em; text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; text-decoration-color: var(--orange); overflow-wrap: anywhere; }
+.contact .mail { display: inline-block; font-size: clamp(22px, 5.2vw, 84px); letter-spacing: -0.045em; text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; text-decoration-color: var(--blue); overflow-wrap: anywhere; }
 @media (hover: hover) { .contact .mail:hover { color: var(--hl); } }
 .contact .bars { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: clamp(28px, 4vw, 52px); max-width: 960px; }
 
@@ -387,7 +387,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 /* The film roll: a long strip of small frames that snakes towards you and curls into a roll at the far end. */
 .reel { display: none; }
 .reel-wrap.live { position: relative; }
-.reel-wrap.live .reel { display: block; position: relative; height: clamp(600px, 78vw, 1080px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.reel-wrap.live .reel { display: block; position: relative; height: clamp(520px, min(78vw, 100vh - 110px), 1080px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
 .reel-floor { position: absolute; left: 58%; top: 66%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k, 1)) rotateX(58deg) rotateZ(-24deg); }
 @media (max-width: 599px) { .reel-floor { left: 64%; top: 62%; } .reel-wrap.live .reel { height: 560px; } }
 .frame { position: absolute; left: -102px; top: -40px; width: 204px; height: 80px; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); border-radius: 7px; background: var(--c); color: var(--ink); cursor: pointer; will-change: transform; outline: 3px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 5px #fff; }
@@ -400,7 +400,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 @property --pop { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --lift { syntax: '<length>'; inherits: false; initial-value: 0px; }
 .frame { transition: --pop 0.22s var(--bounce), --lift 0.22s ease-out; }
-@media (hover: hover) { .frame:not(.blank):hover { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); } }
+.frame.hot { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); }
 .frame:not(.blank):active { --pop: 1.6; --lift: 46px; }
 .frame.on { box-shadow: 0 0 0 5px var(--ink); }
 .reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(10px, 4vw, 56px); z-index: 4; display: grid; width: min(100%, clamp(300px, 40vw, 540px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
@@ -429,7 +429,8 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   @keyframes drift-c { to { transform: translate(-22vw, -26vh) scale(1.2); } }
 
   /* Headline: each letter drops in and lands with a small bounce. Only once the script has split it. */
-  .hero h1.split .l { animation: land 0.7s var(--bounce) both; animation-delay: calc(var(--i) * 24ms + 120ms); }
+  .hero h1.split .l { animation: land 0.7s var(--bounce) both, hop 0.55s ease-in-out; animation-delay: calc(var(--i) * 24ms + 120ms), calc(var(--i) * 55ms + 1050ms); }
+  @keyframes hop { 45% { transform: translateY(calc(var(--dy, 0em) - 0.16em)) rotate(calc(var(--r, 0deg) * -2)) scale(1.1); } }
   @keyframes land { from { opacity: 0; transform: translateY(0.7em) rotate(var(--tilt, 8deg)) scale(0.6); } }
 
   .typer b { animation: caret 1s steps(1) infinite; }
@@ -478,4 +479,11 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   .panel { min-height: 0; }
   .sticker { right: -3%; }
   .photo { width: 92%; }
+}
+
+/* On a phone the project card sits under the film, always showing one, so it never covers the frames you tap. */
+@media (max-width: 599px) {
+  .reel-wrap.live .roll { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 4px; pointer-events: auto; }
+  .reel-wrap.live .pcard, .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; transition: opacity 0.25s; }
+  .reel-wrap.live .reel-x { display: none !important; }
 }
