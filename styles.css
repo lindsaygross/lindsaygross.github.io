@@ -178,8 +178,8 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 
 .warp { margin: 0 var(--pad) clamp(56px, 8vw, 120px); padding: clamp(36px, 6vw, 96px) clamp(12px, 2vw, 32px); border-radius: var(--r); background: var(--pink); color: #d3122f; text-align: center; overflow: hidden; }
 .warp blockquote { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
-.warp-rows { display: grid; font-size: clamp(11px, 2.85vw, 46px); line-height: 1.04; text-transform: uppercase; letter-spacing: 0; font-weight: 700; }
-.warp-rows span { white-space: nowrap; font-stretch: calc(62% + var(--i) * 9%); }
+.warp-rows { display: grid; font-size: clamp(18px, 4.7vw, 76px); line-height: 1.04; text-transform: uppercase; letter-spacing: 0; font-weight: 700; }
+.warp-rows span { white-space: nowrap; font-stretch: calc(62% + var(--i) * 12%); }
 @keyframes warp { from { font-stretch: 62%; } to { font-stretch: 125%; } }
 
 /* ---------- Work: one loud panel per project, stacking like a deck as you scroll ---------- */
