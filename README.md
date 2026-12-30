@@ -1,6 +1,6 @@
 # Lindsay Gross — Responsible AI Portfolio
 
-Personal website for Lindsay Gross highlighting AI engineering, product work, and writing on responsible technology. Built with semantic HTML, modern CSS, and a sprinkle of vanilla JavaScript so it can be deployed directly to GitHub Pages.
+Personal website for Lindsay Gross highlighting AI engineering, product work, and writing on responsible technology. Built with semantic HTML, modern CSS, and a little vanilla JavaScript so it can be deployed directly to GitHub Pages.
 
 ## Getting started locally
 
@@ -18,14 +18,12 @@ Personal website for Lindsay Gross highlighting AI engineering, product work, an
 ## Project structure
 
 ```
-LINDSAYGROSSWEBSITE
-├── index.html       # Main page with all sections
-├── styles.css       # Global styles and responsive layout
-├── script.js        # Smooth scrolling, nav toggle, scroll-to-top
-├── assets/
-│   ├── profile.jpg
-│   └── project-placeholder.jpg
-└── README.md        # This file
+├── index.html       # Main page: hero, work, experience, writing, about, contact
+├── about.html       # The longer About story
+├── styles.css       # "Lineup" design: Archivo type, dark by default, one colour per project
+├── script.js        # Theme toggle, stage lights, card tilt, stacking panels, scroll reveals
+├── assets/          # Portrait, resume, link-preview images
+└── README.md
 ```
 
 ## Deploying to GitHub Pages
@@ -37,6 +35,6 @@ LINDSAYGROSSWEBSITE
 
 ## Customization tips
 
-- Replace `assets/profile.jpg` and `assets/project-placeholder.jpg` with final imagery.
-- Update placeholder links (resume, writing, LinkedIn, contact email) before sharing publicly.
-- Extend the `Projects`, `Writing`, or `Speaking` sections by cloning the existing card markup.
+- Colors and fonts are CSS variables at the top of `styles.css`; each project panel picks one of the palette colours with `--c`.
+- The motion (drifting lights, tilting cards, stacking panels, the ticker) lives in `styles.css` and `script.js` and switches itself off for visitors who prefer reduced motion.
+- Add a project by copying an `<article class="panel">` block (and a matching `<a class="card">` in the deck), a job by copying a `<div class="entry">`, and an essay by copying an `<a class="piece">`.
