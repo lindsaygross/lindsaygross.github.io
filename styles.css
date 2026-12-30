@@ -383,27 +383,34 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 /* The film roll: a long strip of small frames that snakes towards you and curls into a roll at the far end. */
 .reel { display: none; }
 .reel-wrap.live { position: relative; }
-.reel-wrap.live .reel { display: block; position: relative; height: clamp(560px, 92vw, 1000px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.reel-wrap.live .reel { display: block; position: relative; height: clamp(600px, 78vw, 1080px); margin: 0 calc(var(--pad) * -1) 0; perspective: 1100px; perspective-origin: 50% 20%; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
 .reel-floor { position: absolute; left: 58%; top: 66%; width: 0; height: 0; transform-style: preserve-3d; transform: scale(var(--k, 1)) rotateX(58deg) rotateZ(-24deg); }
-@media (max-width: 599px) { .reel-floor { left: 80%; } }
+@media (max-width: 599px) { .reel-floor { left: 64%; top: 62%; } .reel-wrap.live .reel { height: 560px; } }
 .frame { position: absolute; left: -102px; top: -40px; width: 204px; height: 80px; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); border-radius: 7px; background: var(--c); color: var(--ink); cursor: pointer; will-change: transform; outline: 3px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 5px #fff; }
 .frame[style*="--bone"] { background: #f4f2ec; }
 .frame span { font: 700 10px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
 .frame b { font: 800 21px/1 var(--sans); letter-spacing: -0.025em; }
 .frame.far span, .frame.far b { visibility: hidden; }
 .frame.far { pointer-events: none; cursor: default; }
+.frame.blank { background: #fff; cursor: default; }
 @property --pop { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --lift { syntax: '<length>'; inherits: false; initial-value: 0px; }
 .frame { transition: --pop 0.22s var(--bounce), --lift 0.22s ease-out; }
-@media (hover: hover) { .frame:hover { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); } }
-.frame:active { --pop: 1.6; --lift: 46px; }
+@media (hover: hover) { .frame:not(.blank):hover { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); } }
+.frame:not(.blank):active { --pop: 1.6; --lift: 46px; }
 .frame.on { box-shadow: 0 0 0 5px var(--ink); }
-.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(12px, 5vw, 70px); z-index: 4; display: grid; width: min(100%, clamp(300px, 34vw, 440px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
-.reel-wrap.live.pin .roll { pointer-events: auto; }
-.reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: clamp(340px, 36vw, 460px); opacity: 0; visibility: hidden; transform: rotate(2deg) scale(0.96); transition: opacity 0.25s, transform 0.35s var(--bounce), visibility 0s 0.25s; box-shadow: var(--drop); }
-.reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; transform: rotate(-1.2deg); transition: opacity 0.25s, transform 0.35s var(--bounce); }
-.reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 40px; height: 40px; margin: -14px -12px 0 0; border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 22px/1 var(--sans); cursor: pointer; box-shadow: 3px 4px 0 var(--ink); }
-.reel-wrap.live.pin .reel-x { display: block; }
+.reel-wrap.live .roll { position: absolute; inset: 0; z-index: 4; display: grid; width: auto; margin: 0; padding: 0; overflow: visible; pointer-events: none; }
+.reel-wrap.live.peek .roll { pointer-events: auto; }
+.reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: 0; padding: clamp(20px, 3.4vw, 54px); gap: clamp(10px, 1.4vw, 20px); border-radius: clamp(22px, 3vw, 40px); overflow: auto; opacity: 0; visibility: hidden; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(0.14); transition: opacity 0.2s, transform 0.3s ease-in, visibility 0s 0.3s; box-shadow: var(--drop); }
+.reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.5s cubic-bezier(0.2, 1.1, 0.3, 1); }
+.reel-wrap.live .pcard .cap { font-size: clamp(10px, 1vw, 13px); }
+.reel-wrap.live .pcard h3 { font-size: clamp(38px, 8.4vw, 132px); line-height: 0.94; letter-spacing: -0.045em; }
+.reel-wrap.live .pcard .dek { font-size: clamp(16px, 2vw, 28px); line-height: 1.32; max-width: 32em; }
+.reel-wrap.live .pcard .meta { font-size: clamp(12px, 1.1vw, 15px); }
+.reel-wrap.live .pcard .links { font-size: clamp(14px, 1.5vw, 20px); gap: 6px 22px; }
+.reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 44px; height: 44px; margin: clamp(12px, 2vw, 26px); border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 24px/1 var(--sans); cursor: pointer; box-shadow: 3px 4px 0 var(--ink); }
+.reel-wrap.live.peek .reel-x { display: block; }
+@media (prefers-reduced-motion: reduce) { .reel-wrap.live .pcard, .reel-wrap.live.peek .pcard.on { transition: opacity 0.2s; transform: none; } }
 .wall { background: none; color: var(--fg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: clamp(34px, 6.2vw, 100px); line-height: 1; letter-spacing: -0.04em; padding: 0.16em 0 0.2em; margin: clamp(72px, 10vw, 150px) 0; }
 .sec { padding-bottom: clamp(88px, 12vw, 180px); }
 .sec-head { padding-bottom: clamp(34px, 5vw, 76px); }

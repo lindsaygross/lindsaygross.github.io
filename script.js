@@ -265,7 +265,7 @@ const ribbon = document.querySelector('.ribbon');
 if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
 
 // The projects: a film roll. A long strip of small frames snakes towards you and curls into a roll at the far end;
-// it feeds through as the page scrolls and can be dragged or scrolled. Pointing at a frame brings its card up; clicking keeps it open.
+// it eases along as the page scrolls and can be dragged. Pointing at a frame, or tapping it, zooms its card up over the whole film; moving off the card or closing it puts it back.
 const roll = document.querySelector('.roll'), reelWrap = document.querySelector('.reel-wrap');
 if (roll && reelWrap) {
   const reel = reelWrap.querySelector('.reel'), floor = reelWrap.querySelector('.reel-floor');
@@ -274,22 +274,33 @@ if (roll && reelWrap) {
   const show = (k) => {
     active = (k + cards.length) % cards.length;
     cards.forEach((card, c) => card.classList.toggle('on', c === active));
-    frames.forEach((f, c) => f.classList.toggle('on', c % cards.length === active));
+    frames.forEach((f, c) => f.classList.toggle('on', c === active));
   };
   // The project's card comes up over the film: while a frame is pointed at, or until closed once a frame is clicked.
-  const open = (k, pin) => { show(k); reelWrap.classList.add('peek'); reelWrap.classList.toggle('pin', pin); };
-  const close = () => { reelWrap.classList.remove('peek', 'pin'); frames.forEach((f) => f.classList.remove('on')); };
-  const pinned = () => reelWrap.classList.contains('pin');
+  // It grows out of the frame it belongs to: the card's zoom starts from wherever that frame is on screen.
+  let wait = 0, quiet = 0;
+  const open = (k, from) => {
+    const box = roll.getBoundingClientRect(), r = from ? from.getBoundingClientRect() : box;
+    roll.style.setProperty('--ox', (r.left + r.width / 2 - box.left).toFixed(0) + 'px');
+    roll.style.setProperty('--oy', (r.top + r.height / 2 - box.top).toFixed(0) + 'px');
+    show(k); reelWrap.classList.add('peek');
+  };
+  const close = () => { clearTimeout(wait); reelWrap.classList.remove('peek'); frames.forEach((f) => f.classList.remove('on')); };
 
   const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 150, TURN = 0.42, STAND = 1.0;
+  // Only the first six frames are projects. The rest of the film is blank, which is what the roll is wound from.
   const frames = Array.from({ length: N }, (_, i) => {
-    const card = cards[i % cards.length], f = document.createElement('div');
-    f.className = 'frame'; f.style.setProperty('--c', card.style.getPropertyValue('--c'));
-    const no = document.createElement('span'), name = document.createElement('b');
-    no.textContent = String(i % cards.length + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
-    f.append(no, name);
-    f.addEventListener('click', () => { if (moved < 8) open(i, true); });
-    f.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !down && !pinned()) open(i, false); });
+    const card = cards[i], f = document.createElement('div');
+    f.className = card ? 'frame' : 'frame blank';
+    if (card) {
+      f.style.setProperty('--c', card.style.getPropertyValue('--c'));
+      const no = document.createElement('span'), name = document.createElement('b');
+      no.textContent = String(i + 1).padStart(2, '0'); name.textContent = card.querySelector('h3').textContent.trim();
+      f.append(no, name);
+      f.addEventListener('click', () => { if (moved < 8) { clearTimeout(wait); open(i, f); } });
+      f.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || down || performance.now() < quiet) return; clearTimeout(wait); wait = setTimeout(() => open(i, f), 160); });
+      f.addEventListener('pointerleave', () => clearTimeout(wait));
+    }
     floor.append(f);
     return f;
   });
@@ -316,45 +327,54 @@ if (roll && reelWrap) {
     f.classList.toggle('far', u > STRIP + 1);
   };
 
-  const pace = still ? 0 : 0.0035;
-  let seen = false, held = false, last = 0, drift = 0, rest = 0, down = null, moved = 0, wound = 0;
+  // The six projects always stay on the readable part of the strip. The film eases along as the section passes
+  // through the window, sways a little on its own, and can be dragged, all within those limits.
+  const LO = 0.7, HI = 4.6;
+  let seen = false, held = false, last = 0, drift = 0, sway = 0, down = null, moved = 0;
+  const at = (d) => {
+    const box = reel.getBoundingClientRect();
+    const through = Math.max(0, Math.min(1, (innerHeight - box.top) / (innerHeight + box.height)));
+    return Math.max(LO, Math.min(HI, 0.5 + through * 2.9 + d + (still ? 0 : 0.3 * Math.sin(sway))));
+  };
   const place = () => {
-    const off = drift + window.scrollY * pace;
+    drift = Math.max(LO - 3.4, Math.min(HI - 0.5, drift));
+    const off = at(drift);
     frames.forEach((f, i) => put(f, (((i + off) % N) + N) % N));
   };
-  const fit = () => reel.style.setProperty('--k', Math.max(0.74, Math.min(1.55, reel.clientHeight / 650, reel.clientWidth * 0.7 / 560)).toFixed(3));
+  const fit = () => reel.style.setProperty('--k', Math.max(0.58, Math.min(1.9, reel.clientHeight / 600, reel.clientWidth * 0.8 / 560)).toFixed(3));
   const turn = (t) => {
     if (!seen) return;
     const dt = Math.min(64, t - (last || t)); last = t;
-    if (!still && !held && !down && t > rest) drift += dt * 0.0005;
+    if (!held && !down) sway += dt * 0.00045;
     place();
     requestAnimationFrame(turn);
   };
   reel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
-  reel.addEventListener('pointerleave', () => { held = false; wound = 0; if (!pinned()) close(); });
-  // Scrolling over the film winds it up into the roll. After one full set of projects the page takes the scroll back,
-  // so nobody gets stuck here.
+  reel.addEventListener('pointerleave', () => { held = false; });
+  // With the pointer on the film itself, scrolling moves the film. On the background around it the page scrolls as
+  // usual, and it does again once the film reaches either end. A sideways swipe moves the film from anywhere.
   reel.addEventListener('wheel', (e) => {
-    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 30 : 1) / 280;
-    if (still || Math.abs(wound + d) > cards.length) return;
-    e.preventDefault();
-    wound += d; drift += d; rest = performance.now() + 3000;
+    const side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    const d = (side ? e.deltaX : e.target.closest('.frame') ? e.deltaY : 0) * (e.deltaMode ? 30 : 1) / 320;
+    if (!d || Math.abs(at(drift + d) - at(drift)) < 0.002) return;
+    e.preventDefault(); clearTimeout(wait); quiet = performance.now() + 700; drift += d;
     if (!seen) place();
   }, { passive: false });
-  reel.addEventListener('pointerdown', (e) => { if (pinned() && !e.target.closest('.frame')) close(); down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
+  reel.addEventListener('pointerdown', (e) => { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; });
   addEventListener('pointermove', (e) => {
     if (!down) return;
     const by = (e.clientX - down.x) - (e.clientY - down.y);   // drag right or up to wind the film on
-    moved = Math.abs(by); drift = down.drift + by / 60;
+    moved = Math.abs(by); drift = down.drift + by / 110;
     if (!seen) place();
   });
-  const lift = () => { if (down) { down = null; rest = performance.now() + 3000; } };
+  const lift = () => { down = null; };
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   addEventListener('resize', () => { fit(); place(); });
 
   const shut = document.createElement('button'); shut.type = 'button'; shut.className = 'reel-x'; shut.textContent = '×';
   shut.setAttribute('aria-label', 'Close project'); shut.addEventListener('click', close);
   roll.append(shut);
+  roll.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   reelWrap.classList.add('live');
   fit(); place();
@@ -367,7 +387,7 @@ if (roll && reelWrap) {
   document.querySelectorAll('.pills a[href^="#p-"]').forEach((pill) => pill.addEventListener('click', (e) => {
     const k = cards.findIndex((card) => '#' + card.id === pill.getAttribute('href'));
     if (k < 0) return;
-    e.preventDefault(); open(k, true);
+    e.preventDefault(); open(k, null);
     reelWrap.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }));
 }
