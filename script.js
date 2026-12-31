@@ -289,7 +289,7 @@ if (roll && reelWrap) {
     active = (k + cards.length) % cards.length;
     cards.forEach((card, c) => card.classList.toggle('on', c === active));
     frames.forEach((f, c) => f.classList.toggle('on', c === active));
-    if (small.matches) drift = 5 - active;   // on a phone the film rolls to the project that is showing
+    if (small.matches && !autoing) drift = 5 - active - base();   // picked by hand on a phone: the film rolls to that project
     count.textContent = (active + 1) + ' / ' + cards.length;
   };
   // The project's card comes up over the film: while a frame is pointed at, or until closed once a frame is clicked.
@@ -344,12 +344,11 @@ if (roll && reelWrap) {
   // through the window, sways a little on its own, and can be dragged, all within those limits.
   const LO = 0.2, HI = 6.8, RUN = 4.4;
   let seen = false, held = false, last = 0, drift = 0, shown = null, speed = 0, sway = 0, down = null, moved = 0;
-  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '', auto = false;
+  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '', auto = false, autoing = false, lastK = -1;
   const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const base = () => {
-    if (small.matches) return 0.5;   // on a phone the film does not follow the page, only the project showing
     const box = reel.getBoundingClientRect();
-    return 0.5 + lim((innerHeight - box.top) / (innerHeight + box.height), 0, 1) * RUN;
+    return 0.5 + lim((innerHeight - box.top) / (innerHeight + box.height), 0, 1) * (small.matches ? 6 : RUN);
   };
   // The film glides to where it should be rather than jumping there. What the hand adds (drift) is kept inside
   // the range the film can actually show, so it never has slack to take up before it moves again.
@@ -407,6 +406,12 @@ if (roll && reelWrap) {
     }
     // Nobody pointing at the film: as the page scrolls through the section, the cards open by themselves, one
     // project after another, so someone who just scrolls down still sees them. Pointing at a frame takes over.
+    // On a phone the film rolls with the page too, and the card under it steps through the projects as it goes.
+    if (small.matches && !down) {
+      const box = reelWrap.getBoundingClientRect();
+      const k = lim(Math.floor((innerHeight * 0.45 - box.top) / (box.height - innerHeight * 0.1) * cards.length), 0, cards.length - 1);
+      if (k !== lastK) { lastK = k; autoing = true; show(k); autoing = false; }
+    }
     if (!small.matches && !armed && !down) {
       const box = reel.getBoundingClientRect(), there = box.top < innerHeight * 0.7 && box.bottom > innerHeight * 0.45;
       if (there) {
@@ -465,7 +470,7 @@ if (roll && reelWrap) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   reelWrap.classList.add('live');
   fit();
-  if (small.matches) open(0, null);
+  if (small.matches) { autoing = true; open(0, null); autoing = false; }
   small.addEventListener('change', () => { if (small.matches) open(active, null); else close(); fit(); });
   new IntersectionObserver((es) => {
     const now = es[0].isIntersecting;
