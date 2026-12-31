@@ -1,99 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>The longer version · Lindsay Gross</title>
     <meta name="description" content="How Lindsay Gross went from pre-med neuroscience to tech policy, trust and safety, an AI engineering master's, and product work on AI." />
+    <meta name="theme-color" content="#0c0c0e" />
     <meta property="og:title" content="How I ended up here · Lindsay Gross" />
     <meta property="og:description" content="From pre-med neuroscience to tech policy, trust and safety, an AI engineering master's, and product work on AI." />
     <meta property="og:url" content="https://lindsaygross.me/about.html" />
     <meta property="og:type" content="article" />
-    <meta property="og:image" content="https://lindsaygross.me/assets/og/lindsaygross-og.png" />
+    <meta property="og:image" content="https://lindsaygross.me/assets/og/lindsaygross-search.png" />
     <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1254" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="A search page with the word lindsay in coloured letters and the query: who is lindsay gross?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="assets/lg-logo-dark-circle.png?v=2" />
+    <link rel="icon" type="image/png" href="assets/lg-icon.png?v=2" />
     <script>
       // Apply a saved theme choice before first paint to avoid a flash.
       try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i class="follow"></i></div>
 
-    <div class="page" id="top">
-      <header class="masthead">
-        <a class="name" href="index.html">Lindsay Gross</a>
-        <nav aria-label="Primary">
-          <ul>
-            <li><a href="index.html#work">Work</a></li>
-            <li><a href="index.html#experience">Experience</a></li>
-            <li><a href="index.html#writing">Writing</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><button class="theme-toggle" type="button" aria-label="Switch color theme">Dark</button></li>
-          </ul>
-        </nav>
-      </header>
+    <header class="top" id="top">
+      <a class="name" href="index.html">Lindsay Gross</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#writing">Writing</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><button class="theme-toggle" type="button" aria-label="Switch color theme">Light</button></li>
+        </ul>
+      </nav>
+    </header>
 
-      <main id="main">
-        <section class="intro" aria-label="Introduction">
-          <p class="label">About · the longer version</p>
-          <h1 class="thesis story-title">How I ended up here</h1>
-        </section>
+    <main id="main">
+      <section class="hero short" aria-label="Introduction">
+        <p class="bill cap"><span>About</span><span>The longer version</span></p>
+        <h1 class="wide">How I ended up here</h1>
+      </section>
 
-        <section class="section" aria-labelledby="ch1">
-          <p class="label" id="ch1">2021 · Neuroscience</p>
-          <div class="section-body story">
-            <p>I came into Duke planning to be a pre-med neuroscience major. Social media had affected my mental health a lot, and I wanted to understand why apps like Instagram and TikTok are so good at pulling people in, and I figured the answer was somewhere in the brain. (I also took one look at the Neuro 101 syllabus and changed my schedule, so it wasn't a purely noble pivot.)</p>
+      <section class="sec story" aria-label="The story">
+        <article class="chapter" aria-labelledby="ch1" style="--c:var(--orange)">
+          <div><p class="cap">01 · 2021</p><h2 class="wide" id="ch1">Neuroscience</h2></div>
+          <div class="chapter-body">
+            <p>I came into Duke in 2021 planning to be a pre-med neuroscience major. Social media had affected my mental health a lot, and I wanted to understand why apps like Instagram and TikTok are so good at pulling people in, and I figured the answer was somewhere in the brain. (I also took one look at the Neuro 101 syllabus and changed my schedule, so it wasn't a purely noble pivot.)</p>
             <p>Then I took a class called Googlization of Knowledge, about how tech companies design their products to keep you on them, and it changed everything. A lot of the answer I was looking for wasn't in neurons at all, it was in product decisions, and there was real work to be done on them outside of writing code.</p>
           </div>
-        </section>
-
-        <section class="section" aria-labelledby="ch2">
-          <p class="label" id="ch2">2022–2024 · Policy</p>
-          <div class="section-body story">
-            <p>I switched to public policy with a certificate in digital intelligence and took every tech ethics class I could find. My internships were a pretty random assortment, and most of them came last minute: I'd apply to a lot of things, hear nothing back, and then a coffee chat or a bio I posted in a Slack group would turn into a job.</p>
-            <p>They were all different, but they circled the same idea, which was less about regulating technology and more about building it responsibly. I worked with Facebook whistleblower Frances Haugen on a database of social media harms, helped policymakers in four Latin American countries turn cybersecurity guidance into legislation, and at Metaphysic, the generative AI company that de-aged Tom Hanks in <em>Here</em>, helped build the safety review process for clients whose faces were being altered by AI.</p>
+        </article>
+        <article class="chapter" aria-labelledby="ch2" style="--c:var(--yellow)">
+          <div><p class="cap">02 · 2022–2024</p><h2 class="wide" id="ch2">Policy</h2></div>
+          <div class="chapter-body">
+            <p>I switched to public policy with a certificate in digital intelligence and took every tech ethics class I could find. My internships were a pretty random assortment. I'd apply to hundreds of positions and hear nothing back. The ones I did get came through long-shot networking calls, professors I kept talking to until they became mentors, and a fair amount of luck, like a coffee chat or a bio I'd posted in a Slack group.</p>
+            <p>That's how I ended up doing work I never would have found on a job board. They were all different, but they kept coming back to the same idea, which was less about regulating technology and more about building it responsibly. Some of these internships included working with Facebook whistleblower Frances Haugen on a database of social media harms, helping policymakers in four Latin American countries turn cybersecurity guidance into legislation, and helping build the safety review process at Metaphysic, the generative AI company that de-aged Tom Hanks in <em>Here</em>, for clients whose faces were being altered by AI. I didn't have a plan, but by the end I had a stronger idea of what kind of problems I wanted to work on.</p>
           </div>
-        </section>
-
-        <section class="section" aria-labelledby="ch3">
-          <p class="label" id="ch3">2024 · Trust and safety</p>
-          <div class="section-body story">
-            <p>The job that changed my direction was at Tremau, a Paris-based trust and safety consultancy (I worked remotely from my childhood bedroom, so there were a lot of 4am calls). We assessed some of the largest social media platforms in the world under the EU Digital Services Act and the UK Online Safety Act: identify a risk, like child sexual abuse material or misinformation, then map the mitigation the platform already had or should add.</p>
+        </article>
+        <article class="chapter" aria-labelledby="ch3" style="--c:var(--pink)">
+          <div><p class="cap">03 · 2024</p><h2 class="wide" id="ch3">Trust and safety</h2></div>
+          <div class="chapter-body">
+            <p>The job that changed my direction was at Tremau, a Paris-based trust and safety consultancy (though I worked remotely from my childhood bedroom, so there were many 4am calls). We assessed some of the largest social media platforms in the world under the EU Digital Services Act and the UK Online Safety Act: identify a risk, like child sexual abuse material or misinformation, then map the mitigation the platform already had or should add.</p>
             <p>The work mattered and I loved it, but I kept feeling like I was checking boxes after the fact. A platform could pass every check and still have serious harm on it, because being compliant isn't the same as being safe. I wanted to get at the problem earlier, where the product actually gets designed.</p>
           </div>
-        </section>
-
-        <section class="section" aria-labelledby="ch4">
-          <p class="label" id="ch4">2025 · Learning to build</p>
-          <div class="section-body story">
-            <p>The catch was that I'd taken one Python class freshman year and hated it. I also kept noticing that engineers and the policy and business people around them barely talk to each other, and mostly don't have the language to. So I figured I'd try to become all of it, and applied to Duke's AI engineering master's in March of my senior year, very late. It took a lot of conversations to convince them I actually liked math (I took linear algebra and calc 3 in high school, I just hadn't touched it since), and they let me in.</p>
-            <p>I had never used GitHub. I failed my first exam and thought about quitting basically every day for the first month. I didn't, and by the end I was shipping NLP pipelines, computer vision models and full-stack AI tools, usually as one of a handful of women in the room.</p>
+        </article>
+        <article class="chapter" aria-labelledby="ch4" style="--c:var(--green)">
+          <div><p class="cap">04 · 2025</p><h2 class="wide" id="ch4">Learning to build</h2></div>
+          <div class="chapter-body">
+            <p>The catch was that I'd taken one Python class freshman year and hated it. I also kept noticing that engineers and the policy and business people around them barely talk to each other, and mostly don't have the language to. So I figured I'd try to learn the other side, and applied to Duke's AI engineering master's in March of my senior year, very late. I didn't have the computer science or engineering background that usually makes sense for an AI engineering master's, and I hadn't taken a math class since high school (luckily I like math, and wasn't too bad at it). They let me in anyway. My professors have since told me the different background was part of the appeal, because AI gets applied everywhere and they want students who come at it from different places.</p>
+            <p>I had never used GitHub. I failed my first exam and thought about quitting basically every day for the first month. I didn't, and by the end I'd built the Impunity Index, an NLP pipeline over 1.4 million DOJ documents from the Epstein files that measures the gap between how much evidence exists about each person named and whether anything ever happened to them. I'd also built a computer vision model that detects people in thermal drone footage for search and rescue, and Alba, a Chrome extension that tracks the carbon footprint of your AI use. And I was usually one of a handful of women in the room.</p>
           </div>
-        </section>
-
-        <section class="section" aria-labelledby="ch5">
-          <p class="label" id="ch5">Now</p>
-          <div class="section-body story">
-            <p>Now I'm an associate product manager at Visa in San Francisco, where I own go-to-market for a B2B payments product and build AI workflows for my team, and I'm the managing editor of The AI Collective, where I write The Stress Test, a weekly column about AI accountability.</p>
+        </article>
+        <article class="chapter" aria-labelledby="ch5" style="--c:var(--lilac)">
+          <div><p class="cap">05 · Today</p><h2 class="wide" id="ch5">Now</h2></div>
+          <div class="chapter-body">
+            <p>Now I'm an associate product manager at Visa in San Francisco, where I own go-to-market for a B2B payments product and build AI workflows for my team. It's the first role I've had where the policy and business side and the engineering side are the same job. I'm also the managing editor of The AI Collective, where I write The Stress Test, a weekly column on AI accountability. I still build on my own time, mostly side projects that start as something I wanted to exist.</p>
             <p>The problems I care most about are still the ones I started with: how AI systems behave, who they affect, and how you'd know something was going wrong before it reached people. Most of what I build is some version of that, and I'd like to keep working on it for a long time (ideally with fewer 4am calls).</p>
-            <p class="mono"><a href="index.html">← Back to the short version</a></p>
+            <a class="bar" href="index.html">Back to the short version</a>
           </div>
-        </section>
-      </main>
+        </article>
+      </section>
+    </main>
 
-      <footer class="colophon">
-        <span>&copy; <span id="year">2026</span> Lindsay Gross</span>
-      </footer>
-    </div>
+    <!-- The sign-off: the name across the full width, like the headliner on a poster. -->
+    <footer class="mark">
+      <p class="wordmark wide" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">i</span><span style="--i:2">n</span><span style="--i:3">d</span><span style="--i:4">s</span><span style="--i:5">a</span><span style="--i:6">y</span><span style="--i:7" class="gap"></span><span style="--i:8">G</span><span style="--i:9">r</span><span style="--i:10">o</span><span style="--i:11">s</span><span style="--i:12">s</span></p>
+      <p class="colophon cap"><span>&copy; <span id="year">2026</span> Lindsay Gross</span><span>San Francisco</span></p>
+    </footer>
 
     <a class="to-top" href="#top" aria-label="Back to top">↑</a>
-    <script src="script.js"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>

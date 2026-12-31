@@ -1,282 +1,317 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Lindsay Gross</title>
-    <meta name="description" content="Lindsay Gross makes tools that surface what algorithms are actually doing. Associate product manager at Visa, managing editor of The AI Collective, Duke MEng in AI." />
+    <meta name="description" content="Lindsay Gross is an AI engineer and product manager with a background in trust and safety. She leads editorial standards at The AI Collective and builds AI projects on the side. Duke MEng in AI." />
+    <meta name="theme-color" content="#0c0c0e" />
     <meta property="og:title" content="Lindsay Gross" />
-    <meta property="og:description" content="Tools that surface what algorithms are actually doing: who they prioritize, who they miss, and what the gap looks like." />
+    <meta property="og:description" content="I used to write the reports. Now I write the code. AI engineer with a trust and safety background." />
     <meta property="og:url" content="https://lindsaygross.me/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lindsaygross.me/assets/og/lindsaygross-og.png" />
+    <meta property="og:image" content="https://lindsaygross.me/assets/og/lindsaygross-search.png" />
     <meta property="og:image:width" content="2400" />
-    <meta property="og:image:height" content="1254" />
-    <meta property="og:image:alt" content="I make tools that surface what algorithms are actually doing: who they prioritize, who they miss, and what the gap looks like." />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="A search page with the word lindsay in coloured letters and the query: who is lindsay gross?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="assets/lg-logo-dark-circle.png?v=2" />
+    <link rel="icon" type="image/png" href="assets/lg-icon.png?v=2" />
     <script>
       // Apply a saved theme choice before first paint to avoid a flash.
       try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i class="follow"></i></div>
 
-    <div class="page" id="top">
-      <header class="masthead">
-        <a class="name" href="#top">Lindsay Gross</a>
-        <nav aria-label="Primary">
-          <ul>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#writing">Writing</a></li>
-            <li><a href="#about">About</a></li>
-            <li><button class="theme-toggle" type="button" aria-label="Switch color theme">Dark</button></li>
-          </ul>
-        </nav>
-      </header>
+    <header class="top" id="top">
+      <a class="name" href="#top">Lindsay Gross</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#about">About</a></li>
+          <li><button class="theme-toggle" type="button" aria-label="Switch color theme">Light</button></li>
+        </ul>
+      </nav>
+    </header>
 
-      <main id="main">
-        <section class="intro" aria-label="Introduction">
-          <h1 class="thesis">I make tools that surface what algorithms are actually doing: who they prioritize, who they miss, and what the gap looks like.</h1>
-          <p class="intro-sub">I'm an associate product manager at Visa and the managing editor of The AI Collective. I have a master's in AI from Duke, after starting out in public policy and trust and safety.</p>
+    <main id="main">
+      <section class="hero" aria-label="Introduction">
+        <h1>I used to write the reports. Now I <em>write the code.</em></h1>
+      </section>
+
+      <div class="stage search">
+        <p class="s-mark" aria-hidden="true"><b>l</b><b>i</b><b>n</b><b>d</b><b>s</b><b>a</b><b>y</b></p>
+        <p class="typer" aria-label="Who is Lindsay Gross?"><i aria-hidden="true"></i><span aria-hidden="true"><b data-typer="who is lindsay gross?">who is lindsay gross?</b></span></p>
+        <p class="s-btns"><a href="#work">Search projects</a><a href="about.html">About me</a></p>
+      </div>
+
+      <div class="under">
+        <div>
+          <p class="lead">In trust and safety, I audited platforms that passed every check and still weren&rsquo;t safe.</p>
+          <p class="lead">So I got a master&rsquo;s in AI engineering. Now I&rsquo;m a product manager in big tech, I lead editorial standards at The AI Collective, and I build projects on the side.</p>
+        </div>
+        <div>
           <dl class="facts">
-            <div><dt>Now</dt><dd>Associate PM, Visa<br />Managing Editor, The AI Collective</dd></div>
-            <div><dt>Studied</dt><dd>MEng, AI, Duke, 2026<br />BA, Public Policy, Duke, 2025</dd></div>
-            <div><dt>Based in</dt><dd>San Francisco</dd></div>
-            <div><dt>Contact</dt><dd><a href="mailto:lindsaygross32@gmail.com">lindsaygross32@gmail.com</a>
-              <span class="link-row"><a href="https://www.linkedin.com/in/lindsay-gross1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/lindsaygross" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://substack.com/@lindsaygross1" target="_blank" rel="noopener noreferrer">Substack</a><a href="assets/Lindsay_Gross_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></span></dd></div>
+            <div><dt class="cap">Now</dt><dd>Associate Product Manager, Visa<br />Managing Editor, The AI Collective</dd></div>
+            <div><dt class="cap">Studied</dt><dd>MEng, AI, Duke, 2026<br />BA, Public Policy, Duke, 2025</dd></div>
+            <div><dt class="cap">Find me</dt><dd class="links"><a href="https://www.linkedin.com/in/lindsay-gross1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/lindsaygross" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://substack.com/@lindsaygross1" target="_blank" rel="noopener noreferrer">Substack</a></dd></div>
           </dl>
-        </section>
-
-        <section id="work" class="section" aria-labelledby="work-label">
-          <p class="label" id="work-label">Selected work</p>
-          <div class="section-body">
-
-            <article class="case">
-              <div class="case-head">
-                <p class="label">Featured case · Duke, spring 2026</p>
-                <h2>The Impunity Index</h2>
-                <p class="dek">With Shreya Mendi and Andrew Jin, I built an NLP pipeline over 1.4 million DOJ documents from the Epstein files to measure the gap between how much documentary evidence exists about each person named and whether anything ever happened to them.</p>
-              </div>
-
-              <figure class="figure">
-                <p class="figure-title">Evidence against consequence, one tick per person. <mark>47 people</mark> score in the top half of the evidence scale and have no recorded consequence.</p>
-                <div class="strips">
-<!-- generated by make_chart.py: 571 people plotted, 546 with no recorded consequence, 47 of those at evidence >= 5 -->
-<div class="strip"><p class="strip-label"><span>No recorded consequence</span><span class="n">546</span></p><svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="band" x="500" y="0" width="500" height="32"/><g class="tick-none"><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="30.0" x2="30.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="40.0" x2="40.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="50.0" x2="50.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="60.0" x2="60.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="70.0" x2="70.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="80.0" x2="80.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="90.0" x2="90.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="100.0" x2="100.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="110.0" x2="110.0" y1="2" y2="30"/><line x1="120.0" x2="120.0" y1="2" y2="30"/><line x1="120.0" x2="120.0" y1="2" y2="30"/><line x1="120.0" x2="120.0" y1="2" y2="30"/><line x1="120.0" x2="120.0" y1="2" y2="30"/><line x1="120.0" x2="120.0" y1="2" y2="30"/><line x1="120.0" x2="120.0" y1="2" y2="30"/><line x1="130.0" x2="130.0" y1="2" y2="30"/><line x1="130.0" x2="130.0" y1="2" y2="30"/><line x1="130.0" x2="130.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="140.0" x2="140.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="150.0" x2="150.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="160.0" x2="160.0" y1="2" y2="30"/><line x1="170.0" x2="170.0" y1="2" y2="30"/><line x1="170.0" x2="170.0" y1="2" y2="30"/><line x1="170.0" x2="170.0" y1="2" y2="30"/><line x1="170.0" x2="170.0" y1="2" y2="30"/><line x1="170.0" x2="170.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="180.0" x2="180.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="190.0" x2="190.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="200.0" x2="200.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="210.0" x2="210.0" y1="2" y2="30"/><line x1="220.0" x2="220.0" y1="2" y2="30"/><line x1="220.0" x2="220.0" y1="2" y2="30"/><line x1="220.0" x2="220.0" y1="2" y2="30"/><line x1="220.0" x2="220.0" y1="2" y2="30"/><line x1="230.0" x2="230.0" y1="2" y2="30"/><line x1="230.0" x2="230.0" y1="2" y2="30"/><line x1="230.0" x2="230.0" y1="2" y2="30"/><line x1="230.0" x2="230.0" y1="2" y2="30"/><line x1="240.0" x2="240.0" y1="2" y2="30"/><line x1="240.0" x2="240.0" y1="2" y2="30"/><line x1="240.0" x2="240.0" y1="2" y2="30"/><line x1="240.0" x2="240.0" y1="2" y2="30"/><line x1="250.0" x2="250.0" y1="2" y2="30"/><line x1="250.0" x2="250.0" y1="2" y2="30"/><line x1="250.0" x2="250.0" y1="2" y2="30"/><line x1="250.0" x2="250.0" y1="2" y2="30"/><line x1="250.0" x2="250.0" y1="2" y2="30"/><line x1="250.0" x2="250.0" y1="2" y2="30"/><line x1="260.0" x2="260.0" y1="2" y2="30"/><line x1="260.0" x2="260.0" y1="2" y2="30"/><line x1="260.0" x2="260.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="270.0" x2="270.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="290.0" x2="290.0" y1="2" y2="30"/><line x1="290.0" x2="290.0" y1="2" y2="30"/><line x1="290.0" x2="290.0" y1="2" y2="30"/><line x1="290.0" x2="290.0" y1="2" y2="30"/><line x1="290.0" x2="290.0" y1="2" y2="30"/><line x1="300.0" x2="300.0" y1="2" y2="30"/><line x1="300.0" x2="300.0" y1="2" y2="30"/><line x1="300.0" x2="300.0" y1="2" y2="30"/><line x1="300.0" x2="300.0" y1="2" y2="30"/><line x1="300.0" x2="300.0" y1="2" y2="30"/><line x1="310.0" x2="310.0" y1="2" y2="30"/><line x1="310.0" x2="310.0" y1="2" y2="30"/><line x1="310.0" x2="310.0" y1="2" y2="30"/><line x1="310.0" x2="310.0" y1="2" y2="30"/><line x1="310.0" x2="310.0" y1="2" y2="30"/><line x1="310.0" x2="310.0" y1="2" y2="30"/><line x1="320.0" x2="320.0" y1="2" y2="30"/><line x1="320.0" x2="320.0" y1="2" y2="30"/><line x1="320.0" x2="320.0" y1="2" y2="30"/><line x1="320.0" x2="320.0" y1="2" y2="30"/><line x1="320.0" x2="320.0" y1="2" y2="30"/><line x1="330.0" x2="330.0" y1="2" y2="30"/><line x1="330.0" x2="330.0" y1="2" y2="30"/><line x1="330.0" x2="330.0" y1="2" y2="30"/><line x1="330.0" x2="330.0" y1="2" y2="30"/><line x1="330.0" x2="330.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="340.0" x2="340.0" y1="2" y2="30"/><line x1="350.0" x2="350.0" y1="2" y2="30"/><line x1="350.0" x2="350.0" y1="2" y2="30"/><line x1="350.0" x2="350.0" y1="2" y2="30"/><line x1="360.0" x2="360.0" y1="2" y2="30"/><line x1="360.0" x2="360.0" y1="2" y2="30"/><line x1="360.0" x2="360.0" y1="2" y2="30"/><line x1="360.0" x2="360.0" y1="2" y2="30"/><line x1="370.0" x2="370.0" y1="2" y2="30"/><line x1="380.0" x2="380.0" y1="2" y2="30"/><line x1="380.0" x2="380.0" y1="2" y2="30"/><line x1="380.0" x2="380.0" y1="2" y2="30"/><line x1="390.0" x2="390.0" y1="2" y2="30"/><line x1="390.0" x2="390.0" y1="2" y2="30"/><line x1="390.0" x2="390.0" y1="2" y2="30"/><line x1="390.0" x2="390.0" y1="2" y2="30"/><line x1="400.0" x2="400.0" y1="2" y2="30"/><line x1="400.0" x2="400.0" y1="2" y2="30"/><line x1="400.0" x2="400.0" y1="2" y2="30"/><line x1="400.0" x2="400.0" y1="2" y2="30"/><line x1="400.0" x2="400.0" y1="2" y2="30"/><line x1="410.0" x2="410.0" y1="2" y2="30"/><line x1="410.0" x2="410.0" y1="2" y2="30"/><line x1="420.0" x2="420.0" y1="2" y2="30"/><line x1="420.0" x2="420.0" y1="2" y2="30"/><line x1="420.0" x2="420.0" y1="2" y2="30"/><line x1="420.0" x2="420.0" y1="2" y2="30"/><line x1="440.0" x2="440.0" y1="2" y2="30"/><line x1="440.0" x2="440.0" y1="2" y2="30"/><line x1="440.0" x2="440.0" y1="2" y2="30"/><line x1="450.0" x2="450.0" y1="2" y2="30"/><line x1="450.0" x2="450.0" y1="2" y2="30"/><line x1="450.0" x2="450.0" y1="2" y2="30"/><line x1="450.0" x2="450.0" y1="2" y2="30"/><line x1="460.0" x2="460.0" y1="2" y2="30"/><line x1="470.0" x2="470.0" y1="2" y2="30"/><line x1="470.0" x2="470.0" y1="2" y2="30"/><line x1="480.0" x2="480.0" y1="2" y2="30"/><line x1="480.0" x2="480.0" y1="2" y2="30"/><line x1="480.0" x2="480.0" y1="2" y2="30"/><line x1="480.0" x2="480.0" y1="2" y2="30"/><line x1="480.0" x2="480.0" y1="2" y2="30"/><line x1="490.0" x2="490.0" y1="2" y2="30"/><line x1="500.0" x2="500.0" y1="2" y2="30"/><line x1="510.0" x2="510.0" y1="2" y2="30"/><line x1="510.0" x2="510.0" y1="2" y2="30"/><line x1="510.0" x2="510.0" y1="2" y2="30"/><line x1="510.0" x2="510.0" y1="2" y2="30"/><line x1="520.0" x2="520.0" y1="2" y2="30"/><line x1="520.0" x2="520.0" y1="2" y2="30"/><line x1="520.0" x2="520.0" y1="2" y2="30"/><line x1="520.0" x2="520.0" y1="2" y2="30"/><line x1="530.0" x2="530.0" y1="2" y2="30"/><line x1="530.0" x2="530.0" y1="2" y2="30"/><line x1="540.0" x2="540.0" y1="2" y2="30"/><line x1="540.0" x2="540.0" y1="2" y2="30"/><line x1="540.0" x2="540.0" y1="2" y2="30"/><line x1="550.0" x2="550.0" y1="2" y2="30"/><line x1="550.0" x2="550.0" y1="2" y2="30"/><line x1="550.0" x2="550.0" y1="2" y2="30"/><line x1="560.0" x2="560.0" y1="2" y2="30"/><line x1="560.0" x2="560.0" y1="2" y2="30"/><line x1="570.0" x2="570.0" y1="2" y2="30"/><line x1="570.0" x2="570.0" y1="2" y2="30"/><line x1="580.0" x2="580.0" y1="2" y2="30"/><line x1="590.0" x2="590.0" y1="2" y2="30"/><line x1="600.0" x2="600.0" y1="2" y2="30"/><line x1="600.0" x2="600.0" y1="2" y2="30"/><line x1="600.0" x2="600.0" y1="2" y2="30"/><line x1="620.0" x2="620.0" y1="2" y2="30"/><line x1="620.0" x2="620.0" y1="2" y2="30"/><line x1="640.0" x2="640.0" y1="2" y2="30"/><line x1="660.0" x2="660.0" y1="2" y2="30"/><line x1="680.0" x2="680.0" y1="2" y2="30"/><line x1="690.0" x2="690.0" y1="2" y2="30"/><line x1="710.0" x2="710.0" y1="2" y2="30"/><line x1="720.0" x2="720.0" y1="2" y2="30"/><line x1="720.0" x2="720.0" y1="2" y2="30"/><line x1="730.0" x2="730.0" y1="2" y2="30"/><line x1="750.0" x2="750.0" y1="2" y2="30"/><line x1="750.0" x2="750.0" y1="2" y2="30"/><line x1="820.0" x2="820.0" y1="2" y2="30"/><line x1="840.0" x2="840.0" y1="2" y2="30"/><line x1="860.0" x2="860.0" y1="2" y2="30"/><line x1="890.0" x2="890.0" y1="2" y2="30"/><line x1="930.0" x2="930.0" y1="2" y2="30"/><line x1="930.0" x2="930.0" y1="2" y2="30"/><line x1="940.0" x2="940.0" y1="2" y2="30"/><line x1="940.0" x2="940.0" y1="2" y2="30"/><line x1="999.0" x2="999.0" y1="2" y2="30"/></g></svg></div>
-<div class="strip"><p class="strip-label"><span>Soft consequence: resigned, sued, reputational damage</span><span class="n">22</span></p><svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="tick-soft"><line x1="170.0" x2="170.0" y1="2" y2="30"/><line x1="280.0" x2="280.0" y1="2" y2="30"/><line x1="300.0" x2="300.0" y1="2" y2="30"/><line x1="410.0" x2="410.0" y1="2" y2="30"/><line x1="420.0" x2="420.0" y1="2" y2="30"/><line x1="500.0" x2="500.0" y1="2" y2="30"/><line x1="520.0" x2="520.0" y1="2" y2="30"/><line x1="580.0" x2="580.0" y1="2" y2="30"/><line x1="580.0" x2="580.0" y1="2" y2="30"/><line x1="610.0" x2="610.0" y1="2" y2="30"/><line x1="620.0" x2="620.0" y1="2" y2="30"/><line x1="630.0" x2="630.0" y1="2" y2="30"/><line x1="680.0" x2="680.0" y1="2" y2="30"/><line x1="740.0" x2="740.0" y1="2" y2="30"/><line x1="770.0" x2="770.0" y1="2" y2="30"/><line x1="780.0" x2="780.0" y1="2" y2="30"/><line x1="830.0" x2="830.0" y1="2" y2="30"/><line x1="880.0" x2="880.0" y1="2" y2="30"/><line x1="900.0" x2="900.0" y1="2" y2="30"/><line x1="910.0" x2="910.0" y1="2" y2="30"/><line x1="950.0" x2="950.0" y1="2" y2="30"/><line x1="970.0" x2="970.0" y1="2" y2="30"/></g></svg></div>
-<div class="strip"><p class="strip-label"><span>Hard consequence: arrested, convicted</span><span class="n">3</span></p><svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="tick-hard"><line x1="850.0" x2="850.0" y1="2" y2="30"/><line x1="950.0" x2="950.0" y1="2" y2="30"/><line x1="999.0" x2="999.0" y1="2" y2="30"/></g></svg></div>
-                </div>
-                <div class="axis" aria-hidden="true"><span>0</span><span class="axis-name">Evidence Index</span><span>10</span></div>
-                <figcaption>571 of the 1,264 people named in the corpus have a nonzero Evidence Index, a 0 to 10 score of their documentary footprint, and each one is a tick here. Consequences were researched from court records, news archives and Wikipedia; anyone without a documented consequence counts as no recorded consequence. The shaded band marks the top half of the scale.</figcaption>
-              </figure>
-
-              <dl class="index">
-                <div><dt>Corpus</dt><dd>1,413,024 DOJ/EFTA documents across 5 releases</dd></div>
-                <div><dt>Scored</dt><dd>491 identifiable people, from 1,263 names extracted</dd></div>
-                <div><dt>Method</dt><dd>spaCy NER, sentence embeddings, classifiers trained on 66 hand-labeled people</dd></div>
-                <div><dt>Built with</dt><dd>Python, scikit-learn, Flask, D3, GitHub Pages</dd></div>
-                <div><dt>Links</dt><dd class="link-row"><a href="https://lindsaygross.me/epstein-accountability-index/" target="_blank" rel="noopener noreferrer">Live app ↗</a><a href="https://docs.google.com/document/d/1wkXUOo-BXnn0kI2f1_4g1x1zsEUOykprVHxX1lAG3O8/edit?usp=sharing" target="_blank" rel="noopener noreferrer">White paper ↗</a><a href="https://youtu.be/9y8Qd8SjJng" target="_blank" rel="noopener noreferrer">Demo ↗</a><a href="https://github.com/lindsaygross/epstein-accountability-index" target="_blank" rel="noopener noreferrer">Code ↗</a></dd></div>
-              </dl>
-            </article>
-
-            <div>
-              <div class="subhead"><h2>More work</h2></div>
-              <div class="rows">
-                <article class="row">
-                  <p class="label kind">Equity audit</p>
-                  <div class="row-main">
-                    <h3><a href="https://safe-t-ai.github.io/" target="_blank" rel="noopener noreferrer">SAFE-T</a></h3>
-                    <p>An audit of AI-driven transportation planning in Durham, NC, built around four bias tests. It found roughly 25% undercounting in low-income areas and a <mark>29.5% disparate impact ratio</mark> in how infrastructure gets allocated.</p>
-                    <p class="mono meta">2nd place, Duke Society-Centered AI Hackathon · Python, GeoPandas, Leaflet</p>
-                    <div class="links"><a href="https://safe-t-ai.github.io/" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://youtu.be/wRM5TvOI6p8?si=52lH8GRMAS6Q73pL" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
-                  </div>
-                </article>
-
-                <article class="row">
-                  <p class="label kind">Content analysis</p>
-                  <div class="row-main">
-                    <h3><a href="https://lucid-seven-pied.vercel.app/" target="_blank" rel="noopener noreferrer">LUCID</a></h3>
-                    <p>Scores psychological manipulation in TikTok videos. It transcribes each video with Whisper, then scores it with a fine-tuned DistilBERT classifier, using Claude as an LLM judge for labeling.</p>
-                    <p class="mono meta">Next.js, FastAPI, Hugging Face</p>
-                    <div class="links"><a href="https://lucid-seven-pied.vercel.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a><a href="https://github.com/lindsaygross/Lucid" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
-                  </div>
-                </article>
-
-                <article class="row">
-                  <p class="label kind">Computer vision</p>
-                  <div class="row-main">
-                    <h3><a href="https://gregarious-vision-production.up.railway.app/" target="_blank" rel="noopener noreferrer">UAV Human Detection</a></h3>
-                    <p>Finds people in thermal drone footage for search and rescue, using Faster R-CNN with temperature-scaling calibration so the model's confidence means something.</p>
-                    <p class="mono meta">PyTorch, Faster R-CNN</p>
-                    <div class="links"><a href="https://gregarious-vision-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/andrewcxjin/computer-vision-project" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
-                  </div>
-                </article>
-
-                <article class="row">
-                  <p class="label kind">Adversarial ML</p>
-                  <div class="row-main">
-                    <h3><a href="https://lindsaygross.me/adversarial_attack/" target="_blank" rel="noopener noreferrer">Seat Reserved</a></h3>
-                    <p>A small round sticker that makes ResNet-34 call a photo of a dog or a bike a toilet seat. Covering 10% of the image, it flips <mark>76% of held-out photos</mark>. The demo lets you drag it around and see where it works and where it fails.</p>
-                    <p class="mono meta">PyTorch, ResNet-34, adversarial patch</p>
-                    <div class="links"><a href="https://lindsaygross.me/adversarial_attack/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/lindsaygross/adversarial_attack" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
-                  </div>
-                </article>
-
-                <article class="row">
-                  <p class="label kind">Compliance tooling</p>
-                  <div class="row-main">
-                    <h3><a href="https://github.com/lindsaygross/AIAudit?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">AI Audit</a></h3>
-                    <p>An automated compliance audit system for the EU AI Act.</p>
-                    <p class="mono meta">TF-IDF, MLflow, FastAPI, Streamlit</p>
-                    <div class="links"><a href="https://github.com/lindsaygross/AIAudit?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
-                  </div>
-                </article>
-
-                <article class="row">
-                  <p class="label kind">Browser extension</p>
-                  <div class="row-main">
-                    <h3><a href="https://chromewebstore.google.com/detail/daebmadhclpoamajindkfhjpjckiooao?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Alba</a></h3>
-                    <p>A privacy-first Chrome extension that tracks the carbon footprint of your web browsing in real time.</p>
-                    <p class="mono meta">Published on the Chrome Web Store</p>
-                    <div class="links"><a href="https://chromewebstore.google.com/detail/daebmadhclpoamajindkfhjpjckiooao?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Chrome Web Store ↗</a><a href="https://youtu.be/JcKfJTfR9LI?si=TUu86r1wR_JM8MBQ" target="_blank" rel="noopener noreferrer">Demo ↗</a></div>
-                  </div>
-                </article>
-              </div>
-            </div>
-
+          <div class="bars">
+            <a class="bar" href="#work">See the work</a>
+            <a class="bar ghost out" href="assets/Lindsay_Gross_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
           </div>
-        </section>
+        </div>
+      </div>
 
-        <section id="experience" class="section" aria-labelledby="exp-label">
-          <p class="label" id="exp-label">Experience</p>
-          <div class="section-body">
-            <div class="ledger">
-              <div class="entry">
-                <p class="when">Sept 2026 – now</p>
-                <div><p><span class="role">Associate Product Manager</span> <span class="org">· Visa, rotational APM program, San Francisco</span></p>
-                <p>I own go-to-market for a B2B payments product at Visa: the pricing model, partner integrations, and getting engineering, legal and compliance aligned from API spec to launch, while working with VP and SVP leadership and external partners. I also build LLM agent workflows for the Core Products team.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">May 2026 – now</p>
-                <div><p><span class="role">Managing Editor, Editorial Standards</span> <span class="org">· The AI Collective</span></p>
-                <p>I run editorial standards for a 187K&#8209;subscriber AI newsletter and write The Stress Test, a weekly AI accountability column.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">June – Aug 2026</p>
-                <div><p><span class="role">Research Manager</span> <span class="org">· Deep Tech at Duke</span></p>
-                <p>Built a full-semester tech policy course in 9 weeks, including 8 case studies of policies that failed (SB 1047, the Colorado AI Act, NYC Local Law 144) and a 16&#8209;mode failure taxonomy.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">Feb 2025 – May 2026</p>
-                <div><p><span class="role">Research Fellow</span> <span class="org">· Deep Tech at Duke</span></p>
-                <p>Designed the measurement method for a study of AI-generated music on Spotify, and led an AI agent risk assessment that Paladin adopted into its published risk framework.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">May – Sept 2024</p>
-                <div><p><span class="role">Trust &amp; Safety Analyst</span> <span class="org">· Tremau</span></p>
-                <p>EU Digital Services Act risk assessments for a major social media platform, mapping 15+ risk pathways into mitigation roadmaps and escalation workflows.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">Feb – July 2024</p>
-                <div><p><span class="role">AI Ethics, Policy &amp; Research Fellow</span> <span class="org">· Metaphysic.ai</span></p>
-                <p>Co-developed a safety review framework for hyper-realistic generative AI at a point when no industry benchmarks existed, and onboarded 8 clients with it in 3 months.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">Dec 2023 – May 2024</p>
-                <div><p><span class="role">Cybersecurity Research Assistant</span> <span class="org">· Duke Sanford School of Public Policy</span></p>
-                <p>Helped government and private-sector leaders in Panama, Chile, Colombia and Costa Rica turn cybersecurity best practices into legislation.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">May – Aug 2023</p>
-                <div><p><span class="role">Tech &amp; Public Policy Fellow</span> <span class="org">· Beyond the Screen</span></p>
-                <p>Worked with Facebook whistleblower Frances Haugen to build a database of social media harms, and wrote 5 literature reviews on moderation, misinformation and polarization.</p></div>
-              </div>
-              <div class="entry">
-                <p class="when">2024 – 2025</p>
-                <div><p><span class="role">Co-founder &amp; VP</span> <span class="org">· Duke Tech for Change</span>, and <span class="role">Board Member</span> <span class="org">· All Tech Is Human</span></p></div>
-              </div>
+
+      <section id="work" class="sec" aria-labelledby="work-h">
+        <header class="sec-head"><h2 class="wide" id="work-h">Things I&rsquo;ve shipped</h2><span class="cap">01 / 05</span></header>
+
+        <div class="reel-wrap">
+          <div class="reel" aria-hidden="true"><div class="reel-floor"></div></div>
+          <div class="roll">
+          <article class="pcard" id="p-impunity" style="--c:var(--yellow);--a:-2.5">
+            <p class="cap"><span>01</span><span>NLP research</span></p>
+            <h3><a href="https://lindsaygross.me/epstein-accountability-index/" target="_blank" rel="noopener noreferrer">The Impunity Index</a></h3>
+            <p class="dek">With Shreya Mendi and Andrew Jin, I built an NLP pipeline over 1.4 million DOJ documents from the Epstein files to measure the gap between how much documentary evidence exists about each person named and whether anything ever happened to them.</p>
+            <p class="meta">Python, scikit-learn, Flask, D3, GitHub Pages</p>
+            <div class="links"><a href="https://lindsaygross.me/epstein-accountability-index/" target="_blank" rel="noopener noreferrer">Live app ↗&#xFE0E;</a><a href="https://youtu.be/9y8Qd8SjJng" target="_blank" rel="noopener noreferrer">Demo ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-safet" style="--c:var(--blue);--a:-1.5">
+            <p class="cap"><span>02</span><span>Equity audit</span></p>
+            <h3><a href="https://safe-t-ai.github.io/" target="_blank" rel="noopener noreferrer">SAFE-T</a></h3>
+            <p class="dek">An audit of AI-driven transportation planning in Durham, NC, built around four bias tests. It found roughly 25% undercounting in low-income areas and a <mark>29.5% disparate impact ratio</mark> in how infrastructure gets allocated.</p>
+            <p class="meta">2nd place, Duke Society-Centered AI Hackathon · Python, GeoPandas, Leaflet</p>
+            <div class="links"><a href="https://safe-t-ai.github.io/" target="_blank" rel="noopener noreferrer">Live site ↗&#xFE0E;</a><a href="https://youtu.be/wRM5TvOI6p8?si=52lH8GRMAS6Q73pL" target="_blank" rel="noopener noreferrer">Demo ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-lucid" style="--c:var(--pink);--a:-0.5">
+            <p class="cap"><span>03</span><span>Content analysis</span></p>
+            <h3><a href="https://lucid-seven-pied.vercel.app/" target="_blank" rel="noopener noreferrer">LUCID</a></h3>
+            <p class="dek">Scores psychological manipulation in TikTok videos. It transcribes each video with Whisper, then scores it with a fine-tuned DistilBERT classifier, using Claude as an LLM judge for labeling.</p>
+            <p class="meta">Next.js, FastAPI, Hugging Face</p>
+            <div class="links"><a href="https://lucid-seven-pied.vercel.app/" target="_blank" rel="noopener noreferrer">Live site ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/Lucid" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-uav" style="--c:var(--lilac);--a:0.5">
+            <p class="cap"><span>04</span><span>Computer vision</span></p>
+            <h3><a href="https://lindsaygross.me/uav-human-detection/" target="_blank" rel="noopener noreferrer">UAV Human Detection</a></h3>
+            <p class="dek">Finds people in thermal drone footage for search and rescue, using Faster R-CNN with temperature-scaling calibration so the model's confidence means something.</p>
+            <p class="meta">PyTorch, Faster R-CNN</p>
+            <div class="links"><a href="https://lindsaygross.me/uav-human-detection/" target="_blank" rel="noopener noreferrer">Live site ↗&#xFE0E;</a><a href="https://huggingface.co/spaces/ShreyaMendi/uav-human-detection" target="_blank" rel="noopener noreferrer">Demo ↗&#xFE0E;</a><a href="https://github.com/andrewcxjin/computer-vision-project" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-aiaudit" style="--c:var(--bone);--a:1.5">
+            <p class="cap"><span>05</span><span>Compliance tooling</span></p>
+            <h3><a href="https://lindsaygross.me/AIAudit/" target="_blank" rel="noopener noreferrer">AI Audit</a></h3>
+            <p class="dek">An automated compliance audit system for the EU AI Act.</p>
+            <p class="meta">TF-IDF, MLflow, FastAPI, Streamlit</p>
+            <div class="links"><a href="https://lindsaygross.me/AIAudit/" target="_blank" rel="noopener noreferrer">Live site ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/AIAudit?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-alba" style="--c:var(--green);--a:2.5">
+            <p class="cap"><span>06</span><span>Browser extension</span></p>
+            <h3><a href="https://chromewebstore.google.com/detail/alba/daebmadhclpoamajindkfhjpjckiooao" target="_blank" rel="noopener noreferrer">Alba</a></h3>
+            <p class="dek">A privacy-first Chrome extension that tracks the carbon footprint of your AI use in real time.</p>
+            <p class="meta">Published on the Chrome Web Store</p>
+            <div class="links"><a href="https://chromewebstore.google.com/detail/alba/daebmadhclpoamajindkfhjpjckiooao" target="_blank" rel="noopener noreferrer">Chrome Web Store ↗&#xFE0E;</a><a href="https://youtu.be/JcKfJTfR9LI?si=TUu86r1wR_JM8MBQ" target="_blank" rel="noopener noreferrer">Demo ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-arm" style="--c:var(--orange);--a:3.5">
+            <p class="cap"><span>07</span><span>Robot learning</span></p>
+            <h3><a href="https://lindsaygross.me/rl-grasping/" target="_blank" rel="noopener noreferrer">Robot Arm</a></h3>
+            <p class="dek">A simulated arm that learned by trial and error to find a cube and lift it. Move the cube, rewind the training, or knock its camera out of line: 2 cm of error costs nothing, 4 cm and it never succeeds.</p>
+            <p class="meta">PPO, PyBullet, Stable-Baselines3, three.js</p>
+            <div class="links"><a href="https://lindsaygross.me/rl-grasping/" target="_blank" rel="noopener noreferrer">Try it ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/rl-grasping" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-sticker" style="--c:var(--blue);--a:4.5">
+            <p class="cap"><span>08</span><span>Adversarial ML</span></p>
+            <h3><a href="https://lindsaygross.me/adversarial_attack/" target="_blank" rel="noopener noreferrer">Seat Reserved</a></h3>
+            <p class="dek">A small round sticker that makes an image classifier call a photo of a dog or a bike a toilet seat. Covering 10% of the image, it flips <mark>76% of held-out photos</mark>. Drag it around to see where it works and where it fails.</p>
+            <p class="meta">PyTorch, ResNet-34, adversarial patch</p>
+            <div class="links"><a href="https://lindsaygross.me/adversarial_attack/" target="_blank" rel="noopener noreferrer">Try it ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/adversarial_attack" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="experience" class="sec" aria-labelledby="exp-h">
+        <header class="sec-head"><h2 class="wide" id="exp-h">Experience</h2><span class="cap">02 / 05</span></header>
+        <div class="ledger">
+          <div class="entry now">
+            <div><p class="when cap">Sept 2026 – now</p><h3 class="role">Associate Product Manager</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/visa_logo.png" alt="" width="44" height="44" loading="lazy" /></span><span>Visa</span></p>
+              <p>I own go-to-market for a B2B payments product at Visa: the pricing model, partner integrations, and getting engineering, legal and compliance aligned from API spec to launch, while working with VP and SVP leadership and external partners. I also build LLM agent workflows for the Core Products team.</p>
             </div>
           </div>
-        </section>
-
-        <section id="writing" class="section" aria-labelledby="writing-label">
-          <p class="label" id="writing-label">Writing</p>
-          <div class="section-body">
-            <div class="pieces">
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>Your AI Companion Is a Business Product</h3><p>Why AI companions feel supportive, reassuring and human, and why that's exactly the point.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://www.law.kuleuven.be/ai-summer-school/blogpost/Blogposts/neural-privacy-and-democratic-self-rule-governance-challenges-of-invasive-brain-computer-interfaces" target="_blank" rel="noopener noreferrer">
-                <div><h3>Neural Privacy and Democratic Self-Rule</h3><p>Governance challenges of invasive brain-computer interfaces.</p></div>
-                <span class="label venue">KU Leuven AI &amp; Democracy</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/bias-isnt-a-bug-its-a-starting-condition?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>Explainability Isn't About the Output</h3><p>What Unmasking AI revealed about datasets, omissions and the limits of post-hoc explanations.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/babies-brains-and-robot-sociopaths?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>Babies, Brains, and Robot Sociopaths</h3><p>What child development and psychopathy can teach us about building safer AI systems.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/deepfakes-seeing-is-no-longer-believing?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>Deepfakes: Seeing Is No Longer Believing</h3><p>Why deepfake abuse is spreading faster than our protections.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/the-black-box-of-hiring?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>The Black Box of Hiring</h3><p>Applicant tracking systems have reshaped hiring, but at what cost to fairness and equity?</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/your-body-their-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>Your Body, Their Data</h3><p>What Flo Health teaches us about privacy in an age of digital surveillance.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/when-your-face-becomes-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>When Your Face Becomes Data</h3><p>The hidden risks of facial recognition in everyday life.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/the-antitrust-paradox-in-the-age?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>The Antitrust Paradox in the Age of Big Tech</h3><p>How Apple, Google, Amazon, Microsoft and Meta rewrote competition, and why regulators are still playing catch-up.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-              <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/the-algorithm-that-helped-me-choose?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
-                <div><h3>The Algorithm That Helped Me Choose to Pursue a Master of Engineering</h3><p>How thinking like a machine learning model helped me make a major career change.</p></div>
-                <span class="label venue">Substack</span>
-              </a>
-            </div>
-            <p class="mono"><a href="https://substack.com/@lindsaygross1" target="_blank" rel="noopener noreferrer">Everything else on Substack ↗</a></p>
-          </div>
-        </section>
-
-        <section id="about" class="section" aria-labelledby="about-label">
-          <p class="label" id="about-label">About</p>
-          <div class="section-body">
-            <div class="about">
-              <img class="portrait" src="assets/Headshot2026.jpeg" alt="Lindsay Gross" width="168" height="210" loading="lazy" />
-              <div class="about-text">
-                <p>I started on the policy side, studying how technology shapes society and where the guardrails fail, which took me to trust and safety work at Tremau and AI ethics at Metaphysic. As AI started moving faster than regulation, I realized the real decisions get made inside the product cycle, so I learned to build.</p>
-                <p>Most of what I make follows the same pattern: find a system that makes decisions about people, measure what it actually does, and put the gap somewhere people can see it. I hold an MEng in AI and a BA in Public Policy from Duke.</p>
-                <p class="mono"><a href="about.html">The longer version, from neuroscience to now →</a></p>
-                <p class="mono muted">Evals and LLM-as-judge labeling · NLP pipelines · agent workflows · AI risk assessment · Python, TypeScript, PyTorch, Hugging Face, FastAPI, GCP</p>
-              </div>
+          <div class="entry now">
+            <div><p class="when cap">May 2026 – now</p><h3 class="role">Managing Editor, Editorial Standards</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/ai_collective_logo.png" alt="" width="44" height="44" loading="lazy" /></span><span>The AI Collective</span></p>
+              <p>I run editorial standards for a 187K&#8209;subscriber AI newsletter and write The Stress Test, a weekly AI accountability column.</p>
             </div>
           </div>
-        </section>
-      </main>
+          <div class="entry">
+            <div><p class="when cap">June 2026 – Aug 2026</p><h3 class="role">Research Manager</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/Deep-Tech-e1752239006987.png" alt="" width="44" height="44" loading="lazy" /></span><span>Deep Tech at Duke</span></p>
+              <p>Built a full-semester tech policy course in 9 weeks, including 8 case studies of policies that failed (SB 1047, the Colorado AI Act, NYC Local Law 144) and a 16&#8209;mode failure taxonomy.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div><p class="when cap">Feb 2025 – May 2026</p><h3 class="role">Research Fellow</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/Deep-Tech-e1752239006987.png" alt="" width="44" height="44" loading="lazy" /></span><span>Deep Tech at Duke</span></p>
+              <p>Designed the measurement method for a study of AI-generated music on Spotify, and led an AI agent risk assessment that Paladin adopted into its published risk framework.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div><p class="when cap">May 2024 – Sept 2024</p><h3 class="role">Trust &amp; Safety Analyst</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/tremau_logo.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Tremau</span></p>
+              <p>EU Digital Services Act risk assessments for a major social media platform, mapping 15+ risk pathways into mitigation roadmaps and escalation workflows.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div><p class="when cap">Feb 2024 – July 2024</p><h3 class="role">AI Ethics, Policy &amp; Research Fellow</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/metaphysic.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Metaphysic.ai</span></p>
+              <p>Co-developed a safety review framework for hyper-realistic generative AI at a point when no industry benchmarks existed, and onboarded 8 clients with it in 3 months.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div><p class="when cap">Dec 2023 – May 2024</p><h3 class="role">Cybersecurity Research Assistant</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/duke_university_sanford_school_of_public_policy_logo.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Duke Sanford School of Public Policy</span></p>
+              <p>Helped government and private-sector leaders in Panama, Chile, Colombia and Costa Rica turn cybersecurity best practices into legislation.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div><p class="when cap">May 2023 – Aug 2023</p><h3 class="role">Tech &amp; Public Policy Fellow</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/beyond_the_screen_org_logo.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Beyond the Screen</span></p>
+              <p>Worked with Facebook whistleblower Frances Haugen to build a database of social media harms, and wrote 5 literature reviews on moderation, misinformation and polarization.</p>
+            </div>
+          </div>
+          <div class="entry">
+            <div><p class="when cap">2024 – 2025</p><h3 class="role">Co-founder &amp; VP</h3></div>
+            <div class="entry-body">
+              <p class="org"><span class="logos"><img class="logo" src="assets/techforchange.jpg" alt="" width="44" height="44" loading="lazy" /><img class="logo" src="assets/alltechishuman.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Duke Tech for Change, and <strong>Board Member</strong> · All Tech Is Human</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <footer class="colophon">
-        <span>&copy; <span id="year">2026</span> Lindsay Gross</span>
-      </footer>
-    </div>
+      <section id="writing" class="sec" aria-labelledby="writing-h">
+        <header class="sec-head"><h2 class="wide" id="writing-h">Writing</h2><span class="cap">03 / 05</span></header>
+        <div class="ribbon" aria-hidden="true">
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--yellow);--a:-9.5"><span class="cap">Substack</span><b>Your AI Companion Is a Business Product</b></a>
+          <a class="rcard" href="https://www.law.kuleuven.be/ai-summer-school/blogpost/Blogposts/neural-privacy-and-democratic-self-rule-governance-challenges-of-invasive-brain-computer-interfaces" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--blue);--a:-8.5"><span class="cap">KU Leuven AI &amp; Democracy</span><b>Neural Privacy and Democratic Self-Rule</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/bias-isnt-a-bug-its-a-starting-condition?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--pink);--a:-7.5"><span class="cap">Substack</span><b>Explainability Isn't About the Output</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/babies-brains-and-robot-sociopaths?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--lilac);--a:-6.5"><span class="cap">Substack</span><b>Babies, Brains, and Robot Sociopaths</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/deepfakes-seeing-is-no-longer-believing?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--bone);--a:-5.5"><span class="cap">Substack</span><b>Deepfakes: Seeing Is No Longer Believing</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-black-box-of-hiring?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--green);--a:-4.5"><span class="cap">Substack</span><b>The Black Box of Hiring</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-body-their-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--orange);--a:-3.5"><span class="cap">Substack</span><b>Your Body, Their Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/when-your-face-becomes-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--yellow);--a:-2.5"><span class="cap">Substack</span><b>When Your Face Becomes Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-antitrust-paradox-in-the-age?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--blue);--a:-1.5"><span class="cap">Substack</span><b>The Antitrust Paradox in the Age of Big Tech</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-algorithm-that-helped-me-choose?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--pink);--a:-0.5"><span class="cap">Substack</span><b>The Algorithm That Helped Me Choose to Pursue a Master of Engineering</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--lilac);--a:0.5"><span class="cap">Substack</span><b>Your AI Companion Is a Business Product</b></a>
+          <a class="rcard" href="https://www.law.kuleuven.be/ai-summer-school/blogpost/Blogposts/neural-privacy-and-democratic-self-rule-governance-challenges-of-invasive-brain-computer-interfaces" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--bone);--a:1.5"><span class="cap">KU Leuven AI &amp; Democracy</span><b>Neural Privacy and Democratic Self-Rule</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/bias-isnt-a-bug-its-a-starting-condition?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--green);--a:2.5"><span class="cap">Substack</span><b>Explainability Isn't About the Output</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/babies-brains-and-robot-sociopaths?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--orange);--a:3.5"><span class="cap">Substack</span><b>Babies, Brains, and Robot Sociopaths</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/deepfakes-seeing-is-no-longer-believing?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--yellow);--a:4.5"><span class="cap">Substack</span><b>Deepfakes: Seeing Is No Longer Believing</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-black-box-of-hiring?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--blue);--a:5.5"><span class="cap">Substack</span><b>The Black Box of Hiring</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/your-body-their-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--pink);--a:6.5"><span class="cap">Substack</span><b>Your Body, Their Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/when-your-face-becomes-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--lilac);--a:7.5"><span class="cap">Substack</span><b>When Your Face Becomes Data</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-antitrust-paradox-in-the-age?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--bone);--a:8.5"><span class="cap">Substack</span><b>The Antitrust Paradox in the Age of Big Tech</b></a>
+          <a class="rcard" href="https://open.substack.com/pub/lindsaygross1/p/the-algorithm-that-helped-me-choose?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" tabindex="-1" target="_blank" rel="noopener" style="--c:var(--green);--a:9.5"><span class="cap">Substack</span><b>The Algorithm That Helped Me Choose to Pursue a Master of Engineering</b></a>
+        </div>
+        <div class="pieces">
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/your-ai-companion-is-a-business-product?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>Your AI Companion Is a Business Product</h3><p>Why AI companions feel supportive, reassuring and human, and why that's exactly the point.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://www.law.kuleuven.be/ai-summer-school/blogpost/Blogposts/neural-privacy-and-democratic-self-rule-governance-challenges-of-invasive-brain-computer-interfaces" target="_blank" rel="noopener noreferrer">
+            <div><h3>Neural Privacy and Democratic Self-Rule</h3><p>Governance challenges of invasive brain-computer interfaces.</p></div>
+            <span class="cap venue">KU Leuven AI &amp; Democracy</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/bias-isnt-a-bug-its-a-starting-condition?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>Explainability Isn't About the Output</h3><p>What Unmasking AI revealed about datasets, omissions and the limits of post-hoc explanations.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/babies-brains-and-robot-sociopaths?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>Babies, Brains, and Robot Sociopaths</h3><p>What child development and psychopathy can teach us about building safer AI systems.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/deepfakes-seeing-is-no-longer-believing?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>Deepfakes: Seeing Is No Longer Believing</h3><p>Why deepfake abuse is spreading faster than our protections.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/the-black-box-of-hiring?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>The Black Box of Hiring</h3><p>Applicant tracking systems have reshaped hiring, but at what cost to fairness and equity?</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/your-body-their-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>Your Body, Their Data</h3><p>What Flo Health teaches us about privacy in an age of digital surveillance.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/when-your-face-becomes-data?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>When Your Face Becomes Data</h3><p>The hidden risks of facial recognition in everyday life.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/the-antitrust-paradox-in-the-age?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>The Antitrust Paradox in the Age of Big Tech</h3><p>How Apple, Google, Amazon, Microsoft and Meta rewrote competition, and why regulators are still playing catch-up.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+          <a class="piece" href="https://open.substack.com/pub/lindsaygross1/p/the-algorithm-that-helped-me-choose?r=1g1ulu&amp;utm_campaign=post&amp;utm_medium=web" target="_blank" rel="noopener noreferrer">
+            <div><h3>The Algorithm That Helped Me Choose to Pursue a Master of Engineering</h3><p>How thinking like a machine learning model helped me make a major career change.</p></div>
+            <span class="cap venue">Substack</span>
+          </a>
+        </div>
+        <a class="bar ghost out more" href="https://substack.com/@lindsaygross1" target="_blank" rel="noopener noreferrer">Everything else on Substack</a>
+      </section>
+
+      <section id="about" class="sec" aria-labelledby="about-h">
+        <header class="sec-head"><h2 class="wide" id="about-h">About</h2><span class="cap">04 / 05</span></header>
+        <div class="about">
+          <div class="photo">
+            <img class="portrait" src="assets/headshot-portrait.jpg" alt="Lindsay Gross, smiling, standing in a stone archway at Duke" width="900" height="1125" loading="lazy" />
+          </div>
+          <div class="about-text">
+            <p>I started on the policy side, studying how technology shapes society and where the guardrails fail, which took me to trust and safety work at Tremau and AI ethics at Metaphysic. As AI started moving faster than regulation, I realized the real decisions get made inside the product cycle, so I learned to build.</p>
+            <p>Most of what I make follows the same pattern: find a system that makes decisions about people, measure what it actually does, and put the gap somewhere people can see it. I hold an MEng in AI and a BA in Public Policy from Duke.</p>
+            <ul class="tags" aria-label="What I work with">
+              <li>LLM evals and LLM-as-judge</li><li>LLM agents and guardrails</li><li>RLHF: SFT and DPO preference tuning</li><li>Transformer fine-tuning (DistilBERT)</li><li>Embeddings, NER and vector search (ChromaDB)</li><li>CNN transfer learning (EfficientNet, Faster R-CNN)</li><li>Reinforcement learning (PPO, contextual bandits)</li><li>Recommendation systems (embedding retrieval)</li><li>Explainability (SHAP, LIME, Grad-CAM)</li><li>Confidence calibration</li><li>Bias and fairness audits</li><li>Gradient boosting (XGBoost)</li><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li><li>Anthropic API</li><li>MLflow</li><li>FastAPI</li><li>Python, SQL, TypeScript</li><li>Docker and GCP</li>
+            </ul>
+            <a class="bar" href="about.html">The longer version, from neuroscience to now</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="sec contact" aria-labelledby="contact-h">
+        <header class="sec-head"><h2 class="wide" id="contact-h">Say hi</h2><span class="cap">05 / 05</span></header>
+        <a class="mail wide" href="mailto:lindsaygross32@gmail.com">lindsaygross32@gmail.com</a>
+        <div class="bars">
+          <a class="bar ghost out" href="https://www.linkedin.com/in/lindsay-gross1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="bar ghost out" href="https://github.com/lindsaygross" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="bar ghost out" href="https://substack.com/@lindsaygross1" target="_blank" rel="noopener noreferrer">Substack</a>
+          <a class="bar ghost out" href="assets/Lindsay_Gross_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- The sign-off: the name across the full width, like the headliner on a poster. -->
+    <footer class="mark">
+      <p class="wordmark wide" aria-hidden="true"><span style="--i:0">L</span><span style="--i:1">i</span><span style="--i:2">n</span><span style="--i:3">d</span><span style="--i:4">s</span><span style="--i:5">a</span><span style="--i:6">y</span><span style="--i:7" class="gap"></span><span style="--i:8">G</span><span style="--i:9">r</span><span style="--i:10">o</span><span style="--i:11">s</span><span style="--i:12">s</span></p>
+      <p class="colophon cap"><span>&copy; <span id="year">2026</span> Lindsay Gross</span><span>San Francisco</span></p>
+    </footer>
 
     <a class="to-top" href="#top" aria-label="Back to top">↑</a>
-    <script src="script.js"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>
