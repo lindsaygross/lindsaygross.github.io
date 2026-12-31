@@ -483,7 +483,8 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 /* On a phone the project card sits under the film, always showing one, so it never covers the frames you tap. */
 @media (max-width: 599px) {
   .reel-wrap.live .roll { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 4px; pointer-events: auto; }
-  .reel-wrap.live .pcard, .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; transition: opacity 0.25s; }
+  .reel-wrap.live .pcard { min-height: 0; transform: none; transition: opacity 0.01s linear 0.6s, visibility 0s linear 0.6s; }
+  .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; z-index: 1; transition: opacity 0.6s ease; }
   .reel-wrap.live .reel-x { display: none !important; }
   .reel-wrap.live .reel { height: 400px; }
   .reel-wrap.live .roll { touch-action: pan-y; -webkit-user-select: none; user-select: none; }

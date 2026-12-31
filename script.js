@@ -344,7 +344,7 @@ if (roll && reelWrap) {
   // through the window, sways a little on its own, and can be dragged, all within those limits.
   const LO = 0.2, HI = 6.8, RUN = 4.4;
   let seen = false, held = false, last = 0, drift = 0, shown = null, speed = 0, sway = 0, down = null, moved = 0;
-  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '', auto = false, autoing = false, lastK = -1;
+  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '', auto = false, autoing = false, lastK = -1, wantK = -1, wantAt = 0;
   const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const base = () => {
     const box = reel.getBoundingClientRect();
@@ -410,7 +410,9 @@ if (roll && reelWrap) {
     if (small.matches && !down) {
       const box = reelWrap.getBoundingClientRect();
       const k = lim(Math.floor((innerHeight * 0.45 - box.top) / (box.height - innerHeight * 0.1) * cards.length), 0, cards.length - 1);
-      if (k !== lastK) { lastK = k; autoing = true; show(k); autoing = false; }
+      // Only once the scroll has rested on a project for a moment, so cards never flicker past while you scroll.
+      if (k !== wantK) { wantK = k; wantAt = t; }
+      if (k !== lastK && t - wantAt > 260) { lastK = k; autoing = true; show(k); autoing = false; }
     }
     if (!small.matches && !armed && !down) {
       const box = reel.getBoundingClientRect(), there = box.top < innerHeight * 0.7 && box.bottom > innerHeight * 0.45;
