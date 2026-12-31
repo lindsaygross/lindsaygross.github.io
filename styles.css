@@ -364,11 +364,11 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 
 .ribbon { display: block; touch-action: pan-y; position: relative; height: 372px; margin: 0 calc(var(--pad) * -1) clamp(20px, 3vw, 44px); perspective: 1400px; overflow: hidden; }
 .rcard { --abs: max(var(--a), calc(var(--a) * -1)); position: absolute; left: 50%; top: 30px; width: 200px; height: 270px; margin-left: -100px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border: var(--sticker); border-radius: 18px; background: var(--c); color: var(--ink); text-decoration: none; box-shadow: 0 18px 30px rgb(0 0 0 / 0.22); will-change: transform;
-  transform: translateX(calc(var(--a) * 172px)) translateY(calc(var(--a) * var(--a) * 4.5px)) translateZ(calc(var(--abs) * -30px)) rotateY(calc(var(--a) * 11deg)); }
+  transform: translateX(calc(var(--a) * 172px)) translateY(calc(var(--a) * var(--a) * 4.5px)) translateZ(calc(var(--abs) * -30px)) rotateY(calc(var(--a) * 11deg)) translateZ(var(--lift, 0px)) scale(var(--pop, 1)); transition: --pop 0.25s var(--bounce), --lift 0.25s ease-out; }
 .rcard[style*="--bone"] { background: #fff; }
 .rcard .cap { color: rgb(12 12 14 / 0.7); font-size: 10px; }
 .rcard b { font: 800 20px/1.06 var(--sans); letter-spacing: -0.02em; }
-@media (hover: hover) { .rcard:hover { filter: brightness(1.06); box-shadow: var(--drop); } }
+@media (hover: hover) { .rcard:hover { --pop: 1.12; --lift: 40px; z-index: 200 !important; filter: brightness(1.04); box-shadow: 0 26px 40px rgb(0 0 0 / 0.3); } }
 
 /* ---------- The roll: projects as a strip of cards. A sideways scroller by default; the script bends it into a turning ribbon on wide screens. ---------- */
 
@@ -403,10 +403,10 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .frame.hot { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); }
 .frame:not(.blank):active { --pop: 1.6; --lift: 46px; }
 .frame.on { box-shadow: 0 0 0 5px var(--ink); }
-.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(10px, 4vw, 56px); z-index: 4; display: grid; width: min(100%, clamp(300px, 40vw, 540px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
+.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(10px, 4vw, 56px); z-index: 4; display: grid; width: min(100%, clamp(280px, 30vw, 430px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
 .reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: clamp(300px, 30vw, 420px); padding: clamp(18px, 2.2vw, 32px); gap: clamp(8px, 1vw, 14px); border-radius: clamp(20px, 2.4vw, 32px); opacity: 0; visibility: hidden; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(0.14); transition: opacity 0.2s, transform 0.3s ease-in, visibility 0s 0.3s; box-shadow: var(--drop); }
 .reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; pointer-events: auto; transform: rotate(-1deg); transition: opacity 0.2s, transform 0.5s cubic-bezier(0.2, 1.1, 0.3, 1); }
-.reel-wrap.live .pcard h3 { font-size: clamp(30px, 4vw, 60px); line-height: 0.96; letter-spacing: -0.04em; }
+.reel-wrap.live .pcard h3 { font-size: clamp(28px, 3.1vw, 46px); line-height: 0.96; letter-spacing: -0.04em; }
 .reel-wrap.live .pcard .dek { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.38; }
 .reel-wrap.live .pcard .links { font-size: clamp(14px, 1.2vw, 16px); gap: 6px 18px; }
 .reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 40px; height: 40px; margin: -12px -10px 0 0; border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 22px/1 var(--sans); cursor: pointer; pointer-events: auto; box-shadow: 3px 4px 0 var(--ink); }
@@ -457,7 +457,9 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   /* The name at the bottom does the wave */
   .wordmark.wave span { animation: hop 0.7s var(--bounce) both; animation-delay: calc(var(--i) * 55ms); }
   @keyframes hop { 0% { transform: translateY(105%); } 60% { transform: translateY(-9%) scaleY(1.06); } 100% { transform: none; } }
-  @media (hover: hover) { .wordmark span { transition: transform 0.4s var(--bounce), color 0.2s; } .wordmark span:hover { transform: translateY(-8%) scaleY(1.1); color: var(--orange); } }
+  @media (hover: hover) { .wordmark span { transition: transform 0.4s var(--bounce), color 0.2s; } .wordmark span:hover { transform: translateY(-8%) scaleY(1.1); color: var(--hc, var(--orange)); } }
+  .wordmark span:nth-child(6n + 1) { --hc: var(--orange); } .wordmark span:nth-child(6n + 2) { --hc: var(--blue); } .wordmark span:nth-child(6n + 3) { --hc: var(--pink); }
+  .wordmark span:nth-child(6n + 4) { --hc: var(--green); } .wordmark span:nth-child(6n + 5) { --hc: var(--lilac); } .wordmark span:nth-child(6n + 6) { --hc: #e0a800; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -483,14 +485,74 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 /* On a phone the project card sits under the film, always showing one, so it never covers the frames you tap. */
 @media (max-width: 599px) {
   .reel-wrap.live .roll { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 4px; pointer-events: auto; }
-  .reel-wrap.live .pcard, .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; transition: opacity 0.25s; }
+  .reel-wrap.live .pcard { min-height: 0; transform: none; transition: opacity 0.01s linear 0.6s, visibility 0s linear 0.6s; }
+  .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; z-index: 1; transition: opacity 0.8s ease; }
+  /* One white card whose words change, with a small colour tab, so a whole block of colour never swaps at once. */
+  .reel-wrap.live .pcard, .reel-wrap.live .pcard[style] { background: #fff; background: color-mix(in srgb, var(--c) 20%, #fff); }
+  .reel-wrap.live .pcard .cap span:first-child { padding: 5px 10px; border: 2px solid var(--ink); border-radius: 99px; background: var(--c); color: var(--ink); }
   .reel-wrap.live .reel-x { display: none !important; }
   .reel-wrap.live .reel { height: 400px; }
   .reel-wrap.live .roll { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-  .reel-nav { display: flex !important; }
 }
 .hero h1 .l.hop { transform: translateY(calc(var(--dy, 0em) - 0.14em)) rotate(calc(var(--r, 0deg) * -1.5)) scale(1.06); }
-.reel-nav { display: none; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; font: 700 14px/1 var(--sans); letter-spacing: 0.06em; }
-.reel-nav button { width: 48px; height: 48px; border: var(--sticker); border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 24px/1 var(--sans); box-shadow: 3px 4px 0 var(--ink); cursor: pointer; }
-.reel-nav button:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.reel-nav { position: absolute; z-index: 3; right: var(--pad); top: 10px; display: grid; gap: 10px; justify-items: end; text-align: right; font: 700 14px/1 var(--sans); letter-spacing: 0.04em; cursor: default; }
+.reel-nav p { max-width: 15em; font: 600 13px/1.3 var(--sans); letter-spacing: 0; color: var(--soft, #555); }
+.reel-nav div { display: flex; align-items: center; gap: 14px; }
+.reel-nav .touch { display: none; }
+.reel-nav button { width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font: 500 19px/1 var(--sans); cursor: pointer; transition: background 0.15s, color 0.15s; }
+.reel-nav button:hover, .reel-nav button:active { background: var(--ink); color: #fff; }
+.reel-nav div { gap: 10px; } .reel-nav div span { min-width: 3.2em; text-align: center; font-weight: 600; }
 body { font-variant-emoji: text; }
+
+/* The top panel is a search page: a wordmark, a search field that types the question, two buttons. */
+.stage.search { grid-template-rows: none; align-content: center; justify-items: center; gap: clamp(14px, 2.2vw, 30px); background: #fff; color: var(--ink); border: var(--sticker); box-shadow: var(--drop); }
+.s-mark { font: 800 clamp(40px, 9vw, 120px)/0.9 var(--sans); letter-spacing: -0.05em; }
+.s-mark b:nth-child(7n+1) { color: var(--blue); } .s-mark b:nth-child(7n+2) { color: var(--orange); } .s-mark b:nth-child(7n+3) { color: #e0a800; }
+.s-mark b:nth-child(7n+4) { color: var(--blue); } .s-mark b:nth-child(7n+5) { color: #17b565; } .s-mark b:nth-child(7n+6) { color: var(--pink); } .s-mark b:nth-child(7n) { color: #8a5cff; }
+.stage.search .typer { place-self: auto; width: min(100%, 760px); justify-content: flex-start; gap: 0.6em; padding: 0.7em 1.1em; border: 1.5px solid #d9d9de; background: #fff; font: 500 clamp(15px, 2.2vw, 26px)/1.2 var(--sans); letter-spacing: -0.01em; box-shadow: 0 2px 10px rgb(0 0 0 / 0.1); }
+.stage.search .typer i { position: relative; width: 0.72em; height: 0.72em; margin-right: 0.2em; border: 0.13em solid #8a8a92; border-radius: 50%; background: none; box-shadow: none; }
+.stage.search .typer i::after { content: ""; position: absolute; left: 82%; top: 82%; width: 0.42em; height: 0.13em; border-radius: 1em; background: #8a8a92; transform: rotate(45deg); transform-origin: 0 50%; }
+.stage.search .typer b { font-weight: 500; border-right-color: var(--blue); }
+.s-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.s-btns a { padding: 0.7em 1.1em; border-radius: 8px; background: #f1f1f4; color: var(--ink); font: 600 clamp(13px, 1.2vw, 16px)/1 var(--sans); text-decoration: none; border: 1.5px solid transparent; }
+.s-btns a:hover, .s-btns a:focus-visible { border-color: var(--ink); }
+@media (max-width: 599px) {
+  .reel-nav { left: var(--pad); right: auto; top: auto; bottom: 4px; justify-items: start; text-align: left; }
+  .reel-nav .mouse { display: none; } .reel-nav .touch { display: inline; }
+  .reel-nav p { max-width: 11em; }
+}
+.reel-nav div span { min-width: 0; text-align: inherit; }
+@media (min-width: 600px) { .reel-nav div { display: none; } }
+
+/* The projects: a strip of film that runs left to right. Click a frame and its screenshot and details open below, and stay. */
+.hfilm { margin-inline: calc(var(--pad) * -1); --film: #0c0c0e; --hole: var(--bg); scroll-margin-top: 90px; }
+:root:not([data-theme="light"]) .hfilm { --film: #1d1d22; }
+.hsrc { display: flex; flex-wrap: wrap; gap: 16px; padding-inline: var(--pad); }
+.hfilm.js .hsrc { display: none; }
+.hstrip { --h: repeating-linear-gradient(90deg, transparent 0 14px, var(--hole) 14px 30px, transparent 30px 44px);
+  display: flex; gap: 10px; overflow-x: auto; margin: 0; padding: 38px var(--pad) 42px; list-style: none; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain;
+  background: var(--h) 0 10px / 44px 14px repeat-x local, var(--h) 0 calc(100% - 12px) / 44px 14px repeat-x local, var(--film); }
+.hstrip::-webkit-scrollbar { display: none; }
+.hstrip li { flex: 1 0 132px; scroll-snap-align: start; }
+.hframe { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 100%; aspect-ratio: 4 / 5; margin: 0; padding: 12px; border: 0; border-radius: 8px; background: var(--c); color: #0c0c0e; font: inherit; text-align: left; cursor: pointer; transition: transform 0.3s var(--bounce), box-shadow 0.3s; }
+.hframe[style*="--bone"] { background: #f6f4ee; }
+.hframe span { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.hframe strong { font-size: clamp(15px, 1.35vw, 21px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.hframe:hover { transform: translateY(-6px) rotate(-1.5deg); }
+.hframe[aria-pressed="true"] { transform: translateY(-12px) rotate(-2deg); box-shadow: 0 0 0 3px var(--film), 0 0 0 6px #efede8; }
+.hframe:focus-visible { outline: 3px solid var(--yellow); outline-offset: 7px; }
+.hpanel { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(22px, 4vw, 60px); align-items: center; margin: clamp(22px, 3vw, 40px) var(--pad) 0; padding: clamp(16px, 2.6vw, 36px); border: var(--sticker); border-radius: 22px; box-shadow: var(--drop); background: #fff; background: color-mix(in srgb, var(--c) 22%, #fff); color: #0c0c0e; }
+.hpanel .hshot { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border: var(--sticker); border-radius: 12px; background: var(--c); color: #0c0c0e; font-weight: 800; font-size: clamp(28px, 4vw, 56px); letter-spacing: -0.04em; text-align: center; text-decoration: none; }
+.hpanel .hshot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.hpanel .cap { display: flex; gap: 12px; margin: 0 0 10px; color: rgb(12 12 14 / 0.7); }
+.hpanel h3 { margin: 0 0 14px; font-size: clamp(28px, 3.6vw, 54px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.hpanel h3 a { color: inherit; text-decoration: none; }
+.hpanel .dek { margin: 0 0 14px; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.45; }
+.hpanel .meta { margin: 0 0 16px; font-size: 14px; color: rgb(12 12 14 / 0.7); }
+.hpanel .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.hpanel .links a { color: inherit; font-weight: 600; }
+.hpanel mark { background: #0c0c0e; color: #fff; padding: 0 0.25em; }
+.hpanel.swap > * { animation: hswap 0.35s ease both; }
+@keyframes hswap { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 760px) { .hstrip li { flex-basis: 118px; } .hpanel { grid-template-columns: 1fr; border-radius: 16px; } }
+@media (prefers-reduced-motion: reduce) { .hframe { transition: none; } .hpanel.swap > * { animation: none; } }

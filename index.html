@@ -7,15 +7,15 @@
     <meta name="description" content="Lindsay Gross is an AI engineer and product manager with a background in trust and safety. She leads editorial standards at The AI Collective and builds AI projects on the side. Duke MEng in AI." />
     <meta name="theme-color" content="#0c0c0e" />
     <meta property="og:title" content="Lindsay Gross" />
-    <meta property="og:description" content="I used to write the reports. Now I write the code. AI engineer, former trust and safety." />
+    <meta property="og:description" content="I used to write the reports. Now I write the code. AI engineer with a trust and safety background." />
     <meta property="og:url" content="https://lindsaygross.me/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lindsaygross.me/assets/og/lindsaygross-og.png" />
+    <meta property="og:image" content="https://lindsaygross.me/assets/og/lindsaygross-search.png" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
-    <meta property="og:image:alt" content="Lindsay Gross. I used to write the reports. Now I write the code." />
+    <meta property="og:image:alt" content="A search page with the word lindsay in coloured letters and the query: who is lindsay gross?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="assets/lg-logo-dark-circle.png?v=2" />
+    <link rel="icon" type="image/png" href="assets/lg-icon.png?v=2" />
     <script>
       // Apply a saved theme choice before first paint to avoid a flash.
       try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
       <a class="name" href="#top">Lindsay Gross</a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href="#work">Work</a></li>
+          <li><a href="#work">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#about">About</a></li>
@@ -47,18 +47,11 @@
         <h1>I used to write the reports. Now I <em>write the code.</em></h1>
       </section>
 
-      <div class="stage">
+      <div class="stage search">
+        <p class="s-mark" aria-hidden="true"><b>l</b><b>i</b><b>n</b><b>d</b><b>s</b><b>a</b><b>y</b></p>
         <p class="typer" aria-label="Who is Lindsay Gross?"><i aria-hidden="true"></i><span aria-hidden="true"><b data-typer="who is lindsay gross?">who is lindsay gross?</b></span></p>
+        <p class="s-btns"><a href="#work">Search projects</a><a href="about.html">About me</a></p>
       </div>
-
-      <nav class="pills" aria-label="Projects">
-        <a href="#p-impunity" style="--c:var(--yellow);--t:-5deg">Impunity Index</a>
-        <a href="#p-safet" style="--c:var(--blue);--t:-3deg">SAFE-T</a>
-        <a href="#p-lucid" style="--c:var(--pink);--t:5deg">LUCID</a>
-        <a href="#p-uav" style="--c:var(--lilac);--t:-4deg">UAV Human Detection</a>
-        <a href="#p-aiaudit" style="--c:var(--bone);--t:3deg">AI Audit</a>
-        <a href="#p-alba" style="--c:var(--green);--t:-5deg">Alba</a>
-      </nav>
 
       <div class="under">
         <div>
@@ -67,7 +60,7 @@
         </div>
         <div>
           <dl class="facts">
-            <div><dt class="cap">Now</dt><dd>Associate Product Manager, big tech<br />Managing Editor, The AI Collective</dd></div>
+            <div><dt class="cap">Now</dt><dd>Associate Product Manager, Visa<br />Managing Editor, The AI Collective</dd></div>
             <div><dt class="cap">Studied</dt><dd>MEng, AI, Duke, 2026<br />BA, Public Policy, Duke, 2025</dd></div>
             <div><dt class="cap">Find me</dt><dd class="links"><a href="https://www.linkedin.com/in/lindsay-gross1/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/lindsaygross" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://substack.com/@lindsaygross1" target="_blank" rel="noopener noreferrer">Substack</a></dd></div>
           </dl>
@@ -82,9 +75,8 @@
       <section id="work" class="sec" aria-labelledby="work-h">
         <header class="sec-head"><h2 class="wide" id="work-h">Things I&rsquo;ve shipped</h2><span class="cap">01 / 05</span></header>
 
-        <div class="reel-wrap">
-          <div class="reel" aria-hidden="true"><div class="reel-floor"></div></div>
-          <div class="roll">
+        <div class="hfilm" id="projects">
+          <div class="hsrc">
           <article class="pcard" id="p-impunity" style="--c:var(--yellow);--a:-2.5">
             <p class="cap"><span>01</span><span>NLP research</span></p>
             <h3><a href="https://lindsaygross.me/epstein-accountability-index/" target="_blank" rel="noopener noreferrer">The Impunity Index</a></h3>
@@ -123,9 +115,30 @@
           <article class="pcard" id="p-alba" style="--c:var(--green);--a:2.5">
             <p class="cap"><span>06</span><span>Browser extension</span></p>
             <h3><a href="https://chromewebstore.google.com/detail/alba/daebmadhclpoamajindkfhjpjckiooao" target="_blank" rel="noopener noreferrer">Alba</a></h3>
-            <p class="dek">A privacy-first Chrome extension that tracks the carbon footprint of your web browsing in real time.</p>
+            <p class="dek">A privacy-first Chrome extension that tracks the carbon footprint of your AI use in real time.</p>
             <p class="meta">Published on the Chrome Web Store</p>
             <div class="links"><a href="https://chromewebstore.google.com/detail/alba/daebmadhclpoamajindkfhjpjckiooao" target="_blank" rel="noopener noreferrer">Chrome Web Store ↗&#xFE0E;</a><a href="https://youtu.be/JcKfJTfR9LI?si=TUu86r1wR_JM8MBQ" target="_blank" rel="noopener noreferrer">Demo ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-arm" style="--c:var(--orange);--a:3.5">
+            <p class="cap"><span>07</span><span>Robot learning</span></p>
+            <h3><a href="https://lindsaygross.me/rl-grasping/" target="_blank" rel="noopener noreferrer">Robot Arm</a></h3>
+            <p class="dek">A simulated arm that learned by trial and error to find a cube and lift it. Move the cube, rewind the training, or knock its camera out of line: 2 cm of error costs nothing, 4 cm and it never succeeds.</p>
+            <p class="meta">PPO, PyBullet, Stable-Baselines3, three.js</p>
+            <div class="links"><a href="https://lindsaygross.me/rl-grasping/" target="_blank" rel="noopener noreferrer">Try it ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/rl-grasping" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-clicklens" style="--c:var(--yellow);--a:4.5">
+            <p class="cap"><span>08</span><span>Recommendation</span></p>
+            <h3><a href="https://clicklens-6x9m.onrender.com" target="_blank" rel="noopener noreferrer">ClickLens</a></h3>
+            <p class="dek">With Arnav Mahale and Sharmil Nanjappa, a tool that predicts how well a YouTube thumbnail will get clicked before it goes live. I built the data pipeline, 3,480 videos across three niches, and the similar-thumbnail search, which reaches <mark>89% recall at 10</mark>.</p>
+            <p class="meta">EfficientNet, XGBoost, kNN retrieval, Grad-CAM</p>
+            <div class="links"><a href="https://clicklens-6x9m.onrender.com" target="_blank" rel="noopener noreferrer">Live site ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/ClickLens" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
+          </article>
+          <article class="pcard" id="p-sticker" style="--c:var(--blue);--a:5.5">
+            <p class="cap"><span>09</span><span>Adversarial ML</span></p>
+            <h3><a href="https://lindsaygross.me/adversarial_attack/" target="_blank" rel="noopener noreferrer">The Toilet Seat Sticker</a></h3>
+            <p class="dek">A small round sticker trained so an image classifier calls photos of dogs, bikes and burritos a toilet seat. Covering 10% of the image, it fools ResNet-34 on <mark>76% of held-out photos</mark>, and a blank sticker of the same shape does nothing.</p>
+            <p class="meta">PyTorch, ResNet-34, adversarial patch attack</p>
+            <div class="links"><a href="https://lindsaygross.me/adversarial_attack/" target="_blank" rel="noopener noreferrer">Try it ↗&#xFE0E;</a><a href="https://github.com/lindsaygross/adversarial_attack" target="_blank" rel="noopener noreferrer">Code ↗&#xFE0E;</a></div>
           </article>
           </div>
         </div>
@@ -138,7 +151,7 @@
           <div class="entry now">
             <div><p class="when cap">Sept 2026 – now</p><h3 class="role">Associate Product Manager</h3></div>
             <div class="entry-body">
-              <p class="org"><span class="logos"><img class="logo" src="assets/visa_logo.png" alt="" width="44" height="44" loading="lazy" /></span><span>Visa, San Francisco</span></p>
+              <p class="org"><span class="logos"><img class="logo" src="assets/visa_logo.png" alt="" width="44" height="44" loading="lazy" /></span><span>Visa</span></p>
               <p>I own go-to-market for a B2B payments product at Visa: the pricing model, partner integrations, and getting engineering, legal and compliance aligned from API spec to launch, while working with VP and SVP leadership and external partners. I also build LLM agent workflows for the Core Products team.</p>
             </div>
           </div>
@@ -150,7 +163,7 @@
             </div>
           </div>
           <div class="entry">
-            <div><p class="when cap">June – Aug 2026</p><h3 class="role">Research Manager</h3></div>
+            <div><p class="when cap">June 2026 – Aug 2026</p><h3 class="role">Research Manager</h3></div>
             <div class="entry-body">
               <p class="org"><span class="logos"><img class="logo" src="assets/Deep-Tech-e1752239006987.png" alt="" width="44" height="44" loading="lazy" /></span><span>Deep Tech at Duke</span></p>
               <p>Built a full-semester tech policy course in 9 weeks, including 8 case studies of policies that failed (SB 1047, the Colorado AI Act, NYC Local Law 144) and a 16&#8209;mode failure taxonomy.</p>
@@ -164,14 +177,14 @@
             </div>
           </div>
           <div class="entry">
-            <div><p class="when cap">May – Sept 2024</p><h3 class="role">Trust &amp; Safety Analyst</h3></div>
+            <div><p class="when cap">May 2024 – Sept 2024</p><h3 class="role">Trust &amp; Safety Analyst</h3></div>
             <div class="entry-body">
               <p class="org"><span class="logos"><img class="logo" src="assets/tremau_logo.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Tremau</span></p>
               <p>EU Digital Services Act risk assessments for a major social media platform, mapping 15+ risk pathways into mitigation roadmaps and escalation workflows.</p>
             </div>
           </div>
           <div class="entry">
-            <div><p class="when cap">Feb – July 2024</p><h3 class="role">AI Ethics, Policy &amp; Research Fellow</h3></div>
+            <div><p class="when cap">Feb 2024 – July 2024</p><h3 class="role">AI Ethics, Policy &amp; Research Fellow</h3></div>
             <div class="entry-body">
               <p class="org"><span class="logos"><img class="logo" src="assets/metaphysic.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Metaphysic.ai</span></p>
               <p>Co-developed a safety review framework for hyper-realistic generative AI at a point when no industry benchmarks existed, and onboarded 8 clients with it in 3 months.</p>
@@ -185,7 +198,7 @@
             </div>
           </div>
           <div class="entry">
-            <div><p class="when cap">May – Aug 2023</p><h3 class="role">Tech &amp; Public Policy Fellow</h3></div>
+            <div><p class="when cap">May 2023 – Aug 2023</p><h3 class="role">Tech &amp; Public Policy Fellow</h3></div>
             <div class="entry-body">
               <p class="org"><span class="logos"><img class="logo" src="assets/beyond_the_screen_org_logo.jpg" alt="" width="44" height="44" loading="lazy" /></span><span>Beyond the Screen</span></p>
               <p>Worked with Facebook whistleblower Frances Haugen to build a database of social media harms, and wrote 5 literature reviews on moderation, misinformation and polarization.</p>
@@ -279,7 +292,7 @@
             <p>I started on the policy side, studying how technology shapes society and where the guardrails fail, which took me to trust and safety work at Tremau and AI ethics at Metaphysic. As AI started moving faster than regulation, I realized the real decisions get made inside the product cycle, so I learned to build.</p>
             <p>Most of what I make follows the same pattern: find a system that makes decisions about people, measure what it actually does, and put the gap somewhere people can see it. I hold an MEng in AI and a BA in Public Policy from Duke.</p>
             <ul class="tags" aria-label="What I work with">
-              <li>LLM evals and LLM-as-judge</li><li>Agent workflows and guardrails</li><li>Fine-tuning transformers</li><li>Embeddings and NER pipelines</li><li>Object detection and calibration</li><li>Bias and fairness audits</li><li>PyTorch</li><li>Hugging Face</li><li>Anthropic API</li><li>MLflow</li><li>FastAPI</li><li>Python, SQL, TypeScript</li><li>Docker and GCP</li>
+              <li>LLM evals and LLM-as-judge</li><li>LLM agents and guardrails</li><li>RLHF: SFT and DPO preference tuning</li><li>Transformer fine-tuning (DistilBERT)</li><li>Embeddings, NER and vector search (ChromaDB)</li><li>CNN transfer learning (EfficientNet, Faster R-CNN)</li><li>Reinforcement learning (PPO, contextual bandits)</li><li>Recommendation systems (embedding retrieval)</li><li>Explainability (SHAP, LIME, Grad-CAM)</li><li>Adversarial patch attacks</li><li>Confidence calibration</li><li>Bias and fairness audits</li><li>Gradient boosting (XGBoost)</li><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li><li>Anthropic API</li><li>MLflow</li><li>FastAPI</li><li>Python, SQL, TypeScript</li><li>Docker and GCP</li>
             </ul>
             <a class="bar" href="about.html">The longer version, from neuroscience to now</a>
           </div>
@@ -305,6 +318,6 @@
     </footer>
 
     <a class="to-top" href="#top" aria-label="Back to top">↑</a>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=7"></script>
   </body>
 </html>
