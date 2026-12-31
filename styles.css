@@ -541,3 +541,4 @@ body { font-variant-emoji: text; }
 @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .ptile .blurb { font-size: 13.5px; } .ptile .shot { border-radius: 10px; box-shadow: 3px 4px 0 var(--ink); } .ptile .cap span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ptile .shot { transition: none; } }
+:root:not([data-theme="light"]) .ptile .shot { border-color: rgb(239 237 232 / 0.35); box-shadow: none; }
