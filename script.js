@@ -280,15 +280,21 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
 // screenshot and details in the panel below, and it stays open until another frame is picked.
 {
   const film = document.querySelector('.hfilm');
-  const cards = film ? [...film.querySelectorAll('.pcard')] : [];
+  // Featured projects come first and get a frame on the film; the rest sit in a "More projects" list under the open one.
+  const all = film ? [...film.querySelectorAll('.pcard')] : [];
+  const cards = [...all.filter((c) => c.hasAttribute('data-featured')), ...all.filter((c) => !c.hasAttribute('data-featured'))];
+  const nFeat = all.filter((c) => c.hasAttribute('data-featured')).length || all.length;
+  const num = (i) => String(i + 1).padStart(2, '0');
   if (cards.length) {
     const strip = document.createElement('ul'), panel = document.createElement('div');
     strip.className = 'hstrip'; panel.className = 'hpanel'; panel.setAttribute('aria-live', 'polite');
-    const frames = [];
+    const frames = [], rows = [];
+    let more = null;
     let cur = 0;
     const show = (i, user) => {
       const c = cards[i], name = c.querySelector('h3').textContent, link = c.querySelector('h3 a');
       frames.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      rows.forEach((b, k) => b.setAttribute('aria-pressed', k + nFeat === i));
       panel.style.setProperty('--c', c.style.getPropertyValue('--c'));
       const shot = document.createElement(link ? 'a' : 'div'), img = new Image(), body = document.createElement('div');
       shot.className = 'hshot';
@@ -298,6 +304,7 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       img.src = 'assets/shots/' + c.id.replace(/^p-/, '') + '.jpg';
       shot.appendChild(img);
       body.innerHTML = c.innerHTML;
+      const no = body.querySelector('.cap span'); if (no) no.textContent = num(i);
       const nav = document.createElement('div'), prev = document.createElement('button'), count = document.createElement('span'), next = document.createElement('button');
       const n = cards.length, to = (k) => cards[(k + n) % n].querySelector('h3').textContent;
       nav.className = 'hnav'; prev.type = next.type = 'button'; prev.className = 'hprev'; next.className = 'hnext';
@@ -309,23 +316,23 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       nav.append(prev, count, next);
       panel.replaceChildren(shot, body, nav);
       if (user) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); 
-        const f = frames[i].parentNode, l = f.offsetLeft - strip.offsetLeft;
-        strip.scrollTo({ left: l - (strip.clientWidth - f.offsetWidth) / 2, behavior: 'smooth' });
+        if (frames[i]) { const f = frames[i].parentNode, l = f.offsetLeft - strip.offsetLeft; strip.scrollTo({ left: l - (strip.clientWidth - f.offsetWidth) / 2, behavior: 'smooth' }); }
+        if (i >= nFeat && more) more.open = true;
         if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
       }
       cur = i;
     };
-    cards.forEach((c, i) => {
+    cards.slice(0, nFeat).forEach((c, i) => {
       const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('strong');
       b.className = 'hframe'; b.type = 'button'; b.style.setProperty('--c', c.style.getPropertyValue('--c'));
-      n.textContent = c.querySelector('.cap span').textContent; t.textContent = c.querySelector('h3').textContent;
+      n.textContent = num(i); t.textContent = c.querySelector('h3').textContent;
       b.append(n, t);
       b.addEventListener('click', () => show(i, true));
       b.addEventListener('keydown', (e) => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
         e.preventDefault();
-        const k = (i + d + cards.length) % cards.length;
+        const k = (i + d + nFeat) % nFeat;
         frames[k].focus(); show(k, true);
       });
       frames.push(b); li.appendChild(b); strip.appendChild(li);
@@ -340,6 +347,21 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) show((cur + (dx < 0 ? 1 : -1) + cards.length) % cards.length, true);
     }, { passive: true });
     film.append(strip, panel);
+    if (nFeat < cards.length) {
+      more = document.createElement('details'); more.className = 'hmore';
+      const sum = document.createElement('summary'), list = document.createElement('ul');
+      sum.innerHTML = '<span>More projects</span><b>' + (cards.length - nFeat) + '</b>';
+      cards.slice(nFeat).forEach((c, k) => {
+        const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('strong'), cat = document.createElement('em');
+        b.type = 'button'; b.style.setProperty('--c', c.style.getPropertyValue('--c'));
+        n.textContent = num(k + nFeat); t.textContent = c.querySelector('h3').textContent; cat.textContent = c.querySelector('.cap span:last-child').textContent;
+        b.append(n, t, cat);
+        b.addEventListener('click', () => { show(k + nFeat, true); panel.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+        rows.push(b); li.appendChild(b); list.appendChild(li);
+      });
+      more.append(sum, list);
+      film.appendChild(more);
+    }
     film.classList.add('js');
     show(0, false);
   }
