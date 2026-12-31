@@ -122,7 +122,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 12px 20px; background: var(--fg); color: var(--bg); font: 600 16px/1.2 var(--sans); text-decoration: none; border-radius: 999px; transition: background 0.2s, color 0.2s, transform 0.3s var(--bounce); }
 .bar::after { content: "\2192"; font-size: 19px; transition: transform 0.3s var(--bounce); }
-.bar.out::after { content: "\2197"; }
+.bar.out::after { content: "\2197\FE0E"; }
 .bar.ghost { background: none; color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--fg); }
 @media (hover: hover) {
   .bar:hover { background: var(--accent); color: var(--accent-ink); box-shadow: none; transform: translateY(-2px) rotate(-1deg); }
@@ -191,7 +191,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .panel h3.long { font-size: clamp(38px, 6.6vw, 112px); line-height: 0.92; }
 .panel h3 a { text-decoration: none; }
 .panel h3:not(.long) a { white-space: nowrap; }
-.panel h3 a::after { content: "\2197"; display: inline-block; font-size: 0.36em; margin-left: 0.18em; vertical-align: 1.1em; font-stretch: 100%; letter-spacing: 0; transition: transform 0.3s var(--bounce); }
+.panel h3 a::after { content: "\2197\FE0E"; display: inline-block; font-size: 0.36em; margin-left: 0.18em; vertical-align: 1.1em; font-stretch: 100%; letter-spacing: 0; transition: transform 0.3s var(--bounce); }
 @media (hover: hover) { .panel h3 a:hover::after { transform: translate(0.2em, -0.2em) scale(1.2); } }
 .panel-body { display: grid; gap: 14px; max-width: 34rem; }
 .panel-body .dek { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.32; letter-spacing: -0.01em; font-weight: 500; }
@@ -264,7 +264,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .piece h3 { font-size: clamp(20px, 2.2vw, 32px); letter-spacing: -0.02em; line-height: 1.15; transition: color 0.2s; }
 .piece p { color: var(--soft); max-width: var(--measure); margin-top: 6px; }
 .piece .venue { grid-column: 2; grid-row: 1; padding-top: 0.6em; text-align: right; max-width: 12rem; }
-.piece .venue::after { content: "\2197"; margin-left: 10px; font-size: 16px; display: inline-block; transition: transform 0.2s; }
+.piece .venue::after { content: "\2197\FE0E"; margin-left: 10px; font-size: 16px; display: inline-block; transition: transform 0.2s; }
 @media (hover: hover) {
   a.piece:hover h3 { color: var(--hl); text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; }
   a.piece:hover .venue { color: var(--fg); }
@@ -429,8 +429,7 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   @keyframes drift-c { to { transform: translate(-22vw, -26vh) scale(1.2); } }
 
   /* Headline: each letter drops in and lands with a small bounce. Only once the script has split it. */
-  .hero h1.split .l { animation: land 0.7s var(--bounce) both, hop 0.55s ease-in-out; animation-delay: calc(var(--i) * 24ms + 120ms), calc(var(--i) * 55ms + 1050ms); }
-  @keyframes hop { 45% { transform: translateY(calc(var(--dy, 0em) - 0.16em)) rotate(calc(var(--r, 0deg) * -2)) scale(1.1); } }
+  .hero h1.split .l { animation: land 0.7s var(--bounce) both; animation-delay: calc(var(--i) * 24ms + 120ms); }
   @keyframes land { from { opacity: 0; transform: translateY(0.7em) rotate(var(--tilt, 8deg)) scale(0.6); } }
 
   .typer b { animation: caret 1s steps(1) infinite; }
@@ -486,4 +485,12 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   .reel-wrap.live .roll { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 4px; pointer-events: auto; }
   .reel-wrap.live .pcard, .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; transition: opacity 0.25s; }
   .reel-wrap.live .reel-x { display: none !important; }
+  .reel-wrap.live .reel { height: 400px; }
+  .reel-wrap.live .roll { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .reel-nav { display: flex !important; }
 }
+.hero h1 .l.hop { transform: translateY(calc(var(--dy, 0em) - 0.14em)) rotate(calc(var(--r, 0deg) * -1.5)) scale(1.06); }
+.reel-nav { display: none; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; font: 700 14px/1 var(--sans); letter-spacing: 0.06em; }
+.reel-nav button { width: 48px; height: 48px; border: var(--sticker); border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 24px/1 var(--sans); box-shadow: 3px 4px 0 var(--ink); cursor: pointer; }
+.reel-nav button:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+body { font-variant-emoji: text; }
