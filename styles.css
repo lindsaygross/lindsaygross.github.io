@@ -597,3 +597,26 @@ body { font-variant-emoji: text; }
 .hmore button:hover strong, .hmore button[aria-pressed="true"] strong, .hmore button:focus-visible strong { text-decoration-color: var(--c); }
 .hmore button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 @media (max-width: 760px) { .hstrip li { flex: 1 0 118px; } .hmore ul { grid-template-columns: 1fr; } .hmore button em { display: none; } .hmore button { grid-template-columns: 2.4em minmax(0, 1fr); } }
+/* The projects are a stack of sticker cards. Name stickers on top pick a card; the next two cards peek out behind the open one. */
+.hfilm { margin-inline: 0; }
+.hstrip { flex-wrap: wrap; gap: 10px; overflow: visible; padding: 4px 0 26px; background: none; scroll-snap-type: none; }
+.hstrip li, .hstrip li:nth-child(n) { flex: none; }
+.hframe { flex-direction: row; align-items: center; gap: 8px; width: auto; height: auto; aspect-ratio: auto; padding: 10px 16px; border: var(--sticker); border-radius: 999px; box-shadow: 3px 4px 0 var(--ink); }
+.hframe span { font-size: 10px; opacity: 0.75; }
+.hframe strong { font-size: 15px; }
+.hframe:hover { transform: translateY(-3px) rotate(-1.5deg); }
+.hframe[aria-pressed="true"] { transform: translateY(-3px) rotate(-2deg); box-shadow: 5px 6px 0 var(--ink); }
+.hframe:focus-visible { outline-offset: 3px; }
+.hstack { position: relative; margin: 30px 30px 0 0; }
+.hstack > i { position: absolute; inset: 0; border: var(--sticker); border-radius: 22px; background: var(--c); transition: background-color 0.3s ease; }
+.hstack > i:nth-child(1) { transform: translate(28px, -24px) rotate(3.2deg); }
+.hstack > i:nth-child(2) { transform: translate(14px, -12px) rotate(1.6deg); }
+.hpanel { position: relative; margin: 0; box-shadow: none; }
+.hpanel.swap { animation: hflip 0.42s var(--bounce) both; }
+.hpanel.swap > * { animation: none; }
+@keyframes hflip { from { transform: translate(14px, -12px) rotate(1.6deg); } }
+.hmore { margin-inline: 0; }
+:root:not([data-theme="light"]) .hframe { box-shadow: 3px 4px 0 rgb(239 237 232 / 0.5); }
+:root:not([data-theme="light"]) .hframe[aria-pressed="true"] { box-shadow: 5px 6px 0 rgb(239 237 232 / 0.7); }
+@media (max-width: 760px) { .hstack { margin: 26px 18px 0 0; } .hstack > i { border-radius: 16px; } .hstack > i:nth-child(1) { transform: translate(18px, -18px) rotate(3deg); } .hstack > i:nth-child(2) { transform: translate(9px, -9px) rotate(1.5deg); } .hframe strong { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .hpanel.swap { animation: none; } }

@@ -289,6 +289,8 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
     const strip = document.createElement('ul'), panel = document.createElement('div');
     strip.className = 'hstrip'; panel.className = 'hpanel'; panel.setAttribute('aria-live', 'polite');
     const frames = [], rows = [];
+    const stack = document.createElement('div'), under = [document.createElement('i'), document.createElement('i')];
+    stack.className = 'hstack'; under.forEach((u) => u.setAttribute('aria-hidden', 'true')); stack.append(under[1], under[0], panel);
     let more = null;
     let cur = 0;
     const show = (i, user) => {
@@ -296,6 +298,8 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       frames.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
       rows.forEach((b, k) => b.setAttribute('aria-pressed', k + nFeat === i));
       panel.style.setProperty('--c', c.style.getPropertyValue('--c'));
+      // The two cards peeking out behind are the next two projects.
+      under.forEach((u, k) => u.style.setProperty('--c', cards[(i + k + 1) % cards.length].style.getPropertyValue('--c')));
       const shot = document.createElement(link ? 'a' : 'div'), img = new Image(), body = document.createElement('div');
       shot.className = 'hshot';
       if (link) { shot.href = link.href; shot.target = '_blank'; shot.rel = 'noopener noreferrer'; shot.setAttribute('aria-label', 'Open ' + name); }
@@ -346,7 +350,7 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) show((cur + (dx < 0 ? 1 : -1) + cards.length) % cards.length, true);
     }, { passive: true });
-    film.append(strip, panel);
+    film.append(strip, stack);
     if (nFeat < cards.length) {
       more = document.createElement('details'); more.className = 'hmore';
       const sum = document.createElement('summary'), list = document.createElement('ul');
