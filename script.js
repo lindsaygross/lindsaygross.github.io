@@ -285,6 +285,7 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
     const strip = document.createElement('ul'), panel = document.createElement('div');
     strip.className = 'hstrip'; panel.className = 'hpanel'; panel.setAttribute('aria-live', 'polite');
     const frames = [];
+    let cur = 0;
     const show = (i, user) => {
       const c = cards[i], name = c.querySelector('h3').textContent, link = c.querySelector('h3 a');
       frames.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -297,8 +298,22 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       img.src = 'assets/shots/' + c.id.replace(/^p-/, '') + '.jpg';
       shot.appendChild(img);
       body.innerHTML = c.innerHTML;
-      panel.replaceChildren(shot, body);
-      if (user) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); frames[i].scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }); }
+      const nav = document.createElement('div'), prev = document.createElement('button'), count = document.createElement('span'), next = document.createElement('button');
+      const n = cards.length, to = (k) => cards[(k + n) % n].querySelector('h3').textContent;
+      nav.className = 'hnav'; prev.type = next.type = 'button'; prev.className = 'hprev'; next.className = 'hnext';
+      prev.innerHTML = '<span aria-hidden="true">\u2190</span> Back'; prev.setAttribute('aria-label', 'Previous project: ' + to(i - 1));
+      count.textContent = (i + 1) + ' / ' + n;
+      next.innerHTML = 'Next project: <b></b> <span aria-hidden="true">\u2192</span>'; next.querySelector('b').textContent = to(i + 1);
+      prev.addEventListener('click', () => show((i - 1 + n) % n, true));
+      next.addEventListener('click', () => show((i + 1) % n, true));
+      nav.append(prev, count, next);
+      panel.replaceChildren(shot, body, nav);
+      if (user) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); 
+        const f = frames[i].parentNode, l = f.offsetLeft - strip.offsetLeft;
+        strip.scrollTo({ left: l - (strip.clientWidth - f.offsetWidth) / 2, behavior: 'smooth' });
+        if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+      cur = i;
     };
     cards.forEach((c, i) => {
       const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), t = document.createElement('strong');
@@ -315,6 +330,15 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       });
       frames.push(b); li.appendChild(b); strip.appendChild(li);
     });
+    // On a touch screen, swiping the open project sideways goes to the next or previous one.
+    let tx = 0, ty = 0, tracking = false;
+    panel.addEventListener('touchstart', (e) => { tracking = e.touches.length === 1; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener('touchend', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) show((cur + (dx < 0 ? 1 : -1) + cards.length) % cards.length, true);
+    }, { passive: true });
     film.append(strip, panel);
     film.classList.add('js');
     show(0, false);

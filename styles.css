@@ -556,3 +556,25 @@ body { font-variant-emoji: text; }
 @keyframes hswap { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 760px) { .hstrip li { flex-basis: 118px; } .hpanel { grid-template-columns: 1fr; border-radius: 16px; } }
 @media (prefers-reduced-motion: reduce) { .hframe { transition: none; } .hpanel.swap > * { animation: none; } }
+.hnav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(14px, 1.8vw, 22px); border-top: 2px solid rgb(12 12 14 / 0.14); }
+.hnav button { display: inline-flex; align-items: center; gap: 8px; border: var(--sticker); border-radius: 999px; padding: 12px 20px; font: 600 16px/1.1 var(--sans); cursor: pointer; transition: transform 0.25s var(--bounce), box-shadow 0.25s; }
+.hnav .hprev { background: transparent; color: #0c0c0e; }
+.hnav .hnext { background: #0c0c0e; color: #fff; padding: 14px 24px; font-size: 17px; box-shadow: 4px 5px 0 var(--c); text-align: left; }
+.hnav .hnext b { font-weight: 800; }
+.hnav .hnext span { font-size: 1.25em; transition: transform 0.25s var(--bounce); }
+.hnav button:hover { transform: translateY(-2px); }
+.hnav .hnext:hover span { transform: translateX(5px); }
+.hnav button:focus-visible { outline: 3px solid #1f5bff; outline-offset: 3px; }
+.hnav > span { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: rgb(12 12 14 / 0.65); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .hnav { flex-wrap: wrap; } .hnav .hnext { order: -1; flex: 1 0 100%; justify-content: space-between; } }
+.hpanel { scroll-margin-top: 84px; touch-action: pan-y; }
+.hstrip { position: relative; }
+/* The film is a thin band: frames are short tabs, so the open project is the main thing on screen */
+.hstrip { gap: 8px; padding-block: 30px 34px; }
+.hstrip li { flex-basis: 124px; }
+.hframe { aspect-ratio: auto; height: clamp(84px, 7.4vw, 104px); padding: 10px 12px; gap: 6px; }
+.hframe span { font-size: 10px; opacity: 0.75; }
+.hframe strong { font-size: clamp(14px, 1.15vw, 17px); }
+.hframe:hover { transform: translateY(-4px) rotate(-1deg); }
+.hframe[aria-pressed="true"] { transform: translateY(-7px) rotate(-1.5deg); }
+.hpanel { margin-top: clamp(16px, 2vw, 28px); }
