@@ -306,7 +306,15 @@ if (ribbon) spin(ribbon, [...ribbon.querySelectorAll('.rcard')], 0.0032);
       img.alt = 'Screenshot of ' + name;
       img.onerror = () => { shot.textContent = name; };
       img.src = 'assets/shots/' + c.id.replace(/^p-/, '') + '.jpg';
-      shot.appendChild(img);
+      // A card marked data-video plays a short silent loop over its screenshot, unless the visitor asked for less motion.
+      if ('video' in c.dataset && !still) {
+        const clip = document.createElement('video');
+        clip.muted = clip.loop = clip.autoplay = clip.playsInline = true;
+        clip.poster = img.src; clip.src = img.src.replace(/\.jpg$/, '.mp4');
+        clip.setAttribute('aria-label', 'Silent clip of ' + name);
+        clip.onerror = () => clip.replaceWith(img);
+        shot.appendChild(clip);
+      } else shot.appendChild(img);
       body.innerHTML = c.innerHTML;
       const no = body.querySelector('.cap span'); if (no) no.textContent = num(i);
       const nav = document.createElement('div'), prev = document.createElement('button'), count = document.createElement('span'), next = document.createElement('button');
