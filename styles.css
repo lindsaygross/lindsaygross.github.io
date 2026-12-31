@@ -569,3 +569,12 @@ body { font-variant-emoji: text; }
 @media (max-width: 760px) { .hnav { flex-wrap: wrap; } .hnav .hnext { order: -1; flex: 1 0 100%; justify-content: space-between; } }
 .hpanel { scroll-margin-top: 84px; touch-action: pan-y; }
 .hstrip { position: relative; }
+/* The film is a thin band: frames are short tabs, so the open project is the main thing on screen */
+.hstrip { gap: 8px; padding-block: 30px 34px; }
+.hstrip li { flex-basis: 124px; }
+.hframe { aspect-ratio: auto; height: clamp(84px, 7.4vw, 104px); padding: 10px 12px; gap: 6px; }
+.hframe span { font-size: 10px; opacity: 0.75; }
+.hframe strong { font-size: clamp(14px, 1.15vw, 17px); }
+.hframe:hover { transform: translateY(-4px) rotate(-1deg); }
+.hframe[aria-pressed="true"] { transform: translateY(-7px) rotate(-1.5deg); }
+.hpanel { margin-top: clamp(16px, 2vw, 28px); }
