@@ -403,10 +403,10 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 .frame.hot { --pop: 1.5; --lift: 46px; box-shadow: 0 0 0 5px #fff, 0 14px 22px rgb(0 0 0 / 0.3); }
 .frame:not(.blank):active { --pop: 1.6; --lift: 46px; }
 .frame.on { box-shadow: 0 0 0 5px var(--ink); }
-.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(10px, 4vw, 56px); z-index: 4; display: grid; width: min(100%, clamp(300px, 40vw, 540px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
+.reel-wrap.live .roll { position: absolute; left: 0; bottom: clamp(10px, 4vw, 56px); z-index: 4; display: grid; width: min(100%, clamp(280px, 30vw, 430px)); margin: 0; padding: 0; overflow: visible; pointer-events: none; }
 .reel-wrap.live .pcard { grid-area: 1 / 1; width: 100%; min-height: clamp(300px, 30vw, 420px); padding: clamp(18px, 2.2vw, 32px); gap: clamp(8px, 1vw, 14px); border-radius: clamp(20px, 2.4vw, 32px); opacity: 0; visibility: hidden; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(0.14); transition: opacity 0.2s, transform 0.3s ease-in, visibility 0s 0.3s; box-shadow: var(--drop); }
 .reel-wrap.live.peek .pcard.on { opacity: 1; visibility: visible; pointer-events: auto; transform: rotate(-1deg); transition: opacity 0.2s, transform 0.5s cubic-bezier(0.2, 1.1, 0.3, 1); }
-.reel-wrap.live .pcard h3 { font-size: clamp(30px, 4vw, 60px); line-height: 0.96; letter-spacing: -0.04em; }
+.reel-wrap.live .pcard h3 { font-size: clamp(28px, 3.1vw, 46px); line-height: 0.96; letter-spacing: -0.04em; }
 .reel-wrap.live .pcard .dek { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.38; }
 .reel-wrap.live .pcard .links { font-size: clamp(14px, 1.2vw, 16px); gap: 6px 18px; }
 .reel-x { grid-area: 1 / 1; place-self: start end; z-index: 2; display: none; width: 40px; height: 40px; margin: -12px -10px 0 0; border: var(--sticker); border-radius: 50%; background: #fff; color: var(--ink); font: 700 22px/1 var(--sans); cursor: pointer; pointer-events: auto; box-shadow: 3px 4px 0 var(--ink); }

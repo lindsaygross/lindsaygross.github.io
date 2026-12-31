@@ -344,7 +344,7 @@ if (roll && reelWrap) {
   // through the window, sways a little on its own, and can be dragged, all within those limits.
   const LO = 0.2, HI = 6.8, RUN = 4.4;
   let seen = false, held = false, last = 0, drift = 0, shown = null, speed = 0, sway = 0, down = null, moved = 0;
-  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '';
+  let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '', auto = false;
   const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const base = () => {
     if (small.matches) return 0.5;   // on a phone the film does not follow the page, only the project showing
@@ -403,6 +403,16 @@ if (roll && reelWrap) {
     if (hot && Math.abs(speed) < 0.004 && t - since > 240) {
       const k = frames.indexOf(hot);
       if (!(reelWrap.classList.contains('peek') && active === k)) open(k, hot);
+      auto = false;
+    }
+    // Nobody pointing at the film: as the page scrolls through the section, the cards open by themselves, one
+    // project after another, so someone who just scrolls down still sees them. Pointing at a frame takes over.
+    if (!small.matches && !armed && !down) {
+      const box = reel.getBoundingClientRect(), there = box.top < innerHeight * 0.7 && box.bottom > innerHeight * 0.45;
+      if (there) {
+        const k = lim(Math.floor((innerHeight * 0.7 - box.top) / (box.height + innerHeight * 0.25) * cards.length), 0, cards.length - 1);
+        if (!reelWrap.classList.contains('peek') || active !== k) { open(k, frames[k]); auto = true; }
+      } else if (auto) { close(); auto = false; }
     }
     requestAnimationFrame(turn);
   };
