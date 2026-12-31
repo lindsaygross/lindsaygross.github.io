@@ -66,6 +66,11 @@ if (headline) {
   headline.setAttribute('aria-label', headline.textContent.replace(/\s+/g, ' ').trim());
   headline.replaceChildren(holder);
   headline.classList.add('split');
+  // Once the letters have landed, a slow wave runs through them: each does the same small hop it does under the mouse.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const all = [...headline.querySelectorAll('.l')];
+    all.forEach((l, k) => setTimeout(() => { l.classList.add('hop'); setTimeout(() => l.classList.remove('hop'), 420); }, 1400 + all.length * 24 + k * 90));
+  }
 }
 
 // One scroll loop drives everything that follows the page: the back-to-top button,
@@ -209,9 +214,12 @@ const spin = (strip, cards, pace) => {
   const n = cards.length, base = cards.map((_, k) => k - n / 2 + 0.5);
   if (still) pace = 0;
   let seen = false, held = false, last = 0, drift = 0, want = null, rest = 0;
-  let down = null, moved = 0;
+  let down = null, moved = 0, fling = 0, seenAt = null, lastX = 0, lastT = 0;
+  const b0 = base[0];
   const place = () => {
-    const off = drift + window.scrollY * pace;
+    const to = drift + window.scrollY * pace;
+    seenAt = seenAt === null || still ? to : seenAt + (to - seenAt) * 0.22;   // eased, so it never jumps between frames
+    const off = seenAt;
     cards.forEach((card, k) => {
       let a = (base[k] + off) % n; if (a < -n / 2) a += n; if (a >= n / 2) a -= n;
       card.style.setProperty('--a', a.toFixed(3));
@@ -225,21 +233,25 @@ const spin = (strip, cards, pace) => {
       let need = (-base[want] - window.scrollY * pace - drift) % n;
       if (need < -n / 2) need += n; if (need >= n / 2) need -= n;
       drift += need * 0.1;
-    } else if (!still && !held && !down && t > rest) drift += dt * 0.00016;
+    } else if (down) { /* following the hand */ }
+    else if (Math.abs(fling) > 0.0002) { drift += fling * dt; fling *= Math.pow(0.94, dt / 16.7); }   // a swipe carries on and slows down
+    else if (t < rest) { const off = drift + window.scrollY * pace; drift += (Math.round(off - b0) + b0 - off) * 0.12; }   // then settles on a card
+    else if (!still && !held) drift += dt * 0.00016;
     place();
     requestAnimationFrame(turn);
   };
   strip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
   strip.addEventListener('pointerleave', () => { held = false; });
-  strip.addEventListener('pointerdown', (e) => { down = { x: e.clientX, drift }; moved = 0; want = null; });
+  strip.addEventListener('pointerdown', (e) => { down = { x: e.clientX, drift }; moved = 0; want = null; fling = 0; lastX = e.clientX; lastT = e.timeStamp; });
   addEventListener('pointermove', (e) => {
     if (!down) return;
     const step = (cards[0].offsetWidth || 200) * 0.9;
     moved = Math.abs(e.clientX - down.x);
     drift = down.drift + (e.clientX - down.x) / step;
+    const gap = Math.max(1, e.timeStamp - lastT); fling = fling * 0.5 + ((e.clientX - lastX) / step / gap) * 0.5; lastX = e.clientX; lastT = e.timeStamp;
     if (!seen) place();
   });
-  const lift = () => { if (down) { down = null; rest = performance.now() + 4000; } };
+  const lift = (e) => { if (down) { if (e.timeStamp - lastT > 90) fling = 0; fling = Math.max(-0.012, Math.min(0.012, fling)); down = null; rest = performance.now() + 4000; } };
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   strip.addEventListener('click', (e) => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
   strip.addEventListener('dragstart', (e) => e.preventDefault());
@@ -271,10 +283,14 @@ if (roll && reelWrap) {
   const reel = reelWrap.querySelector('.reel'), floor = reelWrap.querySelector('.reel-floor');
   const cards = [...roll.children];
   let active = 0;
+  const small = matchMedia('(max-width: 599px)');   // on a phone the card sits under the film and one is always showing
+  const count = document.createElement('span');
   const show = (k) => {
     active = (k + cards.length) % cards.length;
     cards.forEach((card, c) => card.classList.toggle('on', c === active));
     frames.forEach((f, c) => f.classList.toggle('on', c === active));
+    if (small.matches) drift = 5 - active;   // on a phone the film rolls to the project that is showing
+    count.textContent = (active + 1) + ' / ' + cards.length;
   };
   // The project's card comes up over the film: while a frame is pointed at, or until closed once a frame is clicked.
   // It grows out of the frame it belongs to: the card's zoom starts from wherever that frame is on screen.
@@ -284,7 +300,6 @@ if (roll && reelWrap) {
     roll.style.setProperty('--oy', (r.top + r.height / 2 - box.top).toFixed(0) + 'px');
     show(k); reelWrap.classList.add('peek');
   };
-  const small = matchMedia('(max-width: 599px)');   // on a phone the card sits under the film and one is always showing
   const close = () => { if (small.matches) return; reelWrap.classList.remove('peek'); frames.forEach((f) => f.classList.remove('on')); };
 
   const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 300, TURN = 0.12, STAND = 0.9;
@@ -332,6 +347,7 @@ if (roll && reelWrap) {
   let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '';
   const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const base = () => {
+    if (small.matches) return 0.5;   // on a phone the film does not follow the page, only the project showing
     const box = reel.getBoundingClientRect();
     return 0.5 + lim((innerHeight - box.top) / (innerHeight + box.height), 0, 1) * RUN;
   };
@@ -411,10 +427,24 @@ if (roll && reelWrap) {
   addEventListener('pointermove', (e) => {
     if (!down) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    moved = Math.hypot(dx, dy); drift = down.drift + (dx * ax + dy * ay) / a2;   // the film stays under the hand
+    moved = Math.hypot(dx, dy); if (small.matches) return;
+    drift = down.drift + (dx * ax + dy * ay) / a2;   // the film stays under the hand
     if (!seen) place();
   });
-  const lift = (e) => { if (down && e.type === 'pointercancel') drift = down.drift; down = null; };
+  const lift = (e) => {
+    if (down && small.matches) {   // on a phone a sideways swipe on the film or the card steps to the next project
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (e.type === 'pointerup' && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) { moved = 99; show(active + (dx < 0 ? 1 : -1)); }
+    } else if (down && e.type === 'pointercancel') drift = down.drift;
+    down = null;
+  };
+  roll.addEventListener('pointerdown', (e) => { if (small.matches) { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; } });
+  const nav = document.createElement('div'); nav.className = 'reel-nav';
+  [['‹', -1, 'Previous project'], ['›', 1, 'Next project']].forEach(([txt, d, label], n) => {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = txt; btn.setAttribute('aria-label', label);
+    btn.addEventListener('click', () => show(active + d)); nav.append(btn); if (!n) nav.append(count);
+  });
+  reelWrap.append(nav);
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   addEventListener('resize', fit);
 
