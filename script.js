@@ -303,7 +303,7 @@ if (roll && reelWrap) {
   const close = () => { if (small.matches) return; reelWrap.classList.remove('peek'); frames.forEach((f) => f.classList.remove('on')); };
 
   const N = 34, NEAR = 3.6, STRIP = 11, STEP = 82, SWAY = 150, R0 = 135, WIND = 15 / (2 * Math.PI), DROP = 300, TURN = 0.12, STAND = 0.9;
-  // Only the first six frames are projects. The rest of the film is blank frames in the same colours, which is what the roll is wound from.
+  // Only the first frames, one per card, are projects. The rest of the film is blank frames in the same colours, which is what the roll is wound from.
   const frames = Array.from({ length: N }, (_, i) => {
     const card = cards[i], f = document.createElement('div');
     f.className = card ? 'frame' : 'frame blank';
@@ -340,9 +340,9 @@ if (roll && reelWrap) {
     f.classList.toggle('far', u > STRIP + 1);
   };
 
-  // The six projects always stay on the readable part of the strip. The film eases along as the section passes
+  // The projects always stay on the readable part of the strip. The film eases along as the section passes
   // through the window, sways a little on its own, and can be dragged, all within those limits.
-  const LO = 0.2, HI = 6.8, RUN = 4.4;
+  const LO = 0.2, HI = 12.8 - cards.length, RUN = 4.4;
   let seen = false, held = false, last = 0, drift = 0, shown = null, speed = 0, sway = 0, down = null, moved = 0;
   let ax = 1, ay = 0, a2 = 1, px = 0, py = 0, inside = false, armed = false, hot = null, since = 0, gest = 0, mode = '', auto = false, autoing = false, lastK = -1, wantK = -1, wantAt = 0;
   const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
