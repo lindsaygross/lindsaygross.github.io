@@ -521,3 +521,24 @@ if (wall && !still && matchMedia('(hover: hover)').matches) {
   wall.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!over) { over = true; requestAnimationFrame(bulge); } });
   wall.addEventListener('pointerleave', () => { over = false; requestAnimationFrame(bulge); });
 }
+
+// All projects list: pointing at (or tabbing to) a name swaps the large preview
+{
+  const wrap = document.querySelector('.pgrid-wrap');
+  if (wrap) {
+    const pv = document.createElement('div');
+    pv.className = 'ppreview'; pv.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(pv);
+    const items = [...wrap.querySelectorAll('.pgrid li')];
+    const set = (li) => {
+      items.forEach((x) => x.classList.toggle('on', x === li));
+      const a = li.querySelector('.ptile'), im = a.querySelector('img');
+      pv.style.setProperty('--pc', a.style.getPropertyValue('--c'));
+      pv.textContent = '';
+      if (im) { const n = new Image(); n.src = im.getAttribute('src'); n.alt = ''; pv.appendChild(n); }
+      else pv.textContent = a.querySelector('strong').textContent;
+    };
+    items.forEach((li) => { li.addEventListener('pointerenter', () => set(li)); li.querySelector('a').addEventListener('focus', () => set(li)); });
+    if (items.length) set(items[0]);
+  }
+}
