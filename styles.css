@@ -364,11 +364,11 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 
 .ribbon { display: block; touch-action: pan-y; position: relative; height: 372px; margin: 0 calc(var(--pad) * -1) clamp(20px, 3vw, 44px); perspective: 1400px; overflow: hidden; }
 .rcard { --abs: max(var(--a), calc(var(--a) * -1)); position: absolute; left: 50%; top: 30px; width: 200px; height: 270px; margin-left: -100px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border: var(--sticker); border-radius: 18px; background: var(--c); color: var(--ink); text-decoration: none; box-shadow: 0 18px 30px rgb(0 0 0 / 0.22); will-change: transform;
-  transform: translateX(calc(var(--a) * 172px)) translateY(calc(var(--a) * var(--a) * 4.5px)) translateZ(calc(var(--abs) * -30px)) rotateY(calc(var(--a) * 11deg)); }
+  transform: translateX(calc(var(--a) * 172px)) translateY(calc(var(--a) * var(--a) * 4.5px)) translateZ(calc(var(--abs) * -30px)) rotateY(calc(var(--a) * 11deg)) translateZ(var(--lift, 0px)) scale(var(--pop, 1)); transition: --pop 0.25s var(--bounce), --lift 0.25s ease-out; }
 .rcard[style*="--bone"] { background: #fff; }
 .rcard .cap { color: rgb(12 12 14 / 0.7); font-size: 10px; }
 .rcard b { font: 800 20px/1.06 var(--sans); letter-spacing: -0.02em; }
-@media (hover: hover) { .rcard:hover { filter: brightness(1.06); box-shadow: var(--drop); } }
+@media (hover: hover) { .rcard:hover { --pop: 1.12; --lift: 40px; z-index: 200 !important; filter: brightness(1.04); box-shadow: 0 26px 40px rgb(0 0 0 / 0.3); } }
 
 /* ---------- The roll: projects as a strip of cards. A sideways scroller by default; the script bends it into a turning ribbon on wide screens. ---------- */
 
@@ -457,7 +457,9 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
   /* The name at the bottom does the wave */
   .wordmark.wave span { animation: hop 0.7s var(--bounce) both; animation-delay: calc(var(--i) * 55ms); }
   @keyframes hop { 0% { transform: translateY(105%); } 60% { transform: translateY(-9%) scaleY(1.06); } 100% { transform: none; } }
-  @media (hover: hover) { .wordmark span { transition: transform 0.4s var(--bounce), color 0.2s; } .wordmark span:hover { transform: translateY(-8%) scaleY(1.1); color: var(--orange); } }
+  @media (hover: hover) { .wordmark span { transition: transform 0.4s var(--bounce), color 0.2s; } .wordmark span:hover { transform: translateY(-8%) scaleY(1.1); color: var(--hc, var(--orange)); } }
+  .wordmark span:nth-child(6n + 1) { --hc: var(--orange); } .wordmark span:nth-child(6n + 2) { --hc: var(--blue); } .wordmark span:nth-child(6n + 3) { --hc: var(--pink); }
+  .wordmark span:nth-child(6n + 4) { --hc: var(--green); } .wordmark span:nth-child(6n + 5) { --hc: var(--lilac); } .wordmark span:nth-child(6n + 6) { --hc: #e0a800; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
