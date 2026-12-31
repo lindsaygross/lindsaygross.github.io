@@ -449,12 +449,17 @@ if (roll && reelWrap) {
     down = null;
   };
   roll.addEventListener('pointerdown', (e) => { if (small.matches) { down = { y: e.clientY, x: e.clientX, drift }; moved = 0; } });
+  // In the film's empty corner: what to do with it, and two arrows that wind it on or back, as far as you like.
   const nav = document.createElement('div'); nav.className = 'reel-nav';
-  [['‹', -1, 'Previous project'], ['›', 1, 'Next project']].forEach(([txt, d, label], n) => {
+  const hint = document.createElement('p'), row = document.createElement('div');
+  hint.innerHTML = '<span class="touch">Tap a project, or swipe the film</span><span class="mouse">Point at a project. Scroll or drag the film.</span>';
+  [['\u2190\uFE0E', -1, 'Previous project'], ['\u2192\uFE0E', 1, 'Next project']].forEach(([txt, d, label], n) => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = txt; btn.setAttribute('aria-label', label);
-    btn.addEventListener('click', () => show(active + d)); nav.append(btn); if (!n) nav.append(count);
+    btn.addEventListener('click', () => { if (small.matches) show(active + d); else { armed = true; auto = false; open(active + d, null); const b = base(); drift = lim(5 - active - (b - 0.5), LO - b, HI - b); } });
+    btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+    row.append(btn); if (!n) row.append(count);
   });
-  reelWrap.append(nav);
+  nav.append(hint, row); reel.append(nav);
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   addEventListener('resize', fit);
 
