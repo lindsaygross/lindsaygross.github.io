@@ -412,7 +412,7 @@ if (roll && reelWrap) {
       const k = lim(Math.floor((innerHeight * 0.45 - box.top) / (box.height - innerHeight * 0.1) * cards.length), 0, cards.length - 1);
       // Only once the scroll has rested on a project for a moment, so cards never flicker past while you scroll.
       if (k !== wantK) { wantK = k; wantAt = t; }
-      if (k !== lastK && t - wantAt > 260) { lastK = k; autoing = true; show(k); autoing = false; }
+      if (k !== lastK && t - wantAt > 400) { lastK = k; autoing = true; show(k); autoing = false; }
     }
     if (!small.matches && !armed && !down) {
       const box = reel.getBoundingClientRect(), there = box.top < innerHeight * 0.7 && box.bottom > innerHeight * 0.45;

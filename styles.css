@@ -484,7 +484,10 @@ mark { background: var(--ink); color: var(--c, var(--yellow)); padding: 0.02em 0
 @media (max-width: 599px) {
   .reel-wrap.live .roll { position: relative; left: auto; bottom: auto; width: 100%; margin-top: 4px; pointer-events: auto; }
   .reel-wrap.live .pcard { min-height: 0; transform: none; transition: opacity 0.01s linear 0.6s, visibility 0s linear 0.6s; }
-  .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; z-index: 1; transition: opacity 0.6s ease; }
+  .reel-wrap.live.peek .pcard.on { min-height: 0; transform: none; z-index: 1; transition: opacity 0.8s ease; }
+  /* One white card whose words change, with a small colour tab, so a whole block of colour never swaps at once. */
+  .reel-wrap.live .pcard, .reel-wrap.live .pcard[style] { background: #fff; }
+  .reel-wrap.live .pcard .cap span:first-child { padding: 5px 10px; border: 2px solid var(--ink); border-radius: 99px; background: var(--c); color: var(--ink); }
   .reel-wrap.live .reel-x { display: none !important; }
   .reel-wrap.live .reel { height: 400px; }
   .reel-wrap.live .roll { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
